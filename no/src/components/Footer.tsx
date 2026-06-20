@@ -1,0 +1,78 @@
+import { Mark } from "@/components/brand/Logo";
+import { site } from "@/lib/site";
+
+const cols = [
+  {
+    title: "Testen",
+    links: [
+      { href: "/test", label: "Ta IQ-testen" },
+      { href: "/how-it-works", label: "Slik fungerer det" },
+      { href: "/methodology", label: "Metode" },
+    ],
+  },
+  {
+    title: "Lær mer",
+    links: [
+      { href: "/faq", label: "Vanlige spørsmål" },
+      { href: "/#categories", label: "Oppgavetyper" },
+      { href: "/#sample", label: "Eksempeloppgave" },
+    ],
+  },
+  {
+    title: "Juridisk",
+    links: [
+      { href: "/privacy", label: "Personvern" },
+      { href: "/methodology#disclaimer", label: "Forbehold" },
+    ],
+  },
+];
+
+export function Footer() {
+  return (
+    <footer className="relative z-10 mt-24 border-t-2 border-ink bg-grape text-paper">
+      <div className="container-x grid gap-10 py-14 md:grid-cols-[1.6fr_1fr_1fr_1fr]">
+        <div className="max-w-xs">
+          <div className="flex items-center gap-2.5">
+            <Mark className="h-9 w-9" />
+            <span className="font-display text-2xl font-semibold">
+              No<span className="text-gold">ē</span>sis
+            </span>
+          </div>
+          <p className="mt-4 text-sm leading-relaxed text-paper/70">
+            {site.tagline} En kulturnøytral kognitiv test du tar på{" "}
+            {site.timeLimitMinutes} minutter — uten registrering, uten
+            betalingsmur.
+          </p>
+        </div>
+        {cols.map((col) => (
+          <div key={col.title}>
+            <h3 className="font-display text-sm font-semibold uppercase tracking-wider text-gold">
+              {col.title}
+            </h3>
+            <ul className="mt-4 space-y-2.5">
+              {col.links.map((l) => (
+                <li key={l.href}>
+                  <a
+                    href={l.href}
+                    className="text-sm text-paper/75 transition-colors hover:text-paper"
+                  >
+                    {l.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+      <div className="border-t border-paper/15">
+        <div className="container-x flex flex-col items-center justify-between gap-2 py-5 text-xs text-paper/55 sm:flex-row">
+          <p>
+            © {new Date().getFullYear()} {site.name}. For underholdning og
+            selvinnsikt — ikke en klinisk diagnose.
+          </p>
+          <p>Laget for nysgjerrige hoder.</p>
+        </div>
+      </div>
+    </footer>
+  );
+}
