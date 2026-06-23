@@ -13,6 +13,7 @@ const cols = [
   {
     title: "Learn",
     links: [
+      { href: "/practice", label: "Practice mode" },
       { href: "/faq", label: "FAQ" },
       { href: "/#categories", label: "Question types" },
       { href: "/#sample", label: "Sample question" },

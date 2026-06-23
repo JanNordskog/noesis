@@ -9,6 +9,7 @@ import { Radar } from "./Radar";
 import { BellCurve } from "./BellCurve";
 import { Glyph } from "./Glyph";
 import {
+  ArrowRightIcon,
   CheckIcon,
   RestartIcon,
   ShareIcon,
@@ -195,8 +196,23 @@ export function ResultView({
         )}
       </div>
 
+      {/* Improve CTA */}
+      <div className="mt-8 flex flex-wrap items-center justify-between gap-4 rounded-[var(--radius-card)] border-2 border-violet bg-violet/5 p-6">
+        <div>
+          <h3 className="font-display text-lg font-bold">Want to score higher?</h3>
+          <p className="mt-1 text-sm text-ink-soft">
+            Practice mode drills each question type with instant feedback and
+            solving strategies — using different questions, so it won&apos;t
+            spoil a retake.
+          </p>
+        </div>
+        <ButtonLink href="/practice">
+          Practice & improve <ArrowRightIcon className="h-4 w-4" />
+        </ButtonLink>
+      </div>
+
       {/* Disclaimer + CTA */}
-      <div className="mt-8 rounded-[var(--radius-card)] border-2 border-line bg-paper-deep/60 p-6 text-sm leading-relaxed text-ink-soft">
+      <div className="mt-6 rounded-[var(--radius-card)] border-2 border-line bg-paper-deep/60 p-6 text-sm leading-relaxed text-ink-soft">
         <strong className="text-ink">A note on accuracy.</strong> This is a
         free, {site.questionCount}-question screening test built for curiosity
         and self-insight — not a clinically administered, individually-normed

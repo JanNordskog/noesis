@@ -9,6 +9,7 @@ import { Radar } from "./Radar";
 import { BellCurve } from "./BellCurve";
 import { Glyph } from "./Glyph";
 import {
+  ArrowRightIcon,
   CheckIcon,
   RestartIcon,
   ShareIcon,
@@ -195,8 +196,23 @@ export function ResultView({
         )}
       </div>
 
+      {/* Forbedrings-CTA */}
+      <div className="mt-8 flex flex-wrap items-center justify-between gap-4 rounded-[var(--radius-card)] border-2 border-violet bg-violet/5 p-6">
+        <div>
+          <h3 className="font-display text-lg font-bold">Vil du skåre høyere?</h3>
+          <p className="mt-1 text-sm text-ink-soft">
+            Øvingsmodus trener hver oppgavetype med umiddelbar tilbakemelding og
+            løsningsstrategier — med andre oppgaver, så det ødelegger ikke et nytt
+            forsøk.
+          </p>
+        </div>
+        <ButtonLink href="/practice">
+          Øv og bli bedre <ArrowRightIcon className="h-4 w-4" />
+        </ButtonLink>
+      </div>
+
       {/* Disclaimer + CTA */}
-      <div className="mt-8 rounded-[var(--radius-card)] border-2 border-line bg-paper-deep/60 p-6 text-sm leading-relaxed text-ink-soft">
+      <div className="mt-6 rounded-[var(--radius-card)] border-2 border-line bg-paper-deep/60 p-6 text-sm leading-relaxed text-ink-soft">
         <strong className="text-ink">Om nøyaktigheten.</strong> Dette er en
         gratis screeningtest med {site.questionCount} oppgaver, laget for
         nysgjerrighet og selvinnsikt — ikke en klinisk gjennomført, individuelt

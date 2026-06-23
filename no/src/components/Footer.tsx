@@ -13,6 +13,7 @@ const cols = [
   {
     title: "Lær mer",
     links: [
+      { href: "/practice", label: "Øvingsmodus" },
       { href: "/faq", label: "Vanlige spørsmål" },
       { href: "/#categories", label: "Oppgavetyper" },
       { href: "/#sample", label: "Eksempeloppgave" },

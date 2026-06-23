@@ -5,6 +5,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const routes = [
     { path: "/", priority: 1, freq: "weekly" as const },
     { path: "/test", priority: 0.9, freq: "weekly" as const },
+    { path: "/practice", priority: 0.8, freq: "weekly" as const },
     { path: "/how-it-works", priority: 0.7, freq: "monthly" as const },
     { path: "/methodology", priority: 0.6, freq: "monthly" as const },
     { path: "/faq", priority: 0.7, freq: "monthly" as const },
