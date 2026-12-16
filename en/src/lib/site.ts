@@ -1,11 +1,11 @@
 export const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ||
-  "https://noesis-iq.com";
+  "https://en.noesistest.no";
 
 export const site = {
   name: "Noēsis",
   shortName: "Noesis",
-  domain: "noesis-iq.com",
+  domain: new URL(SITE_URL).hostname,
   url: SITE_URL,
   tagline: "The free IQ test that's actually free.",
   description:

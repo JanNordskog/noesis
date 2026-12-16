@@ -9,12 +9,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/how-it-works", priority: 0.7, freq: "monthly" as const },
     { path: "/methodology", priority: 0.6, freq: "monthly" as const },
     { path: "/faq", priority: 0.7, freq: "monthly" as const },
+    { path: "/noesis-vs-mensa", priority: 0.6, freq: "monthly" as const },
     { path: "/privacy", priority: 0.3, freq: "yearly" as const },
   ];
-  const now = new Date();
   return routes.map((r) => ({
     url: `${SITE_URL}${r.path}`,
-    lastModified: now,
+    alternates: {
+      languages: {
+        nb: `${SITE_URL}${r.path}`,
+        en: `https://en.noesistest.no${r.path}`,
+      },
+    },
     changeFrequency: r.freq,
     priority: r.priority,
   }));

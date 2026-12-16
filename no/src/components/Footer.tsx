@@ -15,6 +15,7 @@ const cols = [
     links: [
       { href: "/practice", label: "Øvingsmodus" },
       { href: "/faq", label: "Vanlige spørsmål" },
+      { href: "/noesis-vs-mensa", label: "Noēsis vs Mensa" },
       { href: "/#categories", label: "Oppgavetyper" },
       { href: "/#sample", label: "Eksempeloppgave" },
     ],
