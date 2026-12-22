@@ -7,7 +7,7 @@ export function Header() {
     <header className="relative z-20">
       <div className="container-x flex items-center justify-between gap-4 py-4">
         <Logo />
-        <nav className="hidden items-center gap-1 md:flex">
+        <nav className="hidden items-center gap-1 lg:flex">
           {nav
             .filter((n) => n.href !== "/test")
             .map((n) => (
