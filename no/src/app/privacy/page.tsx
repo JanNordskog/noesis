@@ -64,6 +64,16 @@ export default function Privacy() {
             verken navnet ditt eller svarene dine er med.
           </p>
         </div>
+        <div>
+          <h2>Kontakt</h2>
+          <p className="mt-2">
+            Spørsmål om personvern? Send en e-post til{" "}
+            <a href="mailto:hei@norprog.no" className="font-semibold text-violet underline">
+              hei@norprog.no
+            </a>
+            .
+          </p>
+        </div>
       </div>
     </section>
   );

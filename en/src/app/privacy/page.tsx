@@ -63,6 +63,16 @@ export default function Privacy() {
             but your name and answers are never included.
           </p>
         </div>
+        <div>
+          <h2>Contact</h2>
+          <p className="mt-2">
+            Questions about privacy? Email{" "}
+            <a href="mailto:hei@norprog.no" className="font-semibold text-violet underline">
+              hei@norprog.no
+            </a>
+            .
+          </p>
+        </div>
       </div>
     </section>
   );
