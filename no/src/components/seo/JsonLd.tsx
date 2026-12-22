@@ -18,11 +18,6 @@ export function websiteLd() {
     url: SITE_URL,
     description: site.description,
     inLanguage: "nb",
-    potentialAction: {
-      "@type": "SearchAction",
-      target: `${SITE_URL}/faq?q={search_term_string}`,
-      "query-input": "required name=search_term_string",
-    },
   };
 }
 

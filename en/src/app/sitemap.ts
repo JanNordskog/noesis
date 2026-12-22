@@ -1,6 +1,9 @@
 import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/lib/site";
 
+/** Update when page content changes. */
+const LAST_MODIFIED = "2026-12-22";
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const routes = [
     { path: "/", priority: 1, freq: "weekly" as const },
@@ -20,6 +23,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
         en: `${SITE_URL}${r.path}`,
       },
     },
+    lastModified: LAST_MODIFIED,
     changeFrequency: r.freq,
     priority: r.priority,
   }));

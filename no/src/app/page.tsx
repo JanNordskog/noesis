@@ -38,7 +38,7 @@ export default function Home() {
   const sample = QUESTIONS.find((q) => q.id === "m3")!;
   return (
     <>
-      <JsonLd data={faqLd(FAQS.slice(0, 6))} />
+      <JsonLd data={faqLd(FAQS.slice(0, 4))} />
 
       {/* ---------------- Hero ---------------- */}
       <section className="container-x relative pt-10 md:pt-16">
@@ -237,6 +237,55 @@ export default function Home() {
             <Stem grid={sample.grid!} cols={sample.gridCols ?? 3} />
           </div>
         </div>
+      </section>
+
+      {/* ---------------- Score meaning ---------------- */}
+      <section id="iq-skala" className="container-x mt-20 scroll-mt-24">
+        <SectionHeading
+          eyebrow="Resultatet ditt"
+          title="Hva betyr IQ-resultatet?"
+          sub="IQ-skalaen har et gjennomsnitt på 100 og et standardavvik på 15. Omtrent halvparten av alle skårer mellom 90 og 109."
+        />
+        <div className="mx-auto mt-8 max-w-3xl overflow-x-auto rounded-[var(--radius-card)] border-2 border-line bg-white">
+          <table className="w-full text-left text-sm">
+            <caption className="sr-only">IQ-skår, nivå og andel av befolkningen</caption>
+            <thead className="border-b-2 border-line font-display">
+              <tr>
+                <th scope="col" className="px-5 py-3">IQ-skår</th>
+                <th scope="col" className="px-5 py-3">Nivå</th>
+                <th scope="col" className="px-5 py-3">Andel av befolkningen</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-line text-ink-soft">
+              {[
+                ["130 og over", "Svært høy", "ca. 2 %"],
+                ["120–129", "Betydelig over gjennomsnittet", "ca. 7 %"],
+                ["110–119", "Over gjennomsnittet", "ca. 16 %"],
+                ["90–109", "Gjennomsnittlig", "ca. 50 %"],
+                ["80–89", "Under gjennomsnittet", "ca. 16 %"],
+                ["Under 80", "Lavt", "ca. 9 %"],
+              ].map(([score, level, share]) => (
+                <tr key={score}>
+                  <th scope="row" className="px-5 py-3 font-semibold text-ink">{score}</th>
+                  <td className="px-5 py-3">{level}</td>
+                  <td className="px-5 py-3">{share}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p className="mx-auto mt-4 max-w-3xl text-sm leading-relaxed text-ink-soft">
+          Andelene følger av normalfordelingen. En nettest gir et estimat med
+          feilmargin, ikke en diagnose.{" "}
+          <a href="/methodology" className="font-semibold text-violet underline">
+            Se hvordan vi regner ut poengsummen
+          </a>
+          , eller{" "}
+          <a href="/practice" className="font-semibold text-violet underline">
+            øv på IQ-oppgaver med fasit
+          </a>{" "}
+          først.
+        </p>
       </section>
 
       {/* ---------------- FAQ teaser ---------------- */}

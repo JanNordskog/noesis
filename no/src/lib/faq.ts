@@ -9,6 +9,10 @@ export const FAQS: Faq[] = [
     a: "Ja — helt gratis. Du får den fullstendige estimerte IQ-en din og en oversikt per kategori i det øyeblikket du er ferdig. Det finnes ingen registrering, ingen e-postsperre og ingen betaling på noe tidspunkt. Mange «gratis» IQ-sider lar deg ta en lang test og krever så 200 kroner for å se resultatet ditt — det gjør vi aldri.",
   },
   {
+    q: "Får jeg svar og forklaring på oppgavene?",
+    a: "Ja. Når du har levert, kan du gå gjennom alle de 30 oppgavene og se hva du svarte, hva som er riktig, og hvorfor. Fasiten er gratis, akkurat som resultatet.",
+  },
+  {
     q: "Må jeg opprette en konto eller oppgi e-posten min?",
     a: "Nei. Du kan ta testen og se hele resultatet uten konto, e-postadresse eller betalingskort. Testen regnes ut i nettleseren din, og svarene dine forlater aldri enheten din.",
   },

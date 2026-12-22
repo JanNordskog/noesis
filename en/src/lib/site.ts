@@ -9,7 +9,7 @@ export const site = {
   url: SITE_URL,
   tagline: "The free IQ test that's actually free.",
   description:
-    "Take a genuinely free IQ test — 30 culture-fair questions, instant full results with a per-category breakdown. No sign-up, no email, no paywall.",
+    "Take a free IQ test: 30 questions in about 30 minutes. Get your estimated IQ, a score per category and explained answers right away. No sign-up, email or payment.",
   questionCount: 30,
   timeLimitMinutes: 30,
   twitter: "@noesisiq",

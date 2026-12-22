@@ -10,7 +10,7 @@ export const site = {
   locale: "nb_NO",
   tagline: "Den gratis IQ-testen som faktisk er gratis.",
   description:
-    "Ta en helt gratis IQ-test — 30 kulturnøytrale oppgaver med umiddelbare resultater og full kategorioversikt. Ingen registrering, ingen e-post, ingen betalingsmur.",
+    "Ta en gratis IQ-test på norsk: 30 oppgaver på rundt 30 minutter. Du får estimert IQ, resultat per kategori og svar med forklaring med en gang. Ingen registrering eller betaling.",
   questionCount: 30,
   timeLimitMinutes: 30,
   twitter: "@noesisiq",

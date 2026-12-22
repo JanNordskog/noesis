@@ -9,6 +9,10 @@ export const FAQS: Faq[] = [
     a: "Yes — completely. You get your full estimated IQ score and a per-category breakdown the instant you finish. There is no sign-up, no email wall, and no payment at any point. Many 'free' IQ sites make you take a long test and then charge $20 to see your result; we never do that.",
   },
   {
+    q: "Do I get to see the answers and explanations?",
+    a: "Yes. Once you submit, you can go through all 30 questions and see what you picked, which answer is correct, and why. The answers are free, just like the score.",
+  },
+  {
     q: "Do I need to create an account or give my email?",
     a: "No. You can take the test and see every part of your result without an account, an email address, or a credit card. The test is scored in your browser and your answers never leave your device.",
   },

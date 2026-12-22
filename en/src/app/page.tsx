@@ -38,7 +38,7 @@ export default function Home() {
   const sample = QUESTIONS.find((q) => q.id === "m3")!;
   return (
     <>
-      <JsonLd data={faqLd(FAQS.slice(0, 6))} />
+      <JsonLd data={faqLd(FAQS.slice(0, 4))} />
 
       {/* ---------------- Hero ---------------- */}
       <section className="container-x relative pt-10 md:pt-16">
@@ -233,6 +233,55 @@ export default function Home() {
             <Stem grid={sample.grid!} cols={sample.gridCols ?? 3} />
           </div>
         </div>
+      </section>
+
+      {/* ---------------- Score meaning ---------------- */}
+      <section id="iq-scale" className="container-x mt-20 scroll-mt-24">
+        <SectionHeading
+          eyebrow="Your result"
+          title="What does an IQ score mean?"
+          sub="The IQ scale has a mean of 100 and a standard deviation of 15. About half of all people score between 90 and 109."
+        />
+        <div className="mx-auto mt-8 max-w-3xl overflow-x-auto rounded-[var(--radius-card)] border-2 border-line bg-white">
+          <table className="w-full text-left text-sm">
+            <caption className="sr-only">IQ score, level and share of the population</caption>
+            <thead className="border-b-2 border-line font-display">
+              <tr>
+                <th scope="col" className="px-5 py-3">IQ score</th>
+                <th scope="col" className="px-5 py-3">Level</th>
+                <th scope="col" className="px-5 py-3">Share of people</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-line text-ink-soft">
+              {[
+                ["130 and above", "Very high", "about 2%"],
+                ["120–129", "Well above average", "about 7%"],
+                ["110–119", "Above average", "about 16%"],
+                ["90–109", "Average", "about 50%"],
+                ["80–89", "Below average", "about 16%"],
+                ["Below 80", "Low", "about 9%"],
+              ].map(([score, level, share]) => (
+                <tr key={score}>
+                  <th scope="row" className="px-5 py-3 font-semibold text-ink">{score}</th>
+                  <td className="px-5 py-3">{level}</td>
+                  <td className="px-5 py-3">{share}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p className="mx-auto mt-4 max-w-3xl text-sm leading-relaxed text-ink-soft">
+          The shares follow from the normal distribution. An online test gives
+          an estimate with a margin of error, not a diagnosis.{" "}
+          <a href="/methodology" className="font-semibold text-violet underline">
+            See how we calculate the score
+          </a>
+          , or{" "}
+          <a href="/practice" className="font-semibold text-violet underline">
+            practise IQ questions with answers
+          </a>{" "}
+          first.
+        </p>
       </section>
 
       {/* ---------------- FAQ teaser ---------------- */}

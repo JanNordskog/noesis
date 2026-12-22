@@ -22,7 +22,7 @@ const jakarta = Plus_Jakarta_Sans({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: `${site.name} — Gratis IQ-test (uten registrering, umiddelbare resultater)`,
+    default: `Gratis IQ-test med resultat og svar – uten registrering | ${site.name}`,
     template: `%s · ${site.name}`,
   },
   description: site.description,
