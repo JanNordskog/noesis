@@ -34,10 +34,11 @@ export default function QuickTestPage() {
             <div>
               <h2>How accurate is a short IQ test?</h2>
               <p>
-                Less accurate than a long one. With 10 questions we expect a margin
-                of error of about ±9 IQ points, against ±6 on the full test, so the
-                quick test only reports scores from 70 to 130. The margin is
-                calculated from the test length, not measured on a large sample.
+                Less accurate than a long one. The margin of error is about ±10 IQ
+                points, against ±6 on the full test. Ten questions say too little to
+                support very high or low scores, so the scale only runs from 77 to 126.
+                The numbers rest on how hard we assume the questions are, not on a large
+                sample. We will adjust the scale once enough people have taken the test.
               </p>
             </div>
             <div>

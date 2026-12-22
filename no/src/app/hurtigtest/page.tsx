@@ -34,10 +34,11 @@ export default function QuickTestPage() {
             <div>
               <h2>Hvor nøyaktig er en kort IQ-test?</h2>
               <p>
-                Mindre nøyaktig enn en lang. Med 10 oppgaver regner vi med en
-                feilmargin på omtrent ±9 IQ-poeng, mot ±6 på den fulle testen.
-                Hurtigtesten viser derfor bare tall mellom 70 og 130. Feilmarginen
-                er beregnet ut fra testlengden, ikke målt på et stort utvalg.
+                Mindre nøyaktig enn en lang. Feilmarginen er omtrent ±10 IQ-poeng, mot
+                ±6 på den fulle testen. Ti oppgaver sier for lite til å gi svært høye
+                eller lave tall, så skalaen går bare fra 77 til 126. Tallene bygger på
+                hvor vanskelige vi antar at oppgavene er, og ikke på et stort utvalg.
+                Vi justerer skalaen når nok personer har tatt testen.
               </p>
             </div>
             <div>

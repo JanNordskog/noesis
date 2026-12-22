@@ -19,7 +19,6 @@ export interface ScoreResult {
   percentile: number; // 0..100
   correct: number;
   total: number;
-  weightedRatio: number; // 0..1
   sem: number; // standard error of measurement (IQ points)
   ciLow: number; // likely-range lower bound
   ciHigh: number; // likely-range upper bound
@@ -72,25 +71,71 @@ function rarity(percentile: number): string {
   return `Rundt ${Math.max(1, Math.round(percentile))}. persentil`;
 }
 
+/** The IQ estimate and its standard error for one set of answers. */
+type Estimate = (answers: Answers, questions: Question[]) => { iq: number; sem: number };
+
 export interface Scale {
   questions: Question[];
-  reliability: number;
-  min: number;
-  max: number;
+  estimate: Estimate;
 }
 
-export const FULL_SCALE: Scale = { questions: QUESTIONS, reliability: 0.82, min: 55, max: 145 };
+const share = (answers: Answers, questions: Question[]) => {
+  const total = questions.reduce((sum, q) => sum + q.difficulty, 0);
+  return questions.reduce((sum, q) => sum + (answers[q.id] === q.answer ? q.difficulty : 0), 0) / total;
+};
 
-/** The same scale for a shorter test: reliability follows from the length (Spearman–Brown). */
-export function shortScale(questions: Question[]): Scale {
-  const k = questions.length / QUESTIONS.length;
-  const r = FULL_SCALE.reliability;
-  return { questions, reliability: (k * r) / (1 + (k - 1) * r), min: 70, max: 130 };
+/** Full test: chance-corrected weighted share, mapped so ~0.40 lands near 100. */
+export const FULL_SCALE: Scale = {
+  questions: QUESTIONS,
+  estimate: (answers, questions) => {
+    // Every item has 4 options, so pure guessing earns ~25% of the weight.
+    const corrected = Math.max(0, (share(answers, questions) - 0.25) / 0.75);
+    const iq = Math.round(100 + 70 * (corrected - 0.4));
+    // SEM = SD * sqrt(1 - r), with reliability ~0.82.
+    return { iq: clamp(iq), sem: Math.round(15 * Math.sqrt(1 - 0.82)) };
+  },
+};
+
+/**
+ * Quick test: the average ability of people who would answer this way, using a
+ * three-parameter item response model. Few questions say little, so the estimate
+ * stays closer to 100 than a straight percentage would: 77 to 126.
+ * The item difficulties are assumptions. Replace them once the anonymous
+ * quick-score counts show how many people get each number right.
+ */
+const ITEM_DIFFICULTY = { 1: -1, 2: 0, 3: 1 };
+const DISCRIMINATION = 1.5;
+
+export const QUICK_SCALE: Omit<Scale, "questions"> = {
+  estimate: (answers, questions) => {
+    let weight = 0;
+    let mean = 0;
+    let square = 0;
+    for (let step = -40; step <= 40; step++) {
+      const ability = step / 10;
+      let w = Math.exp((-ability * ability) / 2);
+      for (const q of questions) {
+        const p = 0.25 + 0.75 / (1 + Math.exp(-DISCRIMINATION * (ability - ITEM_DIFFICULTY[q.difficulty])));
+        w *= answers[q.id] === q.answer ? p : 1 - p;
+      }
+      weight += w;
+      mean += w * ability;
+      square += w * ability * ability;
+    }
+    mean /= weight;
+    return {
+      iq: Math.round(100 + 15 * mean),
+      sem: Math.round(15 * Math.sqrt(square / weight - mean * mean)),
+    };
+  },
+};
+
+function clamp(n: number) {
+  return Math.max(55, Math.min(145, n));
 }
 
 export function scoreTest(answers: Answers, scale: Scale = FULL_SCALE): ScoreResult {
-  const { questions, reliability } = scale;
-  let weightedCorrect = 0;
+  const { questions } = scale;
   let correct = 0;
 
   const byCat: Record<string, { correct: number; total: number }> = {};
@@ -100,26 +145,13 @@ export function scoreTest(answers: Answers, scale: Scale = FULL_SCALE): ScoreRes
     byCat[q.category].total += 1;
     if (answers[q.id] === q.answer) {
       correct += 1;
-      weightedCorrect += q.difficulty;
       byCat[q.category].correct += 1;
     }
   }
 
-  const weightedRatio = weightedCorrect / questions.reduce((sum, q) => sum + q.difficulty, 0);
+  const { iq, sem } = scale.estimate(answers, questions);
 
-  // Correct for guessing: every item is 4-option multiple choice, so pure
-  // chance earns ~25% of the weight. Strip that floor before mapping.
-  const CHANCE = 0.25;
-  const corrected = Math.max(0, (weightedRatio - CHANCE) / (1 - CHANCE));
-
-  // Map the chance-corrected performance to a deviation IQ (mean 100, SD 15).
-  // Calibrated so a typical timed run (~0.40 corrected) lands near 100.
-  const clamp = (n: number) => Math.max(scale.min, Math.min(scale.max, n));
-  const iq = clamp(Math.round(100 + 70 * (corrected - 0.4)));
-
-  // Standard error of measurement for a short screening test (reliability ~0.82):
-  // SEM = SD * sqrt(1 - r). We report a ±1-SEM "likely range".
-  const sem = Math.round(15 * Math.sqrt(1 - reliability)); // ≈ 6 for the full test, 9 for the quick one
+  // ±1 SEM is shown as the "likely range".
   const ciLow = clamp(iq - sem);
   const ciHigh = clamp(iq + sem);
 
@@ -145,7 +177,6 @@ export function scoreTest(answers: Answers, scale: Scale = FULL_SCALE): ScoreRes
     percentile,
     correct,
     total: questions.length,
-    weightedRatio,
     sem,
     ciLow,
     ciHigh,

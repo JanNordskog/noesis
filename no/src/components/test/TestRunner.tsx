@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { QUESTIONS } from "@/lib/questions";
 import { categoryMap } from "@/lib/categories";
-import { FULL_SCALE, scoreTest, shortScale, type Answers, type ScoreResult } from "@/lib/scoring";
+import { FULL_SCALE, QUICK_SCALE, scoreTest, type Answers, type ScoreResult } from "@/lib/scoring";
 import { QUICK_MINUTES, QUICK_QUESTIONS } from "@/lib/quick";
 import { site } from "@/lib/site";
 import { track } from "@/lib/track";
@@ -25,7 +25,7 @@ type Phase = "intro" | "running" | "done";
 
 const TESTS = {
   full: { questions: QUESTIONS, minutes: site.timeLimitMinutes, storageKey: "noesis_test_v1", scale: FULL_SCALE },
-  quick: { questions: QUICK_QUESTIONS, minutes: QUICK_MINUTES, storageKey: "noesis_quick_v1", scale: shortScale(QUICK_QUESTIONS) },
+  quick: { questions: QUICK_QUESTIONS, minutes: QUICK_MINUTES, storageKey: "noesis_quick_v2", scale: { ...QUICK_SCALE, questions: QUICK_QUESTIONS } },
 };
 
 interface Saved {
@@ -64,8 +64,10 @@ export function TestRunner({ kind = "full", children }: { kind?: keyof typeof TE
   const [hydrated, setHydrated] = useState(false);
 
   const finish = useCallback((a: Answers) => {
-    setResult(scoreTest(a, scale));
+    const scored = scoreTest(a, scale);
+    setResult(scored);
     track(`${kind}-done`);
+    if (kind === "quick") track(`quick-score/${scored.correct}`);
     setPhase("done");
     setEndsAt(null);
     persist(storageKey, { phase: "done", current: 0, answers: a, endsAt: null });

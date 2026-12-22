@@ -55,7 +55,7 @@ export default function Privacy() {
         <div>
           <h2>We count visits, not people</h2>
           <p className="mt-2">
-            Our server counts how often a page is opened, a test is started or finished, and the share button is pressed. We store only the date, the page and which website the visit came from. IP address, answers and scores are not included, and we store nothing on your device to count.
+            Our server counts how often a page is opened, a test is started or finished, and the share button is pressed. We store only the date, the page and which website the visit came from. For the quick test we also count how many people get 0, 1, 2 and up to 10 right, so we can adjust the scale. IP address and answers are not included, so we cannot see who got what. We store nothing on your device to count.
           </p>
         </div>
         <div>
