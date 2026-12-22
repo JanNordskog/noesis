@@ -50,9 +50,13 @@ export default function Privacy() {
           <h2>Hva vi ikke gjør</h2>
           <p className="mt-2">
             Vi selger ikke data, vi har ikke et skjult abonnement, og vi
-            sperrer ikke resultatet ditt bak en betalingsmur. Skulle vi noen gang
-            legge til personvernvennlig, aggregert statistikk for å forstå
-            trafikk, sier vi tydelig fra her og holder den anonym.
+            sperrer ikke resultatet ditt bak en betalingsmur. Vi har heller ingen informasjonskapsler for statistikk.
+          </p>
+        </div>
+        <div>
+          <h2>Vi teller besøk, ikke personer</h2>
+          <p className="mt-2">
+            Serveren teller hvor mange ganger en side åpnes, en test startes eller fullføres, og delingsknappen trykkes. Vi lagrer bare dato, side og hvilket nettsted besøket kom fra. IP-adresse, svar og poengsum er ikke med, og vi lagrer ingenting på enheten din for å telle.
           </p>
         </div>
         <div>

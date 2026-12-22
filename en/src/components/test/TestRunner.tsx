@@ -3,8 +3,10 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { QUESTIONS } from "@/lib/questions";
 import { categoryMap } from "@/lib/categories";
-import { scoreTest, type Answers, type ScoreResult } from "@/lib/scoring";
+import { FULL_SCALE, scoreTest, shortScale, type Answers, type ScoreResult } from "@/lib/scoring";
+import { QUICK_MINUTES, QUICK_QUESTIONS } from "@/lib/quick";
 import { site } from "@/lib/site";
+import { track } from "@/lib/track";
 import type { Option, Question } from "@/lib/types";
 import { Button } from "@/components/ui/Button";
 import { ConstellationMind } from "@/components/brand/illustrations";
@@ -20,8 +22,11 @@ import { Stem } from "./Stem";
 import { ResultView } from "./ResultView";
 
 type Phase = "intro" | "running" | "done";
-const TOTAL_SECONDS = site.timeLimitMinutes * 60;
-const STORAGE_KEY = "noesis_test_v1";
+
+const TESTS = {
+  full: { questions: QUESTIONS, minutes: site.timeLimitMinutes, storageKey: "noesis_test_v1", scale: FULL_SCALE },
+  quick: { questions: QUICK_QUESTIONS, minutes: QUICK_MINUTES, storageKey: "noesis_quick_v1", scale: shortScale(QUICK_QUESTIONS) },
+};
 
 interface Saved {
   phase: Phase;
@@ -30,49 +35,53 @@ interface Saved {
   endsAt: number | null;
 }
 
-function persist(s: Saved) {
+function persist(key: string, s: Saved) {
   try {
-    sessionStorage.setItem(STORAGE_KEY, JSON.stringify(s));
+    sessionStorage.setItem(key, JSON.stringify(s));
   } catch {
     /* storage unavailable */
   }
 }
 
-function clearSaved() {
+function clearSaved(key: string) {
   try {
-    sessionStorage.removeItem(STORAGE_KEY);
+    sessionStorage.removeItem(key);
   } catch {
     /* ignore */
   }
 }
 
-export function TestRunner() {
+/** `children` is shown under the start screen only. */
+export function TestRunner({ kind = "full", children }: { kind?: keyof typeof TESTS; children?: React.ReactNode }) {
+  const { questions, minutes, storageKey, scale } = TESTS[kind];
+  const totalSeconds = minutes * 60;
   const [phase, setPhase] = useState<Phase>("intro");
   const [current, setCurrent] = useState(0);
   const [answers, setAnswers] = useState<Answers>({});
   const [endsAt, setEndsAt] = useState<number | null>(null);
-  const [remaining, setRemaining] = useState(TOTAL_SECONDS);
+  const [remaining, setRemaining] = useState(totalSeconds);
   const [result, setResult] = useState<ScoreResult | null>(null);
   const [hydrated, setHydrated] = useState(false);
 
   const finish = useCallback((a: Answers) => {
-    setResult(scoreTest(a));
+    setResult(scoreTest(a, scale));
+    track(`${kind}-done`);
     setPhase("done");
     setEndsAt(null);
-    persist({ phase: "done", current: 0, answers: a, endsAt: null });
+    persist(storageKey, { phase: "done", current: 0, answers: a, endsAt: null });
     if (typeof window !== "undefined") window.scrollTo({ top: 0 });
-  }, []);
+  }, [kind, scale, storageKey]);
 
   // Restore an in-progress (or finished) test after a reload — once, on mount.
   useEffect(() => {
     setHydrated(true);
     try {
-      const raw = sessionStorage.getItem(STORAGE_KEY);
+      const raw = sessionStorage.getItem(storageKey);
       if (!raw) return;
       const s = JSON.parse(raw) as Saved;
       if (s.phase === "done") {
         setAnswers(s.answers);
-        setResult(scoreTest(s.answers));
+        setResult(scoreTest(s.answers, scale));
         setPhase("done");
       } else if (s.phase === "running" && s.endsAt) {
         if (s.endsAt - Date.now() > 1000) {
@@ -88,7 +97,7 @@ export function TestRunner() {
     } catch {
       /* corrupt payload — ignore */
     }
-  }, [finish]);
+  }, [finish, scale, storageKey]);
 
   // Deadline-based timer: survives reloads because it derives from endsAt.
   useEffect(() => {
@@ -106,22 +115,23 @@ export function TestRunner() {
   // Save progress as it changes.
   useEffect(() => {
     if (!hydrated) return;
-    if (phase === "running") persist({ phase, current, answers, endsAt });
-    else if (phase === "intro") clearSaved();
-  }, [hydrated, phase, current, answers, endsAt]);
+    if (phase === "running") persist(storageKey, { phase, current, answers, endsAt });
+    else if (phase === "intro") clearSaved(storageKey);
+  }, [hydrated, phase, current, answers, endsAt, storageKey]);
 
   const start = () => {
+    track(`${kind}-start`);
     setAnswers({});
     setCurrent(0);
-    setEndsAt(Date.now() + TOTAL_SECONDS * 1000);
-    setRemaining(TOTAL_SECONDS);
+    setEndsAt(Date.now() + totalSeconds * 1000);
+    setRemaining(totalSeconds);
     setResult(null);
     setPhase("running");
     if (typeof window !== "undefined") window.scrollTo({ top: 0 });
   };
 
   const restart = () => {
-    clearSaved();
+    clearSaved(storageKey);
     setAnswers({});
     setCurrent(0);
     setEndsAt(null);
@@ -129,12 +139,18 @@ export function TestRunner() {
     setPhase("intro");
   };
 
-  if (phase === "intro") return <Intro onStart={start} />;
+  if (phase === "intro") return (
+      <>
+        <Intro onStart={start} quick={kind === "quick"} />
+        {children}
+      </>
+    );
   if (phase === "done" && result)
-    return <ResultView result={result} answers={answers} onRestart={restart} />;
+    return <ResultView result={result} answers={answers} questions={questions} quick={kind === "quick"} onRestart={restart} />;
 
   return (
     <Runner
+      questions={questions}
       current={current}
       setCurrent={setCurrent}
       answers={answers}
@@ -147,24 +163,24 @@ export function TestRunner() {
 
 /* ------------------------------- Intro ------------------------------- */
 
-function Intro({ onStart }: { onStart: () => void }) {
+function Intro({ onStart, quick }: { onStart: () => void; quick: boolean }) {
   const facts = [
-    { icon: ClockIcon, label: `${site.timeLimitMinutes} minutes`, sub: "Soft time limit" },
-    { icon: SparkIcon, label: `${site.questionCount} questions`, sub: "5 reasoning types" },
+    { icon: ClockIcon, label: quick ? "About 5 minutes" : `${site.timeLimitMinutes} minutes`, sub: quick ? `You have ${QUICK_MINUTES}` : "Soft time limit" },
+    { icon: SparkIcon, label: `${quick ? QUICK_QUESTIONS.length : site.questionCount} questions`, sub: "5 reasoning types" },
     { icon: FreeIcon, label: "100% free", sub: "Full results, no email" },
-    { icon: ShieldIcon, label: "Private", sub: "Nothing leaves your device" },
+    { icon: ShieldIcon, label: "Private", sub: "Your answers stay on your device" },
   ];
   return (
     <div className="grid items-center gap-10 md:grid-cols-[1.1fr_0.9fr]">
       <div className="animate-rise">
         <span className="inline-flex items-center gap-2 rounded-full border-2 border-ink bg-gold px-3 py-1 text-xs font-bold uppercase tracking-wide">
-          Free IQ Test
+          {quick ? "Quick IQ test" : "Free IQ Test"}
         </span>
         <h1 className="mt-4 font-display text-4xl font-black leading-[1.05] sm:text-5xl">
-          Ready to find your number?
+          {quick ? "Test your IQ in 5 minutes" : "Ready to find your number?"}
         </h1>
         <p className="mt-4 max-w-md text-lg leading-relaxed text-ink-soft">
-          {site.questionCount} culture-fair questions across five kinds of
+          {quick ? QUICK_QUESTIONS.length : site.questionCount} culture-fair questions across five kinds of
           reasoning. Work quickly but carefully — questions get harder as you
           go. You&apos;ll get a full breakdown the moment you finish.
         </p>
@@ -205,6 +221,7 @@ function Intro({ onStart }: { onStart: () => void }) {
 /* ------------------------------ Runner ------------------------------ */
 
 function Runner({
+  questions,
   current,
   setCurrent,
   answers,
@@ -212,6 +229,7 @@ function Runner({
   remaining,
   onFinish,
 }: {
+  questions: Question[];
   current: number;
   setCurrent: (n: number) => void;
   answers: Answers;
@@ -219,13 +237,13 @@ function Runner({
   remaining: number;
   onFinish: () => void;
 }) {
-  const q = QUESTIONS[current];
-  const isLast = current === QUESTIONS.length - 1;
+  const q = questions[current];
+  const isLast = current === questions.length - 1;
   const answeredCount = useMemo(
     () => Object.values(answers).filter((v) => v != null).length,
     [answers],
   );
-  const progress = ((current + 1) / QUESTIONS.length) * 100;
+  const progress = ((current + 1) / questions.length) * 100;
   const lowTime = remaining <= 60;
 
   const select = (i: number) =>
@@ -296,7 +314,7 @@ function Runner({
         <div className="text-sm font-semibold text-ink-soft">
           Question{" "}
           <span className="text-ink">
-            {current + 1}/{QUESTIONS.length}
+            {current + 1}/{questions.length}
           </span>
         </div>
         <div
@@ -367,7 +385,7 @@ function Runner({
 
       {/* Jump dots */}
       <div className="mt-5 flex flex-wrap justify-center gap-1.5">
-        {QUESTIONS.map((qq, i) => {
+        {questions.map((qq, i) => {
           const done = answers[qq.id] != null;
           const here = i === current;
           return (

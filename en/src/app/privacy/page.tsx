@@ -49,9 +49,13 @@ export default function Privacy() {
           <h2>What we don&apos;t do</h2>
           <p className="mt-2">
             We don&apos;t sell data, we don&apos;t run a hidden subscription, and
-            we don&apos;t paywall your result. If we ever add privacy-respecting,
-            aggregate analytics to understand traffic, we&apos;ll say so clearly
-            here and keep it anonymous.
+            we don&apos;t paywall your result. We set no cookies for statistics either.
+          </p>
+        </div>
+        <div>
+          <h2>We count visits, not people</h2>
+          <p className="mt-2">
+            Our server counts how often a page is opened, a test is started or finished, and the share button is pressed. We store only the date, the page and which website the visit came from. IP address, answers and scores are not included, and we store nothing on your device to count.
           </p>
         </div>
         <div>

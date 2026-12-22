@@ -6,6 +6,7 @@ const cols = [
     title: "The test",
     links: [
       { href: "/test", label: "Take the IQ test" },
+      { href: "/quick-test", label: "Quick test" },
       { href: "/how-it-works", label: "How it works" },
       { href: "/methodology", label: "Methodology" },
     ],

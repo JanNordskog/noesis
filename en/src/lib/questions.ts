@@ -422,4 +422,3 @@ export const QUESTIONS: Question[] = [
   },
 ];
 
-export const TOTAL_WEIGHT = QUESTIONS.reduce((s, q) => s + q.difficulty, 0);

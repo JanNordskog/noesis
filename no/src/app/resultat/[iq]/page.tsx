@@ -45,12 +45,17 @@ export default async function SharedResult({ params }: Props) {
           </a>
         </p>
       </div>
-      <ButtonLink href="/test" size="lg" className="mt-8">
-        Ta den gratis testen <ArrowRightIcon className="h-5 w-5" />
-      </ButtonLink>
+      <div className="mt-8 flex flex-wrap justify-center gap-3">
+        <ButtonLink href="/hurtigtest" size="lg">
+          Ta hurtigtesten på 5 min <ArrowRightIcon className="h-5 w-5" />
+        </ButtonLink>
+        <ButtonLink href="/test" size="lg" variant="secondary">
+          Ta den fulle testen
+        </ButtonLink>
+      </div>
       <p className="mt-4 text-sm text-ink-soft">
-        {site.questionCount} oppgaver på rundt {site.timeLimitMinutes} minutter.
-        Hele resultatet med en gang, uten e-post eller betaling.
+        Hele resultatet med en gang, uten e-post eller betaling. Den fulle testen har{" "}
+        {site.questionCount} oppgaver og er mer nøyaktig.
       </p>
     </section>
   );

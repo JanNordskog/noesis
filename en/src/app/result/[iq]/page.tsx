@@ -45,12 +45,17 @@ export default async function SharedResult({ params }: Props) {
           </a>
         </p>
       </div>
-      <ButtonLink href="/test" size="lg" className="mt-8">
-        Take the free test <ArrowRightIcon className="h-5 w-5" />
-      </ButtonLink>
+      <div className="mt-8 flex flex-wrap justify-center gap-3">
+        <ButtonLink href="/quick-test" size="lg">
+          Take the 5-minute test <ArrowRightIcon className="h-5 w-5" />
+        </ButtonLink>
+        <ButtonLink href="/test" size="lg" variant="secondary">
+          Take the full test
+        </ButtonLink>
+      </div>
       <p className="mt-4 text-sm text-ink-soft">
-        {site.questionCount} questions in about {site.timeLimitMinutes} minutes.
-        Your full result right away, with no email or payment.
+        Your full result right away, with no email or payment. The full test has{" "}
+        {site.questionCount} questions and is more accurate.
       </p>
     </section>
   );

@@ -1,9 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import { QUESTIONS } from "@/lib/questions";
 import type { Answers, ScoreResult } from "@/lib/scoring";
 import { site } from "@/lib/site";
+import { track } from "@/lib/track";
+import type { Question } from "@/lib/types";
 import { Button, ButtonLink } from "@/components/ui/Button";
 import { Radar } from "./Radar";
 import { BellCurve } from "./BellCurve";
@@ -19,16 +20,21 @@ import {
 export function ResultView({
   result,
   answers,
+  questions,
+  quick,
   onRestart,
 }: {
   result: ScoreResult;
   answers: Answers;
+  questions: Question[];
+  quick: boolean;
   onRestart: () => void;
 }) {
   const [copied, setCopied] = useState(false);
   const [showReview, setShowReview] = useState(false);
 
   const share = async () => {
+    track("share");
     const text = `Jeg fikk ${result.iq} på IQ-testen til Noēsis. Klarer du å slå meg? Gratis, uten registrering:`;
     const url = `${site.url}/resultat/${result.iq}`;
     if (typeof navigator !== "undefined" && navigator.share) {
@@ -105,7 +111,19 @@ export function ResultView({
         Lenken viser bare IQ-tallet ditt, ikke navn eller svar.
       </p>
 
-      {/* Breakdown */}
+      {quick ? (
+        <div className="mt-8 flex flex-wrap items-center justify-between gap-4 rounded-[var(--radius-card)] border-2 border-ink bg-gold/30 p-6">
+          <div className="max-w-lg">
+            <h3 className="font-display text-xl font-bold">Vil du ha et sikrere tall?</h3>
+            <p className="mt-1 text-sm text-ink-soft">
+              Hurtigtesten har bare 10 oppgaver, så feilmarginen er stor. Den fulle testen har 30 nye oppgaver og viser hvordan du gjør det i hver kategori.
+            </p>
+          </div>
+          <ButtonLink href="/test">
+            Ta hele testen <ArrowRightIcon className="h-4 w-4" />
+          </ButtonLink>
+        </div>
+      ) : (
       <div className="mt-8 grid gap-5 md:grid-cols-2">
         <div className="rounded-[var(--radius-card)] border-2 border-line bg-white p-6">
           <h3 className="font-display text-xl font-bold">Kognitiv profil</h3>
@@ -138,6 +156,7 @@ export function ResultView({
           </ul>
         </div>
       </div>
+      )}
 
       {/* Review toggle */}
       <div className="mt-8">
@@ -152,7 +171,7 @@ export function ResultView({
         </button>
         {showReview && (
           <ol className="mt-4 space-y-4">
-            {QUESTIONS.map((q, i) => {
+            {questions.map((q, i) => {
               const picked = answers[q.id];
               const correct = picked === q.answer;
               return (
@@ -217,7 +236,7 @@ export function ResultView({
       {/* Disclaimer + CTA */}
       <div className="mt-6 rounded-[var(--radius-card)] border-2 border-line bg-paper-deep/60 p-6 text-sm leading-relaxed text-ink-soft">
         <strong className="text-ink">Om nøyaktigheten.</strong> Dette er en
-        gratis screeningtest med {site.questionCount} oppgaver, laget for
+        gratis screeningtest med {questions.length} oppgaver, laget for
         nysgjerrighet og selvinnsikt — ikke en klinisk gjennomført, individuelt
         normert vurdering som WAIS. Se på tallet som et morsomt estimat med en
         bred feilmargin, ikke en diagnose. Les mer på{" "}
@@ -255,7 +274,7 @@ function Chip({
 }
 
 function labelFor(
-  q: (typeof QUESTIONS)[number],
+  q: Question,
   index: number,
 ): React.ReactNode {
   const opt = q.options[index];

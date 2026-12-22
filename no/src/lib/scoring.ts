@@ -1,6 +1,6 @@
 import { CATEGORIES } from "./categories";
-import { QUESTIONS, TOTAL_WEIGHT } from "./questions";
-import type { Category } from "./types";
+import { QUESTIONS } from "./questions";
+import type { Category, Question } from "./types";
 import { normalCdf } from "./iq";
 
 export type Answers = Record<string, number | null>;
@@ -72,14 +72,31 @@ function rarity(percentile: number): string {
   return `Rundt ${Math.max(1, Math.round(percentile))}. persentil`;
 }
 
-export function scoreTest(answers: Answers): ScoreResult {
+export interface Scale {
+  questions: Question[];
+  reliability: number;
+  min: number;
+  max: number;
+}
+
+export const FULL_SCALE: Scale = { questions: QUESTIONS, reliability: 0.82, min: 55, max: 145 };
+
+/** The same scale for a shorter test: reliability follows from the length (Spearman–Brown). */
+export function shortScale(questions: Question[]): Scale {
+  const k = questions.length / QUESTIONS.length;
+  const r = FULL_SCALE.reliability;
+  return { questions, reliability: (k * r) / (1 + (k - 1) * r), min: 70, max: 130 };
+}
+
+export function scoreTest(answers: Answers, scale: Scale = FULL_SCALE): ScoreResult {
+  const { questions, reliability } = scale;
   let weightedCorrect = 0;
   let correct = 0;
 
   const byCat: Record<string, { correct: number; total: number }> = {};
   for (const c of CATEGORIES) byCat[c.key] = { correct: 0, total: 0 };
 
-  for (const q of QUESTIONS) {
+  for (const q of questions) {
     byCat[q.category].total += 1;
     if (answers[q.id] === q.answer) {
       correct += 1;
@@ -88,7 +105,7 @@ export function scoreTest(answers: Answers): ScoreResult {
     }
   }
 
-  const weightedRatio = weightedCorrect / TOTAL_WEIGHT;
+  const weightedRatio = weightedCorrect / questions.reduce((sum, q) => sum + q.difficulty, 0);
 
   // Correct for guessing: every item is 4-option multiple choice, so pure
   // chance earns ~25% of the weight. Strip that floor before mapping.
@@ -97,12 +114,12 @@ export function scoreTest(answers: Answers): ScoreResult {
 
   // Map the chance-corrected performance to a deviation IQ (mean 100, SD 15).
   // Calibrated so a typical timed run (~0.40 corrected) lands near 100.
-  const clamp = (n: number) => Math.max(55, Math.min(145, n));
+  const clamp = (n: number) => Math.max(scale.min, Math.min(scale.max, n));
   const iq = clamp(Math.round(100 + 70 * (corrected - 0.4)));
 
   // Standard error of measurement for a short screening test (reliability ~0.82):
   // SEM = SD * sqrt(1 - r). We report a ±1-SEM "likely range".
-  const sem = Math.round(15 * Math.sqrt(1 - 0.82)); // ≈ 6
+  const sem = Math.round(15 * Math.sqrt(1 - reliability)); // ≈ 6 for the full test, 9 for the quick one
   const ciLow = clamp(iq - sem);
   const ciHigh = clamp(iq + sem);
 
@@ -127,7 +144,7 @@ export function scoreTest(answers: Answers): ScoreResult {
     iq,
     percentile,
     correct,
-    total: QUESTIONS.length,
+    total: questions.length,
     weightedRatio,
     sem,
     ciLow,

@@ -61,8 +61,8 @@ export default function Home() {
                 Take the free test
                 <ArrowRightIcon className="h-5 w-5" />
               </ButtonLink>
-              <ButtonLink href="/how-it-works" size="lg" variant="secondary">
-                How it works
+              <ButtonLink href="/quick-test" size="lg" variant="secondary">
+                Quick 5-minute test
               </ButtonLink>
             </div>
             <ul className="mt-7 flex flex-wrap gap-x-6 gap-y-2 text-sm font-medium text-ink-soft">

@@ -62,8 +62,8 @@ export default function Home() {
                 Ta gratis test
                 <ArrowRightIcon className="h-5 w-5" />
               </ButtonLink>
-              <ButtonLink href="/how-it-works" size="lg" variant="secondary">
-                Slik fungerer det
+              <ButtonLink href="/hurtigtest" size="lg" variant="secondary">
+                Hurtigtest på 5 min
               </ButtonLink>
             </div>
             <ul className="mt-7 flex flex-wrap gap-x-6 gap-y-2 text-sm font-medium text-ink-soft">
