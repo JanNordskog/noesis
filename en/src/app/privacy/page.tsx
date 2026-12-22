@@ -57,17 +57,10 @@ export default function Privacy() {
         <div>
           <h2>Sharing is your choice</h2>
           <p className="mt-2">
-            If you tap &ldquo;share my score&rdquo;, your device&apos;s share
-            sheet or clipboard is used to compose a message that <em>you</em> send.
-            We don&apos;t see it.
-          </p>
-        </div>
-        <div>
-          <h2>Contact</h2>
-          <p className="mt-2">
-            Questions about privacy? This is a template policy for a static site —
-            replace this line with your preferred contact address before going
-            live.
+            If you tap &ldquo;Challenge a friend&rdquo;, we make a link with your
+            IQ score in the address. It only goes out if <em>you</em> send it.
+            Anyone who opens it loads a page with that score from our server,
+            but your name and answers are never included.
           </p>
         </div>
       </div>

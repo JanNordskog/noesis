@@ -1,6 +1,7 @@
 import { CATEGORIES } from "./categories";
 import { QUESTIONS, TOTAL_WEIGHT } from "./questions";
 import type { Category } from "./types";
+import { normalCdf } from "./iq";
 
 export type Answers = Record<string, number | null>;
 
@@ -25,18 +26,6 @@ export interface ScoreResult {
   rarity: string;
   band: { label: string; blurb: string };
   categories: CategoryScore[];
-}
-
-/** Standard normal CDF (Abramowitz & Stegun 7.1.26). */
-function normalCdf(z: number): number {
-  const t = 1 / (1 + 0.2316419 * Math.abs(z));
-  const d = 0.3989422804014327 * Math.exp(-(z * z) / 2);
-  const p =
-    d *
-    t *
-    (0.319381530 +
-      t * (-0.356563782 + t * (1.781477937 + t * (-1.821255978 + t * 1.330274429))));
-  return z >= 0 ? 1 - p : p;
 }
 
 function band(iq: number): { label: string; blurb: string } {

@@ -29,14 +29,14 @@ export function ResultView({
   const [showReview, setShowReview] = useState(false);
 
   const share = async () => {
-    const text = `Jeg fikk ${result.iq} på den gratis IQ-testen til Noēsis (${result.rarity.toLowerCase()}). Ingen registrering, ingen betalingsmur — prøv den:`;
-    const url = site.url;
+    const text = `Jeg fikk ${result.iq} på IQ-testen til Noēsis. Klarer du å slå meg? Gratis, uten registrering:`;
+    const url = `${site.url}/resultat/${result.iq}`;
     if (typeof navigator !== "undefined" && navigator.share) {
       try {
         await navigator.share({ title: "Noēsis IQ Test", text, url });
         return;
-      } catch {
-        /* user cancelled */
+      } catch (e) {
+        if ((e as Error).name === "AbortError") return; // closed the share sheet
       }
     }
     try {
@@ -94,13 +94,16 @@ export function ResultView({
       <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
         <Button onClick={share} size="lg">
           <ShareIcon className="h-5 w-5" />
-          {copied ? "Lenke kopiert!" : "Del resultatet mitt"}
+          {copied ? "Lenke kopiert!" : "Utfordre en venn"}
         </Button>
         <Button variant="secondary" size="lg" onClick={onRestart}>
           <RestartIcon className="h-5 w-5" />
           Ta testen på nytt
         </Button>
       </div>
+      <p className="mt-3 text-center text-xs text-ink-soft">
+        Lenken viser bare IQ-tallet ditt, ikke navn eller svar.
+      </p>
 
       {/* Breakdown */}
       <div className="mt-8 grid gap-5 md:grid-cols-2">

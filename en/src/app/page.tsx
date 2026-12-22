@@ -273,8 +273,12 @@ export default function Home() {
         <p className="mx-auto mt-4 max-w-3xl text-sm leading-relaxed text-ink-soft">
           The shares follow from the normal distribution. An online test gives
           an estimate with a margin of error, not a diagnosis.{" "}
+          <a href="/iq-scale" className="font-semibold text-violet underline">
+            Look up what any IQ score means
+          </a>
+          {", "}
           <a href="/methodology" className="font-semibold text-violet underline">
-            See how we calculate the score
+            see how we calculate the score
           </a>
           , or{" "}
           <a href="/practice" className="font-semibold text-violet underline">

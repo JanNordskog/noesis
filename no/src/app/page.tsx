@@ -277,8 +277,12 @@ export default function Home() {
         <p className="mx-auto mt-4 max-w-3xl text-sm leading-relaxed text-ink-soft">
           Andelene følger av normalfordelingen. En nettest gir et estimat med
           feilmargin, ikke en diagnose.{" "}
+          <a href="/iq-skala" className="font-semibold text-violet underline">
+            Finn ut hva et IQ-tall betyr
+          </a>
+          {", "}
           <a href="/methodology" className="font-semibold text-violet underline">
-            Se hvordan vi regner ut poengsummen
+            se hvordan vi regner ut poengsummen
           </a>
           , eller{" "}
           <a href="/practice" className="font-semibold text-violet underline">

@@ -15,6 +15,7 @@ const cols = [
     links: [
       { href: "/practice", label: "Practice mode" },
       { href: "/faq", label: "FAQ" },
+      { href: "/iq-scale", label: "IQ scale and calculator" },
       { href: "/noesis-vs-mensa", label: "Noēsis vs Mensa" },
       { href: "/#categories", label: "Question types" },
       { href: "/#sample", label: "Sample question" },

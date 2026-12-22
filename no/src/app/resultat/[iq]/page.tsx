@@ -1,0 +1,57 @@
+import type { Metadata } from "next";
+import { ButtonLink } from "@/components/ui/Button";
+import { BellCurve } from "@/components/test/BellCurve";
+import { ArrowRightIcon } from "@/components/brand/icons";
+import { percentBelow, scoreParams } from "@/lib/iq";
+import { site } from "@/lib/site";
+
+type Props = { params: Promise<{ iq: string }> };
+
+export const dynamicParams = false;
+export const generateStaticParams = scoreParams;
+
+// Laget for lenker mellom venner, ikke for Google: 91 nesten like sider skal ikke indekseres.
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { iq } = await params;
+  const title = `Jeg fikk ${iq} på IQ-testen. Klarer du å slå meg?`;
+  const description = `Ta den samme gratis testen: ${site.questionCount} oppgaver, resultat med en gang, ingen registrering.`;
+  return {
+    title,
+    description,
+    robots: { index: false, follow: true },
+    alternates: { canonical: `/resultat/${iq}` },
+    openGraph: { title, description, url: `/resultat/${iq}`, type: "website" },
+    twitter: { card: "summary_large_image", title, description },
+  };
+}
+
+export default async function SharedResult({ params }: Props) {
+  const iq = Number((await params).iq);
+  return (
+    <section className="container-x max-w-2xl py-12 text-center md:py-16">
+      <p className="font-display text-sm font-bold uppercase tracking-[0.18em] text-violet">
+        Du er utfordret
+      </p>
+      <h1 className="mt-3 font-display text-4xl font-black leading-tight sm:text-5xl">
+        Noen fikk <span className="text-violet">{iq}</span>. Klarer du å slå det?
+      </h1>
+      <div className="mt-8 rounded-[var(--radius-card)] border-2 border-ink bg-white p-6 shadow-[var(--shadow-pop)]">
+        <BellCurve iq={iq} />
+        <p className="mt-3 text-ink-soft">
+          En IQ på {iq} er høyere enn omtrent {Math.round(percentBelow(iq))} % av
+          befolkningen.{" "}
+          <a href="/iq-skala" className="font-semibold text-violet underline">
+            Se hele IQ-skalaen
+          </a>
+        </p>
+      </div>
+      <ButtonLink href="/test" size="lg" className="mt-8">
+        Ta den gratis testen <ArrowRightIcon className="h-5 w-5" />
+      </ButtonLink>
+      <p className="mt-4 text-sm text-ink-soft">
+        {site.questionCount} oppgaver på rundt {site.timeLimitMinutes} minutter.
+        Hele resultatet med en gang, uten e-post eller betaling.
+      </p>
+    </section>
+  );
+}

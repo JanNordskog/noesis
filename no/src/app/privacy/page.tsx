@@ -43,7 +43,7 @@ export default function Privacy() {
           <p className="mt-2">
             Testen regnes ut i sin helhet i nettleseren din med JavaScript. De
             enkelte svarene dine og poengsummen din blir <strong>ikke</strong>{" "}
-            sendt til eller lagret på serverne våre.
+            sendt til eller lagret på serverne våre når du tar testen.
           </p>
         </div>
         <div>
@@ -58,16 +58,10 @@ export default function Privacy() {
         <div>
           <h2>Deling er ditt valg</h2>
           <p className="mt-2">
-            Hvis du trykker «del resultatet mitt», brukes delingsfunksjonen eller
-            utklippstavlen på enheten din til å lage en melding som <em>du</em>{" "}
-            sender. Vi ser den ikke.
-          </p>
-        </div>
-        <div>
-          <h2>Kontakt</h2>
-          <p className="mt-2">
-            Spørsmål om personvern? Dette er en mal for en statisk side — bytt ut
-            denne linjen med ønsket kontaktadresse før du publiserer.
+            Hvis du trykker «Utfordre en venn», lages en lenke med IQ-tallet
+            ditt i adressen. Den sendes bare hvis <em>du</em> sender den. Når
+            noen åpner lenken, henter de siden med tallet fra serveren vår, men
+            verken navnet ditt eller svarene dine er med.
           </p>
         </div>
       </div>

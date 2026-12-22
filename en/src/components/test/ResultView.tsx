@@ -29,14 +29,14 @@ export function ResultView({
   const [showReview, setShowReview] = useState(false);
 
   const share = async () => {
-    const text = `I scored ${result.iq} on the Noēsis free IQ test (${result.rarity.toLowerCase()}). No sign-up, no paywall — try it:`;
-    const url = site.url;
+    const text = `I scored ${result.iq} on the Noēsis IQ test. Can you beat me? Free, no sign-up:`;
+    const url = `${site.url}/result/${result.iq}`;
     if (typeof navigator !== "undefined" && navigator.share) {
       try {
         await navigator.share({ title: "Noēsis IQ Test", text, url });
         return;
-      } catch {
-        /* user cancelled */
+      } catch (e) {
+        if ((e as Error).name === "AbortError") return; // closed the share sheet
       }
     }
     try {
@@ -94,13 +94,16 @@ export function ResultView({
       <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
         <Button onClick={share} size="lg">
           <ShareIcon className="h-5 w-5" />
-          {copied ? "Link copied!" : "Share my score"}
+          {copied ? "Link copied!" : "Challenge a friend"}
         </Button>
         <Button variant="secondary" size="lg" onClick={onRestart}>
           <RestartIcon className="h-5 w-5" />
           Retake the test
         </Button>
       </div>
+      <p className="mt-3 text-center text-xs text-ink-soft">
+        The link shows only your IQ score, not your name or answers.
+      </p>
 
       {/* Breakdown */}
       <div className="mt-8 grid gap-5 md:grid-cols-2">
