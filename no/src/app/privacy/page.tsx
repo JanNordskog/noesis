@@ -57,7 +57,7 @@ export default function Privacy() {
         <div>
           <h2>Vi teller besøk, ikke personer</h2>
           <p className="mt-2">
-            Serveren teller hvor mange ganger en side åpnes, en test startes eller fullføres, og delingsknappen trykkes. Vi lagrer bare dato, side og hvilket nettsted besøket kom fra. For hurtigtesten teller vi også hvor mange som får 0, 1, 2 og opp til 10 riktige, slik at vi kan justere skalaen. IP-adresse og svar er ikke med, så vi kan ikke se hvem som fikk hva. Vi lagrer ingenting på enheten din for å telle.
+            Serveren teller hvor mange ganger en side åpnes og faktisk brukes, en test startes eller fullføres, og delingsknappen trykkes. Vi lagrer bare dato, side, om det var mobil eller datamaskin, og hvilket nettsted besøket kom fra. For hurtigtesten teller vi også hvor mange som får 0, 1, 2 og opp til 10 riktige, slik at vi kan justere skalaen. IP-adresse og svar er ikke med, så vi kan ikke se hvem som fikk hva. Vi lagrer ingenting på enheten din for å telle.
           </p>
         </div>
         <div>

@@ -52,7 +52,7 @@ export default function Privacy() {
         <div>
           <h2>Vi tæller besøg, ikke personer</h2>
           <p className="mt-2">
-            Serveren tæller, hvor mange gange en side åbnes, en test startes eller gennemføres, og der trykkes på deleknappen. Vi gemmer kun dato, side og hvilket websted besøget kom fra. For hurtigtesten tæller vi også, hvor mange der får 0, 1, 2 og op til 10 rigtige, så vi kan justere skalaen. IP-adresse og svar er ikke med, så vi kan ikke se, hvem der fik hvad. Vi gemmer intet på din enhed for at tælle.
+            Serveren tæller, hvor mange gange en side åbnes og faktisk bruges, en test startes eller gennemføres, og der trykkes på deleknappen. Vi gemmer kun dato, side, om det var mobil eller computer, og hvilket websted besøget kom fra. For hurtigtesten tæller vi også, hvor mange der får 0, 1, 2 og op til 10 rigtige, så vi kan justere skalaen. IP-adresse og svar er ikke med, så vi kan ikke se, hvem der fik hvad. Vi gemmer intet på din enhed for at tælle.
           </p>
         </div>
         <div>

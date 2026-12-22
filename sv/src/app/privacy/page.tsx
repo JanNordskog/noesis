@@ -52,7 +52,7 @@ export default function Privacy() {
         <div>
           <h2>Vi räknar besök, inte personer</h2>
           <p className="mt-2">
-            Servern räknar hur många gånger en sida öppnas, ett test startas eller slutförs och delningsknappen trycks. Vi sparar bara datum, sida och vilken webbplats besöket kom från. För snabbtestet räknar vi också hur många som får 0, 1, 2 och upp till 10 rätt, så att vi kan justera skalan. IP-adress och svar ingår inte, så vi kan inte se vem som fick vad. Vi lagrar ingenting på din enhet för att räkna.
+            Servern räknar hur många gånger en sida öppnas och faktiskt används, ett test startas eller slutförs och delningsknappen trycks. Vi sparar bara datum, sida, om det var mobil eller dator och vilken webbplats besöket kom från. För snabbtestet räknar vi också hur många som får 0, 1, 2 och upp till 10 rätt, så att vi kan justera skalan. IP-adress och svar ingår inte, så vi kan inte se vem som fick vad. Vi lagrar ingenting på din enhet för att räkna.
           </p>
         </div>
         <div>
