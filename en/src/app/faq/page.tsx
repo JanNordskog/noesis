@@ -1,3 +1,4 @@
+import { alternates } from "@/lib/languages";
 import type { Metadata } from "next";
 import { ButtonLink } from "@/components/ui/Button";
 import { ArrowRightIcon } from "@/components/brand/icons";
@@ -8,7 +9,7 @@ export const metadata: Metadata = {
   title: "IQ Test FAQ — Is It Free, How It's Scored, What's a Good Score",
   description:
     "Answers to common questions about the Noēsis free IQ test: whether it's really free, how the score is calculated, how accurate online IQ tests are, and what counts as a good score.",
-  alternates: { canonical: "/faq" },
+  alternates: alternates("/faq"),
 };
 
 export default function FaqPage() {

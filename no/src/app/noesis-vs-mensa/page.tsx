@@ -1,3 +1,4 @@
+import { alternates } from "@/lib/languages";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ButtonLink } from "@/components/ui/Button";
@@ -12,13 +13,7 @@ const challenge = "https://www.mensa.org/mensa-iq-challenge/";
 export const metadata: Metadata = {
   title: { absolute: title },
   description,
-  alternates: {
-    canonical: path,
-    languages: {
-      nb: `https://noesistest.no${path}`,
-      en: `https://en.noesistest.no${path}`,
-    },
-  },
+  alternates: alternates(path),
   openGraph: { title, description, url: path, type: "article", images: ["/opengraph-image"] },
   twitter: { card: "summary_large_image", title, description, images: ["/opengraph-image"] },
 };

@@ -1,3 +1,4 @@
+import { alternates } from "@/lib/languages";
 import type { Metadata } from "next";
 import { site } from "@/lib/site";
 import { JsonLd, breadcrumbLd } from "@/components/seo/JsonLd";
@@ -6,7 +7,7 @@ export const metadata: Metadata = {
   title: "Personvern — svarene dine forlater aldri enheten din",
   description:
     "Noēsis-IQ-testen er privat fra grunnen av: ingen konto, ingen e-post, og svarene dine regnes ut i sin helhet i nettleseren din. Les personvernerklæringen vår i klartekst.",
-  alternates: { canonical: "/privacy" },
+  alternates: alternates("/privacy"),
 };
 
 export default function Privacy() {

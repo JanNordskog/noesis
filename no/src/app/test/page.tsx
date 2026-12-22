@@ -1,3 +1,4 @@
+import { alternates } from "@/lib/languages";
 import type { Metadata } from "next";
 import { TestRunner } from "@/components/test/TestRunner";
 import { JsonLd, breadcrumbLd, quizLd } from "@/components/seo/JsonLd";
@@ -6,7 +7,7 @@ import { site } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Ta den gratis IQ-testen — 30 oppgaver, umiddelbare resultater",
   description: `Start ${site.name}-IQ-testen: ${site.questionCount} kulturnøytrale oppgaver på rundt ${site.timeLimitMinutes} minutter. Få din estimerte IQ og full kategorioversikt umiddelbart — uten registrering, uten betalingsmur.`,
-  alternates: { canonical: "/test" },
+  alternates: alternates("/test"),
   openGraph: {
     title: `Ta den gratis IQ-testen til ${site.name}`,
     description: `${site.questionCount} oppgaver, umiddelbare resultater, ingen registrering.`,

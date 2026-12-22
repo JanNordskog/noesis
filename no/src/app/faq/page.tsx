@@ -1,3 +1,4 @@
+import { alternates } from "@/lib/languages";
 import type { Metadata } from "next";
 import { ButtonLink } from "@/components/ui/Button";
 import { ArrowRightIcon } from "@/components/brand/icons";
@@ -8,7 +9,7 @@ export const metadata: Metadata = {
   title: "Vanlige spørsmål om IQ-testen — gratis, poengberegning og god skår",
   description:
     "Svar på vanlige spørsmål om den gratis IQ-testen til Noēsis: om den virkelig er gratis, hvordan poengsummen beregnes, hvor nøyaktige IQ-tester på nett er, og hva som regnes som en god skår.",
-  alternates: { canonical: "/faq" },
+  alternates: alternates("/faq"),
 };
 
 export default function FaqPage() {

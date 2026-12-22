@@ -1,3 +1,4 @@
+import { alternates } from "@/lib/languages";
 import type { Metadata } from "next";
 import { ButtonLink } from "@/components/ui/Button";
 import { ArrowRightIcon } from "@/components/brand/icons";
@@ -9,7 +10,7 @@ export const metadata: Metadata = {
   title: "Metode — slik estimerer vi IQ-en din (og begrensningene)",
   description:
     "Den ærlige metoden bak Noēsis-IQ-testen: vanskelighetsvektet poengberegning som plasseres på en avviks-IQ (gjennomsnitt 100, SD 15), hvorfor de fleste skårer 85–115, og hvorfor en test på nett er et estimat, ikke en diagnose.",
-  alternates: { canonical: "/methodology" },
+  alternates: alternates("/methodology"),
 };
 
 export default function Methodology() {

@@ -1,3 +1,4 @@
+import { alternates } from "@/lib/languages";
 import type { Metadata } from "next";
 import { Fraunces, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
@@ -38,7 +39,7 @@ export const metadata: Metadata = {
     "test iq gratis",
   ],
   authors: [{ name: site.name }],
-  alternates: { canonical: "/" },
+  alternates: alternates("/"),
   openGraph: {
     type: "website",
     locale: site.locale,

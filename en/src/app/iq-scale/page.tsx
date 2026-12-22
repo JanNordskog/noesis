@@ -1,3 +1,4 @@
+import { alternates } from "@/lib/languages";
 import type { Metadata } from "next";
 import { ButtonLink } from "@/components/ui/Button";
 import { IqLookup } from "@/components/IqLookup";
@@ -12,13 +13,7 @@ const description =
 export const metadata: Metadata = {
   title,
   description,
-  alternates: {
-    canonical: "/iq-scale",
-    languages: {
-      nb: "https://noesistest.no/iq-skala",
-      en: "https://en.noesistest.no/iq-scale",
-    },
-  },
+  alternates: alternates("/iq-scale"),
   openGraph: { title, description, url: "/iq-scale", type: "article", images: ["/opengraph-image"] },
 };
 

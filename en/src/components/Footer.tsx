@@ -1,4 +1,5 @@
 import { Mark } from "@/components/brand/Logo";
+import { LANGUAGES } from "@/lib/languages";
 import { site } from "@/lib/site";
 
 const cols = [
@@ -67,6 +68,19 @@ export function Footer() {
           </div>
         ))}
       </div>
+      <nav className="container-x flex flex-wrap gap-x-5 gap-y-2 pb-8 text-sm">
+        {LANGUAGES.map((l) => (
+          <a
+            key={l.code}
+            href={l.url}
+            hrefLang={l.code}
+            lang={l.code}
+            className="text-paper/75 transition-colors hover:text-paper"
+          >
+            {l.label}
+          </a>
+        ))}
+      </nav>
       <div className="border-t border-paper/15">
         <div className="container-x flex flex-col items-center justify-between gap-2 py-5 text-xs text-paper/55 sm:flex-row">
           <p>

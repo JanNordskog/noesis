@@ -1,3 +1,4 @@
+import { alternates } from "@/lib/languages";
 import type { Metadata } from "next";
 import { ButtonLink } from "@/components/ui/Button";
 import {
@@ -24,7 +25,7 @@ import { site } from "@/lib/site";
 import type { Category } from "@/lib/types";
 import { JsonLd, faqLd } from "@/components/seo/JsonLd";
 
-export const metadata: Metadata = { alternates: { canonical: "/" } };
+export const metadata: Metadata = { alternates: alternates("/") };
 
 const CAT_ICONS: Record<Category, typeof MatrixIcon> = {
   matrix: MatrixIcon,

@@ -1,3 +1,4 @@
+import { alternates } from "@/lib/languages";
 import type { Metadata } from "next";
 import { Fraunces, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
@@ -37,7 +38,7 @@ export const metadata: Metadata = {
     "real iq test",
   ],
   authors: [{ name: site.name }],
-  alternates: { canonical: "/" },
+  alternates: alternates("/"),
   openGraph: {
     type: "website",
     url: SITE_URL,

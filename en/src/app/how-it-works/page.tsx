@@ -1,3 +1,4 @@
+import { alternates } from "@/lib/languages";
 import type { Metadata } from "next";
 import { ButtonLink } from "@/components/ui/Button";
 import {
@@ -17,7 +18,7 @@ export const metadata: Metadata = {
   title: "How the IQ Test Works — Question Types & Scoring Explained",
   description:
     "How the Noēsis IQ test works: 30 culture-fair questions across five reasoning types, a soft 30-minute timer, and an instant deviation-IQ score (mean 100, SD 15) with a full breakdown.",
-  alternates: { canonical: "/how-it-works" },
+  alternates: alternates("/how-it-works"),
 };
 
 const CAT_ICONS: Record<Category, typeof MatrixIcon> = {

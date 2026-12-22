@@ -1,3 +1,4 @@
+import { alternates } from "@/lib/languages";
 import type { Metadata } from "next";
 import { PracticeRunner } from "@/components/practice/PracticeRunner";
 import { JsonLd, breadcrumbLd } from "@/components/seo/JsonLd";
@@ -6,7 +7,7 @@ import { site } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Gratis IQ-øving — tren etter kategori med umiddelbar tilbakemelding",
   description: `Øv til ${site.name}-IQ-testen gratis. Tren på abstrakte matriser, tallrekker, verbale, logiske og romlige oppgaver én om gangen, med umiddelbar tilbakemelding, forklaringer og løsningsstrategier. Atskilt fra den ekte testen.`,
-  alternates: { canonical: "/practice" },
+  alternates: alternates("/practice"),
   openGraph: {
     title: `Øv og tren — ${site.name}`,
     description:

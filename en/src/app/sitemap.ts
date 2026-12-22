@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { SITE_URL } from "@/lib/site";
+import { alternates } from "@/lib/languages";
 
 /** Update when page content changes. */
 const LAST_MODIFIED = "2026-12-22";
@@ -8,9 +8,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const routes = [
     { path: "/", priority: 1, freq: "weekly" as const },
     { path: "/test", priority: 0.9, freq: "weekly" as const },
-    { path: "/quick-test", other: "/hurtigtest", priority: 0.9, freq: "weekly" as const },
+    { path: "/quick-test", priority: 0.9, freq: "weekly" as const },
     { path: "/practice", priority: 0.8, freq: "weekly" as const },
-    { path: "/iq-scale", other: "/iq-skala", priority: 0.8, freq: "monthly" as const },
+    { path: "/iq-scale", priority: 0.8, freq: "monthly" as const },
     { path: "/how-it-works", priority: 0.7, freq: "monthly" as const },
     { path: "/methodology", priority: 0.6, freq: "monthly" as const },
     { path: "/faq", priority: 0.7, freq: "monthly" as const },
@@ -18,13 +18,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/privacy", priority: 0.3, freq: "yearly" as const },
   ];
   return routes.map((r) => ({
-    url: `${SITE_URL}${r.path}`,
-    alternates: {
-      languages: {
-        nb: `https://noesistest.no${"other" in r ? r.other : r.path}`,
-        en: `${SITE_URL}${r.path}`,
-      },
-    },
+    url: alternates(r.path).canonical,
+    alternates: { languages: alternates(r.path).languages },
     lastModified: LAST_MODIFIED,
     changeFrequency: r.freq,
     priority: r.priority,

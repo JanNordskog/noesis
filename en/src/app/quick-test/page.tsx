@@ -1,3 +1,4 @@
+import { alternates } from "@/lib/languages";
 import type { Metadata } from "next";
 import { TestRunner } from "@/components/test/TestRunner";
 import { JsonLd, breadcrumbLd } from "@/components/seo/JsonLd";
@@ -9,13 +10,7 @@ const description =
 export const metadata: Metadata = {
   title,
   description,
-  alternates: {
-    canonical: "/quick-test",
-    languages: {
-      nb: "https://noesistest.no/hurtigtest",
-      en: "https://en.noesistest.no/quick-test",
-    },
-  },
+  alternates: alternates("/quick-test"),
   openGraph: { title, description, url: "/quick-test", images: ["/opengraph-image"] },
 };
 

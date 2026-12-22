@@ -1,3 +1,4 @@
+import { alternates } from "@/lib/languages";
 import type { Metadata } from "next";
 import { ButtonLink } from "@/components/ui/Button";
 import { ArrowRightIcon } from "@/components/brand/icons";
@@ -9,7 +10,7 @@ export const metadata: Metadata = {
   title: "Methodology — How We Estimate Your IQ (and Its Limits)",
   description:
     "The honest methodology behind the Noēsis IQ test: difficulty-weighted scoring mapped to a deviation IQ (mean 100, SD 15), why most people score 85–115, and why an online test is an estimate, not a diagnosis.",
-  alternates: { canonical: "/methodology" },
+  alternates: alternates("/methodology"),
 };
 
 export default function Methodology() {
