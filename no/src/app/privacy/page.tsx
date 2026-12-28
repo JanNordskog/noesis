@@ -4,9 +4,9 @@ import { site } from "@/lib/site";
 import { JsonLd, breadcrumbLd } from "@/components/seo/JsonLd";
 
 export const metadata: Metadata = {
-  title: "Personvern — svarene dine forlater aldri enheten din",
+  title: "Personvern: svarene blir på enheten din",
   description:
-    "Noēsis-IQ-testen er privat fra grunnen av: ingen konto, ingen e-post, og svarene dine regnes ut i sin helhet i nettleseren din. Les personvernerklæringen vår i klartekst.",
+    "Ingen konto og ingen e-post. Svarene dine regnes ut i nettleseren din. Les i klartekst hva vi teller, hva vi lagrer og hva vi ikke gjør.",
   alternates: alternates("/privacy"),
 };
 

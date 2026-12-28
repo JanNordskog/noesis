@@ -8,7 +8,7 @@ let human = false;
 let started = false;
 let lastPage = '';
 let test = '';
-let waiting: string[] = [];
+const waiting: string[] = [];
 
 function send(query: string) {
   if (human) fetch(`/t/${query}`, { method: 'POST', keepalive: true }).catch(() => {});

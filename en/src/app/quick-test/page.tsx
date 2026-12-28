@@ -1,11 +1,12 @@
+import Link from "next/link";
 import { alternates } from "@/lib/languages";
 import type { Metadata } from "next";
 import { TestRunner } from "@/components/test/TestRunner";
 import { JsonLd, breadcrumbLd } from "@/components/seo/JsonLd";
 
-const title = "Quick IQ test: 10 questions in 5 minutes, free with answers";
+const title = "Quick IQ test: a short 10-question test, no email";
 const description =
-  "Take a short IQ test: 10 questions in about 5 minutes, with your estimated IQ and explained answers right away. No sign-up or payment.";
+  "A short, fast IQ test: 10 questions in about 5 minutes. Get your estimated IQ and explained answers right away. No email, sign-up or payment.";
 
 export const metadata: Metadata = {
   title,
@@ -40,9 +41,9 @@ export default function QuickTestPage() {
               <h2>Quick or full test?</h2>
               <p>
                 Pick the quick test if you are curious and have five minutes. Take{" "}
-                <a href="/test" className="font-semibold text-violet underline">
+                <Link href="/test" className="font-semibold text-violet underline">
                   the full test with 30 questions
-                </a>{" "}
+                </Link>{" "}
                 for a more reliable number and a result in each category. The
                 questions are different, so you can take both.
               </p>
@@ -51,9 +52,9 @@ export default function QuickTestPage() {
               <h2>What does the score mean?</h2>
               <p>
                 The average is 100, and about two in three people score between 85 and 115.{" "}
-                <a href="/iq-scale" className="font-semibold text-violet underline">
+                <Link href="/iq-scale" className="font-semibold text-violet underline">
                   See the full IQ scale
-                </a>
+                </Link>
                 .
               </p>
             </div>

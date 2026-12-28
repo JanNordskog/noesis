@@ -1,9 +1,10 @@
+import Link from "next/link";
 import { alternates } from "@/lib/languages";
 import type { Metadata } from "next";
 import { TestRunner } from "@/components/test/TestRunner";
 import { JsonLd, breadcrumbLd } from "@/components/seo/JsonLd";
 
-const title = "Kort IQ-test: 10 opgaver på 5 minutter, gratis med svar";
+const title = "Kort IQ-test gratis: 10 opgaver på 5 minutter";
 const description =
   "Tag en kort IQ-test på dansk. 10 opgaver på cirka 5 minutter, anslået IQ og svar med forklaring med det samme. Ingen tilmelding eller betaling.";
 
@@ -36,9 +37,9 @@ export default function QuickTestPage() {
               <h2>Kort eller fuld test?</h2>
               <p>
                 Vælg hurtigtesten, hvis du er nysgerrig og har fem minutter. Tag{" "}
-                <a href="/da/test" className="font-semibold text-violet underline">
+                <Link href="/test" className="font-semibold text-violet underline">
                   den fulde test med 30 opgaver
-                </a>{" "}
+                </Link>{" "}
                 hvis du vil have et mere sikkert tal og se resultatet i hver kategori. Opgaverne er forskellige, så du kan tage begge.
               </p>
             </div>
@@ -46,9 +47,9 @@ export default function QuickTestPage() {
               <h2>Hvad betyder resultatet?</h2>
               <p>
                 Gennemsnittet er 100, og cirka to ud af tre ligger mellem 85 og 115.{" "}
-                <a href="/da/iq-skala" className="font-semibold text-violet underline">
+                <Link href="/iq-skala" className="font-semibold text-violet underline">
                   Se hele IQ-skalaen
-                </a>
+                </Link>
                 .
               </p>
             </div>

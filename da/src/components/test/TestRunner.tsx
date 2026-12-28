@@ -76,6 +76,7 @@ export function TestRunner({ kind = "full", children }: { kind?: keyof typeof TE
 
   // Restore an in-progress (or finished) test after a reload — once, on mount.
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- sessionStorage is only readable after mount
     setHydrated(true);
     try {
       const raw = sessionStorage.getItem(storageKey);

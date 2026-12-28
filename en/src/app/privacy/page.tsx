@@ -4,9 +4,9 @@ import { site } from "@/lib/site";
 import { JsonLd, breadcrumbLd } from "@/components/seo/JsonLd";
 
 export const metadata: Metadata = {
-  title: "Privacy — Your Answers Never Leave Your Device",
+  title: "Privacy: your answers stay on your device",
   description:
-    "The Noēsis IQ test is private by design: no account, no email, and your answers are scored entirely in your browser. Read our plain-language privacy policy.",
+    "No account and no email. Your answers are scored in your browser. Read in plain language what we count, what we store and what we never do.",
   alternates: alternates("/privacy"),
 };
 

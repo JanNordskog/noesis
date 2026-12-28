@@ -28,7 +28,6 @@ export function organizationLd() {
     name: site.name,
     url: SITE_URL,
     logo: `${SITE_URL}/icon.svg`,
-    sameAs: [`https://twitter.com/${site.twitter.replace("@", "")}`],
   };
 }
 

@@ -6,7 +6,7 @@ import { JsonLd, breadcrumbLd } from "@/components/seo/JsonLd";
 import { SITE_URL } from "@/lib/site";
 
 const path = "/noesis-vs-mensa";
-const title = "Noēsis eller Mensa – hvilken IQ-test på nettet passer til dig?";
+const title = "Noēsis eller Mensa – hvilken IQ-test passer til dig?";
 const description = "Sammenlign Noēsis og Mensa IQ Challenge. Se, hvor lang tid de tager, hvilke opgaver du får, og hvad du kan bruge resultatet til.";
 const challenge = "https://www.mensa.org/mensa-iq-challenge/";
 

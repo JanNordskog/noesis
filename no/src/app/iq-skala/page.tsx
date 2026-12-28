@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { alternates } from "@/lib/languages";
 import type { Metadata } from "next";
 import { ButtonLink } from "@/components/ui/Button";
@@ -6,9 +7,9 @@ import { ArrowRightIcon } from "@/components/brand/icons";
 import { JsonLd, breadcrumbLd } from "@/components/seo/JsonLd";
 import { percentBelow } from "@/lib/iq";
 
-const title = "IQ-skala: hva er normal og høy IQ? Tabell og kalkulator";
+const title = "IQ-skala: velg et tall og se hvor mange du slår";
 const description =
-  "Gjennomsnittlig IQ er 100, og rundt to av tre skårer mellom 85 og 115. Skriv inn et IQ-tall og se hvor mange som skårer lavere, eller finn det i tabellen.";
+  "Velg et IQ-tall og se hvor mange prosent som skårer lavere. Se også hva som er normal og høy IQ, med tabell over persentiler. Gjennomsnittet er 100.";
 
 export const metadata: Metadata = {
   title,
@@ -106,9 +107,19 @@ export default function IqScale() {
             Alle IQ-tester har en feilmargin. Får du 112, er det bedre å tenke
             «omtrent 106 til 118» enn et nøyaktig tall. En gratis nettest gir et
             estimat og kan ikke erstatte en test hos psykolog.{" "}
-            <a href="/methodology" className="font-semibold text-violet underline">
+            <Link href="/methodology" className="font-semibold text-violet underline">
               Slik regner vi ut poengsummen
-            </a>
+            </Link>
+            .
+          </p>
+        </div>
+        <div>
+          <h2>Finnes det andre mål enn IQ?</h2>
+          <p>
+            IQ handler om resonnering. Du kan også lese om{" "}
+            <Link href="/sju-intelligenser" className="font-semibold text-violet underline">
+              EQ, SQ, AQ, MQ, PQ og TQ
+            </Link>
             .
           </p>
         </div>

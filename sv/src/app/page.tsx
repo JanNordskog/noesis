@@ -1,5 +1,8 @@
 import { alternates } from "@/lib/languages";
 import type { Metadata } from "next";
+import Link from "next/link";
+import { QUOTIENT_KEYS, pathFor } from "@/lib/quotient-score";
+import { QUOTIENTS } from "@/lib/quotients";
 import { ButtonLink } from "@/components/ui/Button";
 import {
   ConstellationMind,
@@ -269,19 +272,46 @@ export default function Home() {
         </div>
         <p className="mx-auto mt-4 max-w-3xl text-sm leading-relaxed text-ink-soft">
           Andelarna följer av normalfördelningen. Ett test på nätet ger en uppskattning med felmarginal, inte en diagnos.{" "}
-          <a href="/sv/iq-skala" className="font-semibold text-violet underline">
+          <Link href="/iq-skala" className="font-semibold text-violet underline">
             Ta reda på vad ett IQ-tal betyder
-          </a>
+          </Link>
           {", "}
-          <a href="/sv/methodology" className="font-semibold text-violet underline">
+          <Link href="/methodology" className="font-semibold text-violet underline">
             se hur vi räknar ut poängen
-          </a>
+          </Link>
           , eller{" "}
-          <a href="/sv/practice" className="font-semibold text-violet underline">
+          <Link href="/practice" className="font-semibold text-violet underline">
             öva på IQ-uppgifter med facit
-          </a>{" "}
+          </Link>{" "}
           först.
         </p>
+      </section>
+
+      {/* ---------------- The other six ---------------- */}
+      <section className="container-x mt-20">
+        <SectionHeading
+          eyebrow="Mer än IQ"
+          title="Sex andra sidor av dig"
+          sub="Korta självskattningar om känslor, samspel, motgångar, moral, kropp och teknik. De bygger på dina egna svar och är inte utprövade psykologiska tester."
+        />
+        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {QUOTIENT_KEYS.map((key) => (
+            <Link
+              key={key}
+              href={pathFor(key)}
+              className="rounded-[var(--radius-card)] border-2 border-line bg-white p-6 transition-transform hover:-translate-y-1"
+            >
+              <span className="font-display text-3xl font-black text-violet">{QUOTIENTS[key].code}</span>
+              <h3 className="mt-2 font-display text-lg font-bold">{QUOTIENTS[key].name}</h3>
+              <p className="mt-1.5 text-sm leading-relaxed text-ink-soft">{QUOTIENTS[key].short}</p>
+            </Link>
+          ))}
+        </div>
+        <div className="mt-6 text-center">
+          <ButtonLink href="/sju-intelligenser" variant="secondary">
+            Läs om alla sju
+          </ButtonLink>
+        </div>
       </section>
 
       {/* ---------------- FAQ teaser ---------------- */}

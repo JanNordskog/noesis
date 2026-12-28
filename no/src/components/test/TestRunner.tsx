@@ -76,6 +76,7 @@ export function TestRunner({ kind = "full", children }: { kind?: keyof typeof TE
 
   // Restore an in-progress (or finished) test after a reload — once, on mount.
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- sessionStorage is only readable after mount
     setHydrated(true);
     try {
       const raw = sessionStorage.getItem(storageKey);
@@ -179,7 +180,7 @@ function Intro({ onStart, quick }: { onStart: () => void; quick: boolean }) {
           {quick ? "Kort IQ-test" : "Gratis IQ-test"}
         </span>
         <h1 className="mt-4 font-display text-4xl font-black leading-[1.05] sm:text-5xl">
-          {quick ? "Test IQ-en din på 5 minutter" : "Klar til å finne tallet ditt?"}
+          {quick ? "Test IQ-en din på 5 minutter" : "Ta IQ-testen med 30 oppgaver"}
         </h1>
         <p className="mt-4 max-w-md text-lg leading-relaxed text-ink-soft">
           {quick ? QUICK_QUESTIONS.length : site.questionCount} kulturnøytrale oppgaver fordelt på fem typer

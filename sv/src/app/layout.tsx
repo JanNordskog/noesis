@@ -54,7 +54,6 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: `${site.name} – Gratis IQ-test`,
     description: site.description,
-    creator: site.twitter,
   },
   robots: { index: true, follow: true },
   category: "education",

@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import type { Answers, ScoreResult } from "@/lib/scoring";
 import { site } from "@/lib/site";
@@ -234,9 +235,9 @@ export function ResultView({
       {/* Disclaimer + CTA */}
       <div className="mt-6 rounded-[var(--radius-card)] border-2 border-line bg-paper-deep/60 p-6 text-sm leading-relaxed text-ink-soft">
         <strong className="text-ink">Om tillförlitligheten.</strong> Det här är ett gratis test med {questions.length} uppgifter, gjort för nyfikenhet och självinsikt – inte en kliniskt genomförd, individuellt normerad bedömning som WAIS. Se siffran som en rolig uppskattning med bred felmarginal, inte en diagnos. Läs mer på{" "}
-        <a href="/sv/methodology" className="font-semibold text-violet underline">
+        <Link href="/methodology" className="font-semibold text-violet underline">
           vår metodsida
-        </a>
+        </Link>
         .
       </div>
       <div className="mt-6 text-center">

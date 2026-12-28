@@ -7,9 +7,9 @@ import { JsonLd, breadcrumbLd } from "@/components/seo/JsonLd";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Methodology — How We Estimate Your IQ (and Its Limits)",
+  title: "Methodology: how we estimate IQ, and the limits",
   description:
-    "The honest methodology behind the Noēsis IQ test: difficulty-weighted scoring mapped to a deviation IQ (mean 100, SD 15), why most people score 85–115, and why an online test is an estimate, not a diagnosis.",
+    "Read how your answers become an IQ number, with weighting by difficulty and a scale averaging 100. See what an online test cannot tell you.",
   alternates: alternates("/methodology"),
 };
 

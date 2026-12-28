@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { alternates } from "@/lib/languages";
 import type { Metadata } from "next";
 import { ButtonLink } from "@/components/ui/Button";
@@ -15,9 +16,9 @@ import type { Category } from "@/lib/types";
 import { JsonLd, breadcrumbLd } from "@/components/seo/JsonLd";
 
 export const metadata: Metadata = {
-  title: "How the IQ Test Works — Question Types & Scoring Explained",
+  title: "How the IQ test works: questions and scoring",
   description:
-    "How the Noēsis IQ test works: 30 culture-fair questions across five reasoning types, a soft 30-minute timer, and an instant deviation-IQ score (mean 100, SD 15) with a full breakdown.",
+    "See how the IQ test is built: 30 questions, five kinds of reasoning, a 30-minute time limit and scoring on a scale with an average of 100.",
   alternates: alternates("/how-it-works"),
 };
 
@@ -117,9 +118,9 @@ export default function HowItWorks() {
 
       <div className="mt-12 rounded-[var(--radius-card)] border-2 border-line bg-paper-deep/50 p-6 text-sm leading-relaxed text-ink-soft">
         Want the statistics behind the score? Our{" "}
-        <a href="/methodology" className="font-semibold text-violet underline">
+        <Link href="/methodology" className="font-semibold text-violet underline">
           methodology page
-        </a>{" "}
+        </Link>{" "}
         shows the exact mapping from your answers to an IQ number — including its
         limits.
       </div>

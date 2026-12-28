@@ -1,8 +1,9 @@
 import type { MetadataRoute } from "next";
 import { alternates } from "@/lib/languages";
+import { QUOTIENT_KEYS, pathFor } from "@/lib/quotient-score";
 
 /** Update when page content changes. */
-const LAST_MODIFIED = "2026-12-22";
+const LAST_MODIFIED = "2026-12-28";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const routes = [
@@ -11,6 +12,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/quick-test", priority: 0.9, freq: "weekly" as const },
     { path: "/practice", priority: 0.8, freq: "weekly" as const },
     { path: "/iq-scale", priority: 0.8, freq: "monthly" as const },
+    { path: "/seven-intelligences", priority: 0.8, freq: "monthly" as const },
+    ...QUOTIENT_KEYS.map((key) => ({ path: pathFor(key), priority: 0.8, freq: "monthly" as const })),
     { path: "/how-it-works", priority: 0.7, freq: "monthly" as const },
     { path: "/methodology", priority: 0.6, freq: "monthly" as const },
     { path: "/faq", priority: 0.7, freq: "monthly" as const },

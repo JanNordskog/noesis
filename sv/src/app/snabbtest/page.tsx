@@ -1,9 +1,10 @@
+import Link from "next/link";
 import { alternates } from "@/lib/languages";
 import type { Metadata } from "next";
 import { TestRunner } from "@/components/test/TestRunner";
 import { JsonLd, breadcrumbLd } from "@/components/seo/JsonLd";
 
-const title = "Kort IQ-test: 10 uppgifter på 5 minuter, gratis med svar";
+const title = "Kort IQ-test gratis: 10 uppgifter på 5 minuter";
 const description =
   "Gör ett kort IQ-test på svenska. 10 uppgifter på ungefär 5 minuter, uppskattat IQ och svar med förklaring direkt. Ingen registrering eller betalning.";
 
@@ -36,9 +37,9 @@ export default function QuickTestPage() {
               <h2>Kort eller fullständigt test?</h2>
               <p>
                 Välj snabbtestet om du är nyfiken och har fem minuter. Gör{" "}
-                <a href="/sv/test" className="font-semibold text-violet underline">
+                <Link href="/test" className="font-semibold text-violet underline">
                   det fullständiga testet med 30 uppgifter
-                </a>{" "}
+                </Link>{" "}
                 om du vill ha en säkrare siffra och se resultatet i varje kategori. Uppgifterna är olika, så du kan göra båda.
               </p>
             </div>
@@ -46,9 +47,9 @@ export default function QuickTestPage() {
               <h2>Vad betyder resultatet?</h2>
               <p>
                 Medelvärdet är 100, och ungefär två av tre får mellan 85 och 115.{" "}
-                <a href="/sv/iq-skala" className="font-semibold text-violet underline">
+                <Link href="/iq-skala" className="font-semibold text-violet underline">
                   Se hela IQ-skalan
-                </a>
+                </Link>
                 .
               </p>
             </div>

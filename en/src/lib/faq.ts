@@ -25,6 +25,10 @@ export const FAQS: Faq[] = [
     a: "An online screening test like this gives a reasonable estimate, but it is not a substitute for a clinically administered, individually-normed test (such as the WAIS) given by a psychologist. Treat your score as a fun, useful snapshot with a meaningful margin of error — not a diagnosis.",
   },
   {
+    q: "How is the IQ test different from the EQ, SQ, AQ, MQ, PQ and TQ tests?",
+    a: "The IQ test has tasks with right answers and gives an estimate on the IQ scale. The other six are self-assessments: you say how often statements are true for you and get a percentage of the highest possible total on your own answers. They are not validated psychological tests and do not compare you with anyone.",
+  },
+  {
     q: "What kinds of questions are on the test?",
     a: "Five types: abstract/matrix reasoning (Raven's-style visual patterns), number series, verbal analogies, logical deduction, and spatial reasoning. The visual sections are 'culture-fair', meaning they don't depend on language or schooling, so the test works well across backgrounds.",
   },

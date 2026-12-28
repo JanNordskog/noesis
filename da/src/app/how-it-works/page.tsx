@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { alternates } from "@/lib/languages";
 import type { Metadata } from "next";
 import { ButtonLink } from "@/components/ui/Button";
@@ -15,9 +16,9 @@ import type { Category } from "@/lib/types";
 import { JsonLd, breadcrumbLd } from "@/components/seo/JsonLd";
 
 export const metadata: Metadata = {
-  title: "Sådan fungerer IQ-testen – opgavetyper og beregning",
+  title: "Sådan fungerer IQ-testen: opgaver og point",
   description:
-    "Sådan fungerer Noēsis' IQ-test: 30 kulturneutrale opgaver af fem typer, en blød tidsgrænse på 30 minutter og et resultat med det samme på den almindelige IQ-skala (gennemsnit 100, standardafvigelse 15).",
+    "Sådan fungerer Noēsis' IQ-test: 30 opgaver af fem typer, en blød tidsgrænse på 30 minutter og straks resultat på IQ-skalaen med gennemsnit 100.",
   alternates: alternates("/how-it-works"),
 };
 
@@ -116,9 +117,9 @@ export default function HowItWorks() {
 
       <div className="mt-12 rounded-[var(--radius-card)] border-2 border-line bg-paper-deep/50 p-6 text-sm leading-relaxed text-ink-soft">
         Vil du have statistikken bag resultatet?{" "}
-        <a href="/da/methodology" className="font-semibold text-violet underline">
+        <Link href="/methodology" className="font-semibold text-violet underline">
           Vores metodeside
-        </a>{" "}
+        </Link>{" "}
         viser præcis, hvordan dine svar bliver til et IQ-tal – inklusive begrænsningerne.
       </div>
 

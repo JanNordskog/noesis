@@ -1,9 +1,10 @@
+import Link from "next/link";
 import { alternates } from "@/lib/languages";
 import type { Metadata } from "next";
 import { TestRunner } from "@/components/test/TestRunner";
 import { JsonLd, breadcrumbLd } from "@/components/seo/JsonLd";
 
-const title = "Kort IQ-test: 10 oppgaver på 5 minutter, gratis med svar";
+const title = "Kort IQ-test: 10 oppgaver på 5 minutter, gratis";
 const description =
   "Ta en kort IQ-test på norsk. 10 oppgaver på omtrent 5 minutter, estimert IQ og svar med forklaring med en gang. Ingen registrering eller betaling.";
 
@@ -40,9 +41,9 @@ export default function QuickTestPage() {
               <h2>Kort eller full test?</h2>
               <p>
                 Velg hurtigtesten hvis du er nysgjerrig og har fem minutter. Ta{" "}
-                <a href="/test" className="font-semibold text-violet underline">
+                <Link href="/test" className="font-semibold text-violet underline">
                   den fulle testen med 30 oppgaver
-                </a>{" "}
+                </Link>{" "}
                 hvis du vil ha et sikrere tall og se resultatet i hver kategori.
                 Oppgavene er forskjellige, så du kan ta begge.
               </p>
@@ -51,9 +52,9 @@ export default function QuickTestPage() {
               <h2>Hva betyr resultatet?</h2>
               <p>
                 Gjennomsnittet er 100, og rundt to av tre skårer mellom 85 og 115.{" "}
-                <a href="/iq-skala" className="font-semibold text-violet underline">
+                <Link href="/iq-skala" className="font-semibold text-violet underline">
                   Se hele IQ-skalaen
-                </a>
+                </Link>
                 .
               </p>
             </div>

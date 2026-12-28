@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 import { ButtonLink } from "@/components/ui/Button";
 import { BellCurve } from "@/components/test/BellCurve";
@@ -40,9 +41,9 @@ export default async function SharedResult({ params }: Props) {
         <p className="mt-3 text-ink-soft">
           En IQ på {iq} er høyere enn omtrent {Math.round(percentBelow(iq))} % av
           befolkningen.{" "}
-          <a href="/iq-skala" className="font-semibold text-violet underline">
+          <Link href="/iq-skala" className="font-semibold text-violet underline">
             Se hele IQ-skalaen
-          </a>
+          </Link>
         </p>
       </div>
       <div className="mt-8 flex flex-wrap justify-center gap-3">

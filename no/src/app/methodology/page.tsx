@@ -7,9 +7,9 @@ import { JsonLd, breadcrumbLd } from "@/components/seo/JsonLd";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Metode — slik estimerer vi IQ-en din (og begrensningene)",
+  title: "Metode: slik regner vi ut IQ-en din",
   description:
-    "Den ærlige metoden bak Noēsis-IQ-testen: vanskelighetsvektet poengberegning som plasseres på en avviks-IQ (gjennomsnitt 100, SD 15), hvorfor de fleste skårer 85–115, og hvorfor en test på nett er et estimat, ikke en diagnose.",
+    "Les hvordan svarene dine blir til et IQ-tall, med vekting etter vanskelighet og skala med snitt 100. Se også hva en test på nett ikke kan si.",
   alternates: alternates("/methodology"),
 };
 

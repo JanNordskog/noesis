@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { alternates } from "@/lib/languages";
 import type { Metadata } from "next";
 import { ButtonLink } from "@/components/ui/Button";
@@ -6,7 +7,7 @@ import { ArrowRightIcon } from "@/components/brand/icons";
 import { JsonLd, breadcrumbLd } from "@/components/seo/JsonLd";
 import { percentBelow } from "@/lib/iq";
 
-const title = "IQ-skala: hvad er normal og høj IQ? Tabel og beregner";
+const title = "IQ-skala: normal og høj IQ, med beregner";
 const description =
   "Gennemsnitlig IQ er 100, og cirka to ud af tre ligger mellem 85 og 115. Indtast et IQ-tal, og se hvor mange der ligger lavere, eller find det i tabellen.";
 
@@ -93,9 +94,9 @@ export default function IqScale() {
           <h2>Hvor præcist er et IQ-tal?</h2>
           <p>
             Alle IQ-test har en fejlmargen. Får du 112, er det bedre at tænke »cirka 106 til 118« end et præcist tal. En gratis test på nettet giver et skøn og kan ikke erstatte en test hos en psykolog.{" "}
-            <a href="/da/methodology" className="font-semibold text-violet underline">
+            <Link href="/methodology" className="font-semibold text-violet underline">
               Sådan beregner vi resultatet
-            </a>
+            </Link>
             .
           </p>
         </div>

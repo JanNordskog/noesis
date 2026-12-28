@@ -2,18 +2,16 @@ import { alternates } from "@/lib/languages";
 import type { Metadata } from "next";
 import { PracticeRunner } from "@/components/practice/PracticeRunner";
 import { JsonLd, breadcrumbLd } from "@/components/seo/JsonLd";
-import { site } from "@/lib/site";
+
+const title = "Øv dig på IQ-test: gratis opgaver med facit";
+const description =
+  "Øv dig gratis på IQ-opgaver: mønstre, talrækker, ord, logik og rumforståelse. Du får facit, forklaring og en løsningsstrategi med det samme.";
 
 export const metadata: Metadata = {
-  title: "Øv dig på IQ-test gratis – opgaver med svar og forklaring",
-  description: `Øv dig gratis til ${site.name}' IQ-test. Træn abstrakte matricer, talrækker samt verbale, logiske og rumlige opgaver én ad gangen med feedback med det samme, forklaringer og løsningsstrategier. Adskilt fra den rigtige test.`,
+  title,
+  description,
   alternates: alternates("/practice"),
-  openGraph: {
-    title: `Øv og træn – ${site.name}`,
-    description:
-      "Træn IQ-opgaver efter kategori med feedback med det samme og løsningsstrategier.",
-    url: `${site.url}/practice`,
-  },
+  openGraph: { title, description, url: "/practice", images: ["/opengraph-image"] },
 };
 
 export default function PracticePage() {

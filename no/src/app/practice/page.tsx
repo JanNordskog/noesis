@@ -2,18 +2,16 @@ import { alternates } from "@/lib/languages";
 import type { Metadata } from "next";
 import { PracticeRunner } from "@/components/practice/PracticeRunner";
 import { JsonLd, breadcrumbLd } from "@/components/seo/JsonLd";
-import { site } from "@/lib/site";
+
+const title = "Øv på IQ-test: gratis oppgaver med fasit";
+const description =
+  "Øv på IQ-oppgaver gratis: mønstre, tallrekker, ord, logikk og romforståelse. Du får fasit, forklaring og en løsningsstrategi med en gang.";
 
 export const metadata: Metadata = {
-  title: "Gratis IQ-øving — tren etter kategori med umiddelbar tilbakemelding",
-  description: `Øv til ${site.name}-IQ-testen gratis. Tren på abstrakte matriser, tallrekker, verbale, logiske og romlige oppgaver én om gangen, med umiddelbar tilbakemelding, forklaringer og løsningsstrategier. Atskilt fra den ekte testen.`,
+  title,
+  description,
   alternates: alternates("/practice"),
-  openGraph: {
-    title: `Øv og tren — ${site.name}`,
-    description:
-      "Tren på IQ-oppgaver etter kategori med umiddelbar tilbakemelding og løsningsstrategier.",
-    url: `${site.url}/practice`,
-  },
+  openGraph: { title, description, url: "/practice", images: ["/opengraph-image"] },
 };
 
 export default function PracticePage() {
@@ -31,7 +29,7 @@ export default function PracticePage() {
             Øvingsmodus
           </span>
           <h1 className="mt-2 font-display text-4xl font-black sm:text-5xl">
-            Tren, lær, bli bedre
+            Øv på IQ-oppgaver
           </h1>
           <p className="mt-4 text-lg leading-relaxed text-ink-soft">
             Øvingsoppgaver uten tidsgrense, med umiddelbar tilbakemelding,

@@ -6,9 +6,9 @@ import { JsonLd, breadcrumbLd, faqLd } from "@/components/seo/JsonLd";
 import { FAQS } from "@/lib/faq";
 
 export const metadata: Metadata = {
-  title: "Ofte stillede spørgsmål om IQ-testen – pris, point og hvad der er et godt resultat",
+  title: "Spørgsmål om IQ-testen: pris, point og resultat",
   description:
-    "Svar på ofte stillede spørgsmål om Noēsis' gratis IQ-test: om den virkelig er gratis, hvordan resultatet beregnes, hvor præcise IQ-test på nettet er, og hvad der regnes for et godt resultat.",
+    "Svar på ofte stillede spørgsmål om Noēsis' IQ-test: Er den virkelig gratis, hvordan beregnes resultatet, og hvad er et godt resultat?",
   alternates: alternates("/faq"),
 };
 

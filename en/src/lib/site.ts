@@ -9,17 +9,16 @@ export const site = {
   url: SITE_URL,
   tagline: "The free IQ test that's actually free.",
   description:
-    "Take a free IQ test: 30 questions in about 30 minutes. Get your estimated IQ, a score per category and explained answers right away. No sign-up, email or payment.",
+    "Free IQ test with your result right away: 30 questions, an estimated IQ and explained answers. No email, no payment and no sign-up needed.",
   questionCount: 30,
   timeLimitMinutes: 30,
-  twitter: "@noesisiq",
 } as const;
 
 export const nav = [
   { href: "/test", label: "Take the test" },
   { href: "/quick-test", label: "Quick test" },
+  { href: "/seven-intelligences", label: "Seven intelligences" },
   { href: "/practice", label: "Practice" },
   { href: "/how-it-works", label: "How it works" },
-  { href: "/methodology", label: "Methodology" },
   { href: "/faq", label: "FAQ" },
 ] as const;

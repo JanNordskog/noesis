@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { alternates } from "@/lib/languages";
 import type { Metadata } from "next";
 import { ButtonLink } from "@/components/ui/Button";
@@ -6,9 +7,9 @@ import { ArrowRightIcon } from "@/components/brand/icons";
 import { JsonLd, breadcrumbLd } from "@/components/seo/JsonLd";
 import { percentBelow } from "@/lib/iq";
 
-const title = "IQ scale: what is a normal or high IQ? Chart and calculator";
+const title = "IQ level scale: pick a score, see who is below";
 const description =
-  "The average IQ is 100, and about two in three people score between 85 and 115. Pick any IQ score to see how many people score lower, or find it in the chart.";
+  "Pick any IQ score and see what percentage of people score lower. See what counts as a normal or high IQ level, with a percentile chart.";
 
 export const metadata: Metadata = {
   title,
@@ -104,9 +105,19 @@ export default function IqScale() {
             Every IQ test has a margin of error. If you get 112, think &ldquo;roughly 106 to
             118&rdquo; rather than an exact number. A free online test gives an estimate and
             cannot replace a test with a psychologist.{" "}
-            <a href="/methodology" className="font-semibold text-violet underline">
+            <Link href="/methodology" className="font-semibold text-violet underline">
               How we calculate the score
-            </a>
+            </Link>
+            .
+          </p>
+        </div>
+        <div>
+          <h2>Are there measures other than IQ?</h2>
+          <p>
+            IQ is about reasoning. You can also read about{" "}
+            <Link href="/seven-intelligences" className="font-semibold text-violet underline">
+              EQ, SQ, AQ, MQ, PQ and TQ
+            </Link>
             .
           </p>
         </div>

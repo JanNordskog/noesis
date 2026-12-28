@@ -1,5 +1,8 @@
 import { alternates } from "@/lib/languages";
 import type { Metadata } from "next";
+import Link from "next/link";
+import { QUOTIENT_KEYS, pathFor } from "@/lib/quotient-score";
+import { QUOTIENTS } from "@/lib/quotients";
 import { ButtonLink } from "@/components/ui/Button";
 import {
   ConstellationMind,
@@ -274,19 +277,46 @@ export default function Home() {
         <p className="mx-auto mt-4 max-w-3xl text-sm leading-relaxed text-ink-soft">
           The shares follow from the normal distribution. An online test gives
           an estimate with a margin of error, not a diagnosis.{" "}
-          <a href="/iq-scale" className="font-semibold text-violet underline">
+          <Link href="/iq-scale" className="font-semibold text-violet underline">
             Look up what any IQ score means
-          </a>
+          </Link>
           {", "}
-          <a href="/methodology" className="font-semibold text-violet underline">
+          <Link href="/methodology" className="font-semibold text-violet underline">
             see how we calculate the score
-          </a>
+          </Link>
           , or{" "}
-          <a href="/practice" className="font-semibold text-violet underline">
+          <Link href="/practice" className="font-semibold text-violet underline">
             practise IQ questions with answers
-          </a>{" "}
+          </Link>{" "}
           first.
         </p>
+      </section>
+
+      {/* ---------------- The other six ---------------- */}
+      <section className="container-x mt-20">
+        <SectionHeading
+          eyebrow="More than IQ"
+          title="Six other sides of you"
+          sub="Short self-assessments about emotions, people, adversity, morals, your body and technology. They rest on your own answers and are not validated psychological tests."
+        />
+        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {QUOTIENT_KEYS.map((key) => (
+            <Link
+              key={key}
+              href={pathFor(key)}
+              className="rounded-[var(--radius-card)] border-2 border-line bg-white p-6 transition-transform hover:-translate-y-1"
+            >
+              <span className="font-display text-3xl font-black text-violet">{QUOTIENTS[key].code}</span>
+              <h3 className="mt-2 font-display text-lg font-bold">{QUOTIENTS[key].name}</h3>
+              <p className="mt-1.5 text-sm leading-relaxed text-ink-soft">{QUOTIENTS[key].short}</p>
+            </Link>
+          ))}
+        </div>
+        <div className="mt-6 text-center">
+          <ButtonLink href="/seven-intelligences" variant="secondary">
+            Read about all seven
+          </ButtonLink>
+        </div>
       </section>
 
       {/* ---------------- FAQ teaser ---------------- */}

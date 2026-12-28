@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 import { ButtonLink } from "@/components/ui/Button";
 import { BellCurve } from "@/components/test/BellCurve";
@@ -14,7 +15,7 @@ export const generateStaticParams = scoreParams;
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { iq } = await params;
   const title = `Jag fick ${iq} på IQ-testet. Kan du slå mig?`;
-  const description = `Gör samma gratis test: ${site.questionCount} uppgifter, resultat direkt, ingen registrering.`;
+  const description = `Jag har gjort IQ-testet hos Noēsis. Gör samma gratis test: ${site.questionCount} uppgifter, resultat och förklaringar direkt, utan registrering.`;
   return {
     title,
     description,
@@ -39,9 +40,9 @@ export default async function SharedResult({ params }: Props) {
         <BellCurve iq={iq} />
         <p className="mt-3 text-ink-soft">
           Ett IQ på {iq} är högre än ungefär {Math.round(percentBelow(iq))} % av befolkningen.{" "}
-          <a href="/sv/iq-skala" className="font-semibold text-violet underline">
+          <Link href="/iq-skala" className="font-semibold text-violet underline">
             Se hela IQ-skalan
-          </a>
+          </Link>
         </p>
       </div>
       <div className="mt-8 flex flex-wrap justify-center gap-3">

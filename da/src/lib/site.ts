@@ -10,17 +10,16 @@ export const site = {
   locale: "da_DK",
   tagline: "IQ-testen, der faktisk er gratis.",
   description:
-    "Tag en gratis IQ-test på dansk: 30 opgaver på cirka 30 minutter. Du får anslået IQ, resultat pr. kategori og svar med forklaring med det samme. Ingen tilmelding eller betaling.",
+    "Gratis IQ-test på dansk: 30 opgaver på cirka 30 minutter. Anslået IQ og svar med forklaring med det samme. Ingen tilmelding eller betaling.",
   questionCount: 30,
   timeLimitMinutes: 30,
-  twitter: "@noesisiq",
 } as const;
 
 export const nav = [
   { href: "/test", label: "Tag testen" },
   { href: "/hurtigtest", label: "Hurtigtest" },
+  { href: "/syv-intelligenser", label: "Syv intelligenser" },
   { href: "/practice", label: "Øvelser" },
   { href: "/how-it-works", label: "Sådan fungerer det" },
-  { href: "/methodology", label: "Metode" },
   { href: "/faq", label: "Spørgsmål og svar" },
 ] as const;

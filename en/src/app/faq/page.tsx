@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { alternates } from "@/lib/languages";
 import type { Metadata } from "next";
 import { ButtonLink } from "@/components/ui/Button";
@@ -6,9 +7,9 @@ import { JsonLd, breadcrumbLd, faqLd } from "@/components/seo/JsonLd";
 import { FAQS } from "@/lib/faq";
 
 export const metadata: Metadata = {
-  title: "IQ Test FAQ — Is It Free, How It's Scored, What's a Good Score",
+  title: "IQ test FAQ: price, scoring and good scores",
   description:
-    "Answers to common questions about the Noēsis free IQ test: whether it's really free, how the score is calculated, how accurate online IQ tests are, and what counts as a good score.",
+    "Is the IQ test really free? How is the score calculated, how accurate is an online test, and what is a good score? Read the short answers.",
   alternates: alternates("/faq"),
 };
 
@@ -45,6 +46,14 @@ export default function FaqPage() {
           </details>
         ))}
       </div>
+
+      <p className="mt-6 text-ink-soft">
+        Read more about{" "}
+        <Link href="/seven-intelligences" className="font-semibold text-violet underline">
+          IQ, EQ, SQ, AQ, MQ, PQ and TQ
+        </Link>
+        .
+      </p>
 
       <div className="mt-10 rounded-[var(--radius-card)] border-2 border-ink bg-violet p-8 text-center text-white shadow-[var(--shadow-pop)]">
         <h2 className="font-display text-2xl font-black">Still curious?</h2>

@@ -14,6 +14,7 @@ type Code = (typeof LANGUAGES)[number]["code"];
 const TRANSLATED: Record<Code, string>[] = [
   { nb: "/hurtigtest", sv: "/snabbtest", da: "/hurtigtest", en: "/quick-test" },
   { nb: "/iq-skala", sv: "/iq-skala", da: "/iq-skala", en: "/iq-scale" },
+  { nb: "/sju-intelligenser", sv: "/sju-intelligenser", da: "/syv-intelligenser", en: "/seven-intelligences" },
 ];
 
 /** Canonical address and hreflang links for a page, given its path in this edition. */

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { alternates } from "@/lib/languages";
 import type { Metadata } from "next";
 import { ButtonLink } from "@/components/ui/Button";
@@ -6,9 +7,9 @@ import { JsonLd, breadcrumbLd, faqLd } from "@/components/seo/JsonLd";
 import { FAQS } from "@/lib/faq";
 
 export const metadata: Metadata = {
-  title: "Vanlige spørsmål om IQ-testen — gratis, poengberegning og god skår",
+  title: "IQ-test: vanlige spørsmål og svar",
   description:
-    "Svar på vanlige spørsmål om den gratis IQ-testen til Noēsis: om den virkelig er gratis, hvordan poengsummen beregnes, hvor nøyaktige IQ-tester på nett er, og hva som regnes som en god skår.",
+    "Er IQ-testen virkelig gratis? Hvordan regnes poengsummen ut, hvor nøyaktig er en test på nett, og hva er en god skår? Her får du korte svar.",
   alternates: alternates("/faq"),
 };
 
@@ -45,6 +46,14 @@ export default function FaqPage() {
           </details>
         ))}
       </div>
+
+      <p className="mt-6 text-ink-soft">
+        Les mer om{" "}
+        <Link href="/sju-intelligenser" className="font-semibold text-violet underline">
+          IQ, EQ, SQ, AQ, MQ, PQ og TQ
+        </Link>
+        .
+      </p>
 
       <div className="mt-10 rounded-[var(--radius-card)] border-2 border-ink bg-violet p-8 text-center text-white shadow-[var(--shadow-pop)]">
         <h2 className="font-display text-2xl font-black">Fortsatt nysgjerrig?</h2>

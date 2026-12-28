@@ -2,18 +2,16 @@ import { alternates } from "@/lib/languages";
 import type { Metadata } from "next";
 import { PracticeRunner } from "@/components/practice/PracticeRunner";
 import { JsonLd, breadcrumbLd } from "@/components/seo/JsonLd";
-import { site } from "@/lib/site";
+
+const title = "IQ test practice: free questions with answers";
+const description =
+  "Practise IQ questions for free: patterns, number series, words, logic and spatial tasks. Get the answer, an explanation and a strategy at once.";
 
 export const metadata: Metadata = {
-  title: "Free IQ Practice — Train by Category with Instant Feedback",
-  description: `Practice for the ${site.name} IQ test for free. Drill abstract matrices, number series, verbal, logic and spatial questions one at a time, with instant feedback, worked explanations and solving strategies. Separate from the real test.`,
+  title,
+  description,
   alternates: alternates("/practice"),
-  openGraph: {
-    title: `Practice & train — ${site.name}`,
-    description:
-      "Drill IQ-style questions by category with instant feedback and solving strategies.",
-    url: `${site.url}/practice`,
-  },
+  openGraph: { title, description, url: "/practice", images: ["/opengraph-image"] },
 };
 
 export default function PracticePage() {
@@ -31,7 +29,7 @@ export default function PracticePage() {
             Practice mode
           </span>
           <h1 className="mt-2 font-display text-4xl font-black sm:text-5xl">
-            Train, learn, improve
+            IQ test practice
           </h1>
           <p className="mt-4 text-lg leading-relaxed text-ink-soft">
             Untimed drills with instant feedback, worked answers and a strategy

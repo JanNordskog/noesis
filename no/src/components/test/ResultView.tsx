@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import type { Answers, ScoreResult } from "@/lib/scoring";
 import { site } from "@/lib/site";
@@ -240,11 +241,18 @@ export function ResultView({
         nysgjerrighet og selvinnsikt — ikke en klinisk gjennomført, individuelt
         normert vurdering som WAIS. Se på tallet som et morsomt estimat med en
         bred feilmargin, ikke en diagnose. Les mer på{" "}
-        <a href="/methodology" className="font-semibold text-violet underline">
+        <Link href="/methodology" className="font-semibold text-violet underline">
           metodesiden vår
-        </a>
+        </Link>
         .
       </div>
+      <p className="mt-6 text-center text-sm text-ink-soft">
+        IQ er bare én side.{" "}
+        <Link href="/sju-intelligenser" className="font-semibold text-violet underline">
+          Se de syv intelligensene, fra EQ til TQ
+        </Link>
+        .
+      </p>
       <div className="mt-6 text-center">
         <ButtonLink href="/faq" variant="ghost">
           Spørsmål om resultatet? Les vanlige spørsmål →

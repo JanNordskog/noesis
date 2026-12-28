@@ -10,17 +10,16 @@ export const site = {
   locale: "nb_NO",
   tagline: "Den gratis IQ-testen som faktisk er gratis.",
   description:
-    "Ta en gratis IQ-test på norsk: 30 oppgaver på rundt 30 minutter. Du får estimert IQ, resultat per kategori og svar med forklaring med en gang. Ingen registrering eller betaling.",
+    "Gratis IQ-test på norsk med resultat med en gang. 30 oppgaver, estimert IQ og svar med forklaring. Ingen e-post, ingen betaling, ingen registrering.",
   questionCount: 30,
   timeLimitMinutes: 30,
-  twitter: "@noesisiq",
 } as const;
 
 export const nav = [
   { href: "/test", label: "Ta testen" },
   { href: "/hurtigtest", label: "Hurtigtest" },
+  { href: "/sju-intelligenser", label: "Syv intelligenser" },
   { href: "/practice", label: "Øving" },
   { href: "/how-it-works", label: "Slik fungerer det" },
-  { href: "/methodology", label: "Metode" },
   { href: "/faq", label: "Vanlige spørsmål" },
 ] as const;

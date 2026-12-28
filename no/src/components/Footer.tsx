@@ -1,6 +1,8 @@
 import { Mark } from "@/components/brand/Logo";
 import { LANGUAGES } from "@/lib/languages";
 import { site } from "@/lib/site";
+import { QUOTIENT_KEYS, pathFor } from "@/lib/quotient-score";
+import { QUOTIENTS } from "@/lib/quotients";
 
 const cols = [
   {
@@ -24,6 +26,13 @@ const cols = [
     ],
   },
   {
+    title: "Syv intelligenser",
+    links: [
+      { href: "/sju-intelligenser", label: "Oversikt" },
+      ...QUOTIENT_KEYS.map((key) => ({ href: pathFor(key), label: `${QUOTIENTS[key].code}-test` })),
+    ],
+  },
+  {
     title: "Juridisk",
     links: [
       { href: "/privacy", label: "Personvern" },
@@ -35,7 +44,7 @@ const cols = [
 export function Footer() {
   return (
     <footer className="relative z-10 mt-24 border-t-2 border-ink bg-grape text-paper">
-      <div className="container-x grid gap-10 py-14 md:grid-cols-[1.6fr_1fr_1fr_1fr]">
+      <div className="container-x grid gap-10 py-14 md:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1fr_1fr]">
         <div className="max-w-xs">
           <div className="flex items-center gap-2.5">
             <Mark className="h-9 w-9" />

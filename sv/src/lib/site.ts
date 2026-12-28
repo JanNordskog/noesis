@@ -10,17 +10,16 @@ export const site = {
   locale: "sv_SE",
   tagline: "IQ-testet som faktiskt är gratis.",
   description:
-    "Gör ett gratis IQ-test på svenska: 30 uppgifter på cirka 30 minuter. Du får uppskattat IQ, resultat per kategori och svar med förklaring direkt. Ingen registrering eller betalning.",
+    "Gratis IQ-test på svenska: 30 uppgifter på cirka 30 minuter. Uppskattat IQ och svar med förklaring direkt. Ingen registrering eller betalning.",
   questionCount: 30,
   timeLimitMinutes: 30,
-  twitter: "@noesisiq",
 } as const;
 
 export const nav = [
   { href: "/test", label: "Gör testet" },
   { href: "/snabbtest", label: "Snabbtest" },
+  { href: "/sju-intelligenser", label: "Sju intelligenser" },
   { href: "/practice", label: "Övning" },
   { href: "/how-it-works", label: "Så fungerar det" },
-  { href: "/methodology", label: "Metod" },
   { href: "/faq", label: "Vanliga frågor" },
 ] as const;

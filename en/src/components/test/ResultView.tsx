@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import type { Answers, ScoreResult } from "@/lib/scoring";
 import { site } from "@/lib/site";
@@ -240,11 +241,18 @@ export function ResultView({
         and self-insight — not a clinically administered, individually-normed
         assessment like the WAIS. Treat the number as a fun estimate with a
         wide margin of error, not a diagnosis. Read more on our{" "}
-        <a href="/methodology" className="font-semibold text-violet underline">
+        <Link href="/methodology" className="font-semibold text-violet underline">
           methodology page
-        </a>
+        </Link>
         .
       </div>
+      <p className="mt-6 text-center text-sm text-ink-soft">
+        IQ is only one side.{" "}
+        <Link href="/seven-intelligences" className="font-semibold text-violet underline">
+          See the seven intelligences, from EQ to TQ
+        </Link>
+        .
+      </p>
       <div className="mt-6 text-center">
         <ButtonLink href="/faq" variant="ghost">
           Questions about your score? Read the FAQ →

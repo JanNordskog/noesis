@@ -25,6 +25,10 @@ export const FAQS: Faq[] = [
     a: "En screeningtest på nett som denne gir et rimelig estimat, men den erstatter ikke en klinisk gjennomført, individuelt normert test (som WAIS) utført av en psykolog. Se på poengsummen din som et morsomt og nyttig øyeblikksbilde med en reell feilmargin — ikke en diagnose.",
   },
   {
+    q: "Hva er forskjellen på IQ-testen og EQ-, SQ-, AQ-, MQ-, PQ- og TQ-testene?",
+    a: "IQ-testen har oppgaver med riktige svar og gir et estimat på IQ-skalaen. De seks andre er egenvurderinger: du svarer på hvor ofte utsagn stemmer for deg, og får en prosent av høyeste mulige sum på dine egne svar. De er ikke utprøvde psykologiske tester og sammenligner deg ikke med andre.",
+  },
+  {
     q: "Hva slags oppgaver er med på testen?",
     a: "Fem typer: abstrakt resonnering (visuelle mønstre i Raven-stil), tallrekker, verbale analogier, logisk deduksjon og romlig resonnering. De visuelle delene er «kulturnøytrale», som betyr at de ikke avhenger av språk eller skolegang, så testen fungerer godt på tvers av bakgrunner.",
   },

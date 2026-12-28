@@ -24,7 +24,7 @@ const jakarta = Plus_Jakarta_Sans({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: `Free IQ Test with Instant Results and Answers | ${site.name}`,
+    default: `Free IQ Test with Results and Answers, No Email | ${site.name}`,
     template: `%s · ${site.name}`,
   },
   description: site.description,
@@ -52,7 +52,6 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: `${site.name} — Free IQ Test`,
     description: site.description,
-    creator: site.twitter,
   },
   robots: { index: true, follow: true },
   category: "education",
