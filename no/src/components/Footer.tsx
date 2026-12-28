@@ -21,6 +21,7 @@ const cols = [
       { href: "/faq", label: "Vanlige spørsmål" },
       { href: "/iq-skala", label: "IQ-skala og kalkulator" },
       { href: "/noesis-vs-mensa", label: "Noēsis vs Mensa" },
+      { href: "/om", label: "Om Noēsis" },
       { href: "/#categories", label: "Oppgavetyper" },
       { href: "/#sample", label: "Eksempeloppgave" },
     ],

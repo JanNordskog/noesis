@@ -1,4 +1,4 @@
-import { alternates } from "@/lib/languages";
+import { pageMeta } from "@/lib/meta";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { QuotientCards, QuotientPills } from "@/components/quotient/QuotientCards";
@@ -25,9 +25,16 @@ import { FAQS } from "@/lib/faq";
 import { QUESTIONS } from "@/lib/questions";
 import { site } from "@/lib/site";
 import type { Category } from "@/lib/types";
-import { JsonLd, faqLd } from "@/components/seo/JsonLd";
+import { JsonLd, faqLd, organizationLd, websiteLd } from "@/components/seo/JsonLd";
 
-export const metadata: Metadata = { alternates: alternates("/") };
+export const metadata: Metadata = pageMeta({
+  title: "Gratis IQ-test på dansk med resultat og svar | Noēsis",
+  description: site.description,
+  path: "/",
+  absolute: true,
+});
+
+const websiteData = websiteLd();
 
 const CAT_ICONS: Record<Category, typeof MatrixIcon> = {
   matrix: MatrixIcon,
@@ -41,6 +48,8 @@ export default function Home() {
   const sample = QUESTIONS.find((q) => q.id === "m3")!;
   return (
     <>
+      {websiteData && <JsonLd data={websiteData} />}
+      <JsonLd data={organizationLd()} />
       <JsonLd data={faqLd(FAQS.slice(0, 4))} />
 
       {/* ---------------- Hero ---------------- */}

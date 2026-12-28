@@ -1,17 +1,17 @@
+import { pageMeta } from "@/lib/meta";
 import Link from "next/link";
-import { alternates } from "@/lib/languages";
 import type { Metadata } from "next";
 import { ButtonLink } from "@/components/ui/Button";
 import { ArrowRightIcon } from "@/components/brand/icons";
 import { JsonLd, breadcrumbLd, faqLd } from "@/components/seo/JsonLd";
 import { FAQS } from "@/lib/faq";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "IQ-test: vanlige spørsmål og svar",
   description:
     "Er IQ-testen virkelig gratis? Hvordan regnes poengsummen ut, hvor nøyaktig er en test på nett, og hva er en god skår? Her får du korte svar.",
-  alternates: alternates("/faq"),
-};
+  path: "/faq",
+});
 
 export default function FaqPage() {
   return (

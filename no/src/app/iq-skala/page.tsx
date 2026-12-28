@@ -1,30 +1,54 @@
+import { pageMeta } from "@/lib/meta";
 import Link from "next/link";
-import { alternates } from "@/lib/languages";
 import type { Metadata } from "next";
 import { ButtonLink } from "@/components/ui/Button";
 import { IqLookup } from "@/components/IqLookup";
 import { ArrowRightIcon } from "@/components/brand/icons";
-import { JsonLd, breadcrumbLd } from "@/components/seo/JsonLd";
+import { JsonLd, articleLd, breadcrumbLd } from "@/components/seo/JsonLd";
 import { percentBelow } from "@/lib/iq";
 
-const title = "IQ-skala: velg et tall og se hvor mange du slår";
+const title = "Hva er normal og høy IQ? IQ-skala med tabell";
 const description =
-  "Velg et IQ-tall og se hvor mange prosent som skårer lavere. Se også hva som er normal og høy IQ, med tabell over persentiler. Gjennomsnittet er 100.";
+  "Normal IQ er mellom 85 og 115, og gjennomsnittet er 100. Fra 130 regnes IQ som høy. Se IQ-tabellen, og finn ut hvor mange som skårer lavere enn deg.";
+const MODIFIED = "2026-12-28";
+const SOURCES = [
+  { href: "https://snl.no/IQ", label: "Store norske leksikon: IQ" },
+  { href: "https://snl.no/IQ-test", label: "Store norske leksikon: IQ-test" },
+  { href: "https://dictionary.apa.org/iq", label: "APA Dictionary of Psychology: IQ" },
+];
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title,
   description,
-  alternates: alternates("/iq-skala"),
-  openGraph: { title, description, url: "/iq-skala", type: "article", images: ["/opengraph-image"] },
-};
+  path: "/iq-skala",
+  type: "article",
+  modified: MODIFIED,
+});
 
 const ROWS = [70, 80, 85, 90, 95, 100, 105, 110, 115, 120, 125, 130, 135, 140, 145];
 const fmt = (n: number) =>
   n.toLocaleString("nb-NO", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 
+/** How many people it takes, on average, to find one further out on the scale. */
+const rarity = (iq: number) => {
+  const below = percentBelow(iq);
+  const n = Math.round(100 / Math.min(below, 100 - below)).toLocaleString("nb-NO");
+  return iq < 100 ? `1 av ${n} er lavere` : `1 av ${n} er høyere`;
+};
+
 export default function IqScale() {
   return (
     <section className="container-x max-w-3xl py-12 md:py-16">
+      <JsonLd
+        data={articleLd({
+          title,
+          description,
+          path: "/iq-skala",
+          published: "2026-12-22",
+          modified: MODIFIED,
+          citation: SOURCES.map((s) => s.href),
+        })}
+      />
       <JsonLd
         data={breadcrumbLd([
           { name: "Hjem", path: "/" },
@@ -43,6 +67,14 @@ export default function IqScale() {
         mer er høyere enn det omtrent 98 av 100 får.
       </p>
 
+      <p className="mt-4 text-sm text-ink-soft">
+        Av{" "}
+        <Link href="/om" className="font-semibold text-violet underline">
+          Noēsis
+        </Link>
+        . Oppdatert 28. desember 2026.
+      </p>
+
       <div className="mt-8">
         <IqLookup />
       </div>
@@ -57,6 +89,7 @@ export default function IqScale() {
                   <th scope="col" className="px-5 py-3">IQ</th>
                   <th scope="col" className="px-5 py-3">Skårer lavere</th>
                   <th scope="col" className="px-5 py-3">Skårer høyere</th>
+                  <th scope="col" className="px-5 py-3">Sjeldenhet</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-line">
@@ -65,6 +98,7 @@ export default function IqScale() {
                     <th scope="row" className="px-5 py-2.5 font-semibold text-ink">{iq}</th>
                     <td className="px-5 py-2.5">{fmt(percentBelow(iq))} %</td>
                     <td className="px-5 py-2.5">{fmt(100 - percentBelow(iq))} %</td>
+                    <td className="px-5 py-2.5">{rarity(iq)}</td>
                   </tr>
                 ))}
               </tbody>
@@ -72,6 +106,30 @@ export default function IqScale() {
           </div>
           <p className="text-sm">
             Regnet ut fra normalfordelingen med gjennomsnitt 100 og standardavvik 15.
+          </p>
+        </div>
+        <div>
+          <h2>Hva er IQ?</h2>
+          <p>
+            IQ står for intelligenskvotient. Tallet viser hvordan du gjør det på en
+            intelligenstest sammenlignet med andre på din alder. Det er altså en plassering, ikke
+            en mengde: en IQ på 120 betyr ikke at du er 20 % smartere enn en med 100.
+          </p>
+        </div>
+        <div>
+          <h2>Hva er normal IQ for en voksen?</h2>
+          <p>
+            Mellom 85 og 115. Der ligger rundt 68 % av alle voksne, og omtrent halvparten ligger
+            mellom 90 og 110. Grensene er de samme enten du er 20 eller 60, fordi du sammenlignes
+            med folk på din egen alder.
+          </p>
+        </div>
+        <div>
+          <h2>Hva betyr en IQ på 85, 115 eller 120?</h2>
+          <p>
+            85 er nederst i normalområdet, og rundt 16 % skårer lavere. 115 er øverst i
+            normalområdet og høyere enn det rundt 84 % får. Med 120 er du over normalområdet,
+            høyere enn omtrent 91 %.
           </p>
         </div>
         <div>
@@ -122,6 +180,18 @@ export default function IqScale() {
             </Link>
             .
           </p>
+        </div>
+        <div>
+          <h2>Kilder</h2>
+          <ul className="mt-3 list-disc space-y-1 pl-5">
+            {SOURCES.map((s) => (
+              <li key={s.href}>
+                <a href={s.href} className="font-semibold text-violet underline">
+                  {s.label}
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
 

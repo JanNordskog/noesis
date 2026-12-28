@@ -1,5 +1,5 @@
+import { pageMeta } from "@/lib/meta";
 import Link from "next/link";
-import { alternates } from "@/lib/languages";
 import type { Metadata } from "next";
 import { TestRunner } from "@/components/test/TestRunner";
 import { JsonLd, breadcrumbLd } from "@/components/seo/JsonLd";
@@ -8,12 +8,11 @@ const title = "Kort IQ-test gratis: 10 opgaver på 5 minutter";
 const description =
   "Tag en kort IQ-test på dansk. 10 opgaver på cirka 5 minutter, anslået IQ og svar med forklaring med det samme. Ingen tilmelding eller betaling.";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title,
   description,
-  alternates: alternates("/hurtigtest"),
-  openGraph: { title, description, url: "/hurtigtest", images: ["/opengraph-image"] },
-};
+  path: "/hurtigtest",
+});
 
 export default function QuickTestPage() {
   return (

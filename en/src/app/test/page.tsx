@@ -1,5 +1,5 @@
+import { pageMeta } from "@/lib/meta";
 import Link from "next/link";
-import { alternates } from "@/lib/languages";
 import type { Metadata } from "next";
 import { TestRunner } from "@/components/test/TestRunner";
 import { JsonLd, breadcrumbLd, quizLd } from "@/components/seo/JsonLd";
@@ -8,12 +8,11 @@ const title = "Take the IQ test: 30 questions in 30 minutes";
 const description =
   "Take the IQ test here: 30 questions in five categories with a 30-minute time limit. Then see your estimated IQ, category scores and all answers.";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title,
   description,
-  alternates: alternates("/test"),
-  openGraph: { title, description, url: "/test", images: ["/opengraph-image"] },
-};
+  path: "/test",
+});
 
 export default function TestPage() {
   return (

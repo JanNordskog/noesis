@@ -1,9 +1,9 @@
+import { pageMeta } from "@/lib/meta";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { QuotientRunner } from "@/components/quotient/QuotientRunner";
 import { JsonLd, breadcrumbLd, faqLd } from "@/components/seo/JsonLd";
-import { alternates } from "@/lib/languages";
 import { QUOTIENT_KEYS, keyFromSlug, pathFor, slugFor } from "@/lib/quotient-score";
 import { QUOTIENTS, TEXT } from "@/lib/quotients";
 
@@ -20,13 +20,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const key = keyFromSlug((await params).quotient);
   if (!key) return {};
   const { metaTitle: title, metaDescription: description } = QUOTIENTS[key];
-  const path = pathFor(key);
-  return {
-    title,
-    description,
-    alternates: alternates(path),
-    openGraph: { title, description, url: path }, // image: ./opengraph-image
-  };
+  return pageMeta({ title, description, path: pathFor(key), ownImage: true });
 }
 
 export default async function QuotientPage({ params }: Props) {

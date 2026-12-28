@@ -7,24 +7,23 @@ const LAST_MODIFIED = "2026-12-28";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const routes = [
-    { path: "/", priority: 1, freq: "weekly" as const },
-    { path: "/test", priority: 0.9, freq: "weekly" as const },
-    { path: "/hurtigtest", priority: 0.9, freq: "weekly" as const },
-    { path: "/practice", priority: 0.8, freq: "weekly" as const },
-    { path: "/iq-skala", priority: 0.8, freq: "monthly" as const },
-    { path: "/sju-intelligenser", priority: 0.8, freq: "monthly" as const },
-    ...QUOTIENT_KEYS.map((key) => ({ path: pathFor(key), priority: 0.8, freq: "monthly" as const })),
-    { path: "/how-it-works", priority: 0.7, freq: "monthly" as const },
-    { path: "/methodology", priority: 0.6, freq: "monthly" as const },
-    { path: "/faq", priority: 0.7, freq: "monthly" as const },
-    { path: "/noesis-vs-mensa", priority: 0.6, freq: "monthly" as const },
-    { path: "/privacy", priority: 0.3, freq: "yearly" as const },
+    { path: "/" },
+    { path: "/test" },
+    { path: "/hurtigtest" },
+    { path: "/practice" },
+    { path: "/iq-skala" },
+    { path: "/sju-intelligenser" },
+    ...QUOTIENT_KEYS.map((key) => ({ path: pathFor(key) })),
+    { path: "/how-it-works" },
+    { path: "/methodology" },
+    { path: "/faq" },
+    { path: "/noesis-vs-mensa" },
+    { path: "/om" },
+    { path: "/privacy" },
   ];
   return routes.map((r) => ({
     url: alternates(r.path).canonical,
     alternates: { languages: alternates(r.path).languages },
     lastModified: LAST_MODIFIED,
-    changeFrequency: r.freq,
-    priority: r.priority,
   }));
 }

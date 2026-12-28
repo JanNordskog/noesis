@@ -1,3 +1,5 @@
+import { alternates } from "@/lib/languages";
+import { pageMeta } from "@/lib/meta";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { ButtonLink } from "@/components/ui/Button";
@@ -16,13 +18,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { iq } = await params;
   const title = `Jeg fik ${iq} i IQ-testen. Kan du slå mig?`;
   const description = `Jeg har taget IQ-testen hos Noēsis. Tag den samme gratis test: ${site.questionCount} opgaver, resultat og forklaringer med det samme, uden tilmelding.`;
+  const path = `/resultat/${iq}`;
   return {
-    title,
-    description,
+    ...pageMeta({ title, description, path, ownImage: true }),
     robots: { index: false, follow: true },
-    alternates: { canonical: `/resultat/${iq}` },
-    openGraph: { title, description, url: `/resultat/${iq}`, type: "website" },
-    twitter: { card: "summary_large_image", title, description },
+    alternates: { canonical: alternates(path).canonical },
   };
 }
 

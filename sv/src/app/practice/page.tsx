@@ -1,4 +1,4 @@
-import { alternates } from "@/lib/languages";
+import { pageMeta } from "@/lib/meta";
 import type { Metadata } from "next";
 import { PracticeRunner } from "@/components/practice/PracticeRunner";
 import { JsonLd, breadcrumbLd } from "@/components/seo/JsonLd";
@@ -7,12 +7,11 @@ const title = "Öva på IQ-test: gratis uppgifter med facit";
 const description =
   "Öva på IQ-uppgifter gratis: mönster, talserier, ord, logik och rumsuppfattning. Du får facit, förklaring och en lösningsstrategi direkt.";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title,
   description,
-  alternates: alternates("/practice"),
-  openGraph: { title, description, url: "/practice", images: ["/opengraph-image"] },
-};
+  path: "/practice",
+});
 
 export default function PracticePage() {
   return (

@@ -1,5 +1,5 @@
+import { pageMeta } from "@/lib/meta";
 import Link from "next/link";
-import { alternates } from "@/lib/languages";
 import type { Metadata } from "next";
 import { ButtonLink } from "@/components/ui/Button";
 import {
@@ -15,12 +15,12 @@ import { site } from "@/lib/site";
 import type { Category } from "@/lib/types";
 import { JsonLd, breadcrumbLd } from "@/components/seo/JsonLd";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Slik fungerer IQ-testen: oppgaver og poeng",
   description:
     "Se hvordan IQ-testen er bygget opp: 30 oppgaver, fem typer resonnering, 30 minutters tidsgrense og poengberegning på skalaen med snitt 100.",
-  alternates: alternates("/how-it-works"),
-};
+  path: "/how-it-works",
+});
 
 const CAT_ICONS: Record<Category, typeof MatrixIcon> = {
   matrix: MatrixIcon,

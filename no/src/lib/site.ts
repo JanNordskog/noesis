@@ -15,6 +15,9 @@ export const site = {
   timeLimitMinutes: 30,
 } as const;
 
+/** Open Graph locale of every language edition. */
+export const OG_LOCALES = ["nb_NO", "sv_SE", "da_DK", "en_GB"];
+
 export const nav = [
   { href: "/test", label: "Ta testen" },
   { href: "/hurtigtest", label: "Hurtigtest" },

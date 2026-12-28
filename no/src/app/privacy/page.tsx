@@ -1,14 +1,14 @@
-import { alternates } from "@/lib/languages";
+import { pageMeta } from "@/lib/meta";
 import type { Metadata } from "next";
 import { site } from "@/lib/site";
 import { JsonLd, breadcrumbLd } from "@/components/seo/JsonLd";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Personvern: svarene blir på enheten din",
   description:
     "Ingen konto og ingen e-post. Svarene dine regnes ut i nettleseren din. Les i klartekst hva vi teller, hva vi lagrer og hva vi ikke gjør.",
-  alternates: alternates("/privacy"),
-};
+  path: "/privacy",
+});
 
 export default function Privacy() {
   return (

@@ -1,17 +1,17 @@
+import { pageMeta } from "@/lib/meta";
 import Link from "next/link";
-import { alternates } from "@/lib/languages";
 import type { Metadata } from "next";
 import { ButtonLink } from "@/components/ui/Button";
 import { ArrowRightIcon } from "@/components/brand/icons";
 import { JsonLd, breadcrumbLd, faqLd } from "@/components/seo/JsonLd";
 import { FAQS } from "@/lib/faq";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "IQ test FAQ: price, scoring and good scores",
   description:
     "Is the IQ test really free? How is the score calculated, how accurate is an online test, and what is a good score? Read the short answers.",
-  alternates: alternates("/faq"),
-};
+  path: "/faq",
+});
 
 export default function FaqPage() {
   return (

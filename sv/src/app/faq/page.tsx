@@ -1,16 +1,16 @@
-import { alternates } from "@/lib/languages";
+import { pageMeta } from "@/lib/meta";
 import type { Metadata } from "next";
 import { ButtonLink } from "@/components/ui/Button";
 import { ArrowRightIcon } from "@/components/brand/icons";
 import { JsonLd, breadcrumbLd, faqLd } from "@/components/seo/JsonLd";
 import { FAQS } from "@/lib/faq";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Vanliga frågor om IQ-testet, poäng och pris",
   description:
     "Svar på vanliga frågor om Noēsis IQ-test: är det verkligen gratis, hur räknas poängen, hur tillförlitligt är det och vad är ett bra resultat?",
-  alternates: alternates("/faq"),
-};
+  path: "/faq",
+});
 
 export default function FaqPage() {
   return (

@@ -1,22 +1,21 @@
-import { alternates } from "@/lib/languages";
+import { pageMeta } from "@/lib/meta";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ButtonLink } from "@/components/ui/Button";
-import { JsonLd, breadcrumbLd } from "@/components/seo/JsonLd";
-import { SITE_URL } from "@/lib/site";
+import { JsonLd, articleLd, breadcrumbLd } from "@/components/seo/JsonLd";
 
 const path = "/noesis-vs-mensa";
 const title = "Noēsis vs Mensa – hvilken IQ-test på nett passer for deg?";
 const description = "Sammenlign Noēsis og Mensa IQ Challenge. Se hvor lang tid de tar, hva slags oppgaver du får og hva du kan bruke resultatet til.";
 const challenge = "https://www.mensa.org/mensa-iq-challenge/";
 
-export const metadata: Metadata = {
-  title: { absolute: title },
+export const metadata: Metadata = pageMeta({
+  title,
   description,
-  alternates: alternates(path),
-  openGraph: { title, description, url: path, type: "article", images: ["/opengraph-image"] },
-  twitter: { card: "summary_large_image", title, description, images: ["/opengraph-image"] },
-};
+  path,
+  type: "article",
+  absolute: true,
+});
 
 const rows = [
   ["Oppgaver", "30 oppgaver fordelt på fem typer. Du møter blant annet tallrekker, ordpar og romlig rotasjon.", "35 visuelle oppgaver der du finner mønsteret og velger brikken som mangler."],
@@ -28,13 +27,9 @@ export default function Comparison() {
   return (
     <article className="container-x max-w-4xl py-12 md:py-16">
       <JsonLd data={breadcrumbLd([{ name: "Hjem", path: "/" }, { name: "Noēsis vs Mensa", path }])} />
-      <JsonLd data={{
-        "@context": "https://schema.org", "@type": "Article", headline: title,
-        description, url: SITE_URL + path, inLanguage: "nb", citation: challenge,
-        author: { "@type": "Organization", name: "Noēsis" },
-      }} />
+      <JsonLd data={articleLd({ title, description, path, published: "2026-12-16", modified: "2026-12-28", citation: [challenge] })} />
       <p className="font-display text-sm font-bold uppercase tracking-[0.18em] text-violet">Sammenlign IQ-tester</p>
-      <h1 className="mt-3 font-display text-4xl font-black sm:text-6xl">Noēsis vs Mensa<br />
+      <h1 className="mt-3 font-display text-4xl font-black sm:text-6xl">Noēsis vs Mensa{" "}<br />
         <span className="text-violet">Hvilken test passer for deg?</span>
       </h1>
       <p className="mt-6 max-w-2xl text-lg leading-relaxed text-ink-soft">Har du mest lyst til å løse figuroppgaver på tid? Prøv Mensa IQ Challenge. Hvis du vil se hvordan det går med både tall, ord og figurer og forstå feilene dine etterpå, prøv Noēsis.</p>

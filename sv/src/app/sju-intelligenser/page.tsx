@@ -1,9 +1,9 @@
+import { pageMeta } from "@/lib/meta";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { QuotientArt } from "@/components/quotient/QuotientArt";
 import { QuotientProfile } from "@/components/quotient/QuotientProfile";
 import { JsonLd, breadcrumbLd } from "@/components/seo/JsonLd";
-import { alternates } from "@/lib/languages";
 import { QUOTIENT_KEYS, pathFor } from "@/lib/quotient-score";
 import { QUOTIENTS, TEXT } from "@/lib/quotients";
 
@@ -12,12 +12,13 @@ const title = "IQ, EQ, SQ, AQ, MQ, PQ och TQ förklarat";
 const description =
   "Vad betyder IQ, EQ, SQ, AQ, MQ, PQ och TQ? Kort förklaring av alla sju, med ett gratis IQ-test och sex självskattningar du kan göra direkt.";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title,
   description,
-  alternates: alternates(path),
-  openGraph: { title, description, url: path, type: "article" },
-};
+  path,
+  type: "article",
+  ownImage: true,
+});
 
 const EXPLAINED = [
   {

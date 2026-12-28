@@ -1,14 +1,14 @@
-import { alternates } from "@/lib/languages";
+import { pageMeta } from "@/lib/meta";
 import type { Metadata } from "next";
 import { site } from "@/lib/site";
 import { JsonLd, breadcrumbLd } from "@/components/seo/JsonLd";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Integritet – dina svar lämnar aldrig din enhet",
   description:
     "Noēsis IQ-test är privat från grunden: inget konto, ingen e-post, och dina svar räknas ut helt i din webbläsare. Läs policyn i klartext.",
-  alternates: alternates("/privacy"),
-};
+  path: "/privacy",
+});
 
 export default function Privacy() {
   return (

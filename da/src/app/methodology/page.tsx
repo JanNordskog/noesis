@@ -1,4 +1,4 @@
-import { alternates } from "@/lib/languages";
+import { pageMeta } from "@/lib/meta";
 import type { Metadata } from "next";
 import { ButtonLink } from "@/components/ui/Button";
 import { ArrowRightIcon } from "@/components/brand/icons";
@@ -6,12 +6,12 @@ import { BellCurve } from "@/components/test/BellCurve";
 import { JsonLd, breadcrumbLd } from "@/components/seo/JsonLd";
 import { site } from "@/lib/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Metode: sådan anslår vi din IQ",
   description:
     "Metoden bag Noēsis' IQ-test: point vægtet efter sværhedsgrad på IQ-skalaen, og hvorfor en test på nettet er et skøn og ikke en diagnose.",
-  alternates: alternates("/methodology"),
-};
+  path: "/methodology",
+});
 
 export default function Methodology() {
   return (
@@ -79,6 +79,22 @@ export default function Methodology() {
             <strong>Ravens progressive matricer</strong>. De bygger på at genkende mønstre og regler frem for ordforråd eller skolegang, så de fungerer på tværs af sprog og baggrunde og kommer tættere på{" "}
             <em>flydende</em> intelligens: din rene evne til at ræsonnere.
           </p>
+        </div>
+
+        <div>
+          <h2>Kilder</h2>
+          <ul className="mt-3 list-disc space-y-1 pl-5">
+            <li>
+              <a href="https://lex.dk/intelligenskvotient" className="font-semibold text-violet underline">
+                Lex: intelligenskvotient
+              </a>
+            </li>
+            <li>
+              <a href="https://dictionary.apa.org/iq" className="font-semibold text-violet underline">
+                APA Dictionary of Psychology: IQ (på engelsk)
+              </a>
+            </li>
+          </ul>
         </div>
 
         <div id="disclaimer" className="scroll-mt-24 rounded-[var(--radius-card)] border-2 border-coral bg-coral/10 p-6">

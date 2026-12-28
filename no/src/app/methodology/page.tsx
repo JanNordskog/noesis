@@ -1,4 +1,4 @@
-import { alternates } from "@/lib/languages";
+import { pageMeta } from "@/lib/meta";
 import type { Metadata } from "next";
 import { ButtonLink } from "@/components/ui/Button";
 import { ArrowRightIcon } from "@/components/brand/icons";
@@ -6,12 +6,12 @@ import { BellCurve } from "@/components/test/BellCurve";
 import { JsonLd, breadcrumbLd } from "@/components/seo/JsonLd";
 import { site } from "@/lib/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Metode: slik regner vi ut IQ-en din",
   description:
     "Les hvordan svarene dine blir til et IQ-tall, med vekting etter vanskelighet og skala med snitt 100. Se også hva en test på nett ikke kan si.",
-  alternates: alternates("/methodology"),
-};
+  path: "/methodology",
+});
 
 export default function Methodology() {
   return (
@@ -95,6 +95,27 @@ export default function Methodology() {
             fungerer på tvers av språk og bakgrunner og kommer nærmere{" "}
             <em>flytende</em> intelligens: din rene resonneringsevne.
           </p>
+        </div>
+
+        <div>
+          <h2>Kilder</h2>
+          <ul className="mt-3 list-disc space-y-1 pl-5">
+            <li>
+              <a href="https://snl.no/IQ" className="font-semibold text-violet underline">
+                Store norske leksikon: IQ
+              </a>
+            </li>
+            <li>
+              <a href="https://snl.no/IQ-test" className="font-semibold text-violet underline">
+                Store norske leksikon: IQ-test
+              </a>
+            </li>
+            <li>
+              <a href="https://dictionary.apa.org/iq" className="font-semibold text-violet underline">
+                APA Dictionary of Psychology: IQ
+              </a>
+            </li>
+          </ul>
         </div>
 
         <div id="disclaimer" className="scroll-mt-24 rounded-[var(--radius-card)] border-2 border-coral bg-coral/10 p-6">
