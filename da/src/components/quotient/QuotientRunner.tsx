@@ -15,6 +15,7 @@ import {
 import { site } from "@/lib/site";
 import { track } from "@/lib/track";
 import { Button, ButtonLink } from "@/components/ui/Button";
+import { QuotientArt } from "./QuotientArt";
 import { ArrowRightIcon, RestartIcon, ShareIcon } from "@/components/brand/icons";
 
 type Phase = "intro" | "running" | "done";
@@ -113,8 +114,12 @@ export function QuotientRunner({ quotientKey, children }: { quotientKey: Quotien
         </span>
         <h1 className="mt-4 font-display text-4xl font-black leading-[1.05] sm:text-5xl">{quotient.h1}</h1>
         <p className="mt-4 text-lg leading-relaxed text-ink-soft">{quotient.intro}</p>
+        <QuotientArt
+          quotientKey={quotientKey}
+          className="mt-6 h-52 rounded-[var(--radius-card)] border-2 border-ink p-4 shadow-[var(--shadow-pop-sm)] sm:h-64"
+        />
         <ul className="mt-5 flex flex-wrap gap-2 text-sm font-semibold">
-          {[TEXT.statementCount, TEXT.noTimeLimit, TEXT.private].map((fact) => (
+          {[TEXT.statementCount, TEXT.duration, TEXT.noTimeLimit, TEXT.private].map((fact) => (
             <li key={fact} className="rounded-full border-2 border-line bg-white px-3 py-1">
               {fact}
             </li>
@@ -301,6 +306,7 @@ function Result({
   return (
     <div className="animate-rise">
       <div className="rounded-[var(--radius-card)] border-2 border-ink bg-white p-7 shadow-[var(--shadow-pop)] md:p-10">
+        <QuotientArt quotientKey={quotientKey} className="mb-6 h-36 rounded-2xl p-3 sm:float-right sm:mb-2 sm:ml-6 sm:h-40 sm:w-56" />
         <h1
           ref={headingRef}
           tabIndex={-1}

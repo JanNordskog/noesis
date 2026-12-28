@@ -1,8 +1,7 @@
 import { alternates } from "@/lib/languages";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { QUOTIENT_KEYS, pathFor } from "@/lib/quotient-score";
-import { QUOTIENTS } from "@/lib/quotients";
+import { QuotientCards, QuotientPills } from "@/components/quotient/QuotientCards";
 import { ButtonLink } from "@/components/ui/Button";
 import {
   ConstellationMind,
@@ -81,15 +80,33 @@ export default function Home() {
                 </li>
               ))}
             </ul>
+            <QuotientPills />
           </div>
 
           <div className="relative">
-            <Blob className="absolute -right-10 -top-6 -z-10 h-72 w-72 opacity-10" />
+            <Blob className="absolute -right-5 -top-6 md:-right-10 -z-10 h-72 w-72 opacity-10" />
             <ConstellationMind className="h-auto w-full" />
             <div className="absolute -bottom-2 left-2 animate-float">
               <FreeStamp className="h-24 w-24 drop-shadow-xl" />
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* ---------------- The other six ---------------- */}
+      <section className="container-x mt-20">
+        <SectionHeading
+          eyebrow="Nytt: seks gratis tester"
+          title="Du er mer enn et IQ-tall"
+          sub="Hvordan takler du følelser, folk, motgang, valg, stress og ny teknologi? Ta en kort egenvurdering og få svar med en gang. De bygger på dine egne svar og er ikke utprøvde psykologiske tester."
+        />
+        <div className="mt-8">
+          <QuotientCards />
+        </div>
+        <div className="mt-8 text-center">
+          <ButtonLink href="/sju-intelligenser" variant="secondary">
+            Les om alle syv
+          </ButtonLink>
         </div>
       </section>
 
@@ -294,33 +311,6 @@ export default function Home() {
           </Link>{" "}
           først.
         </p>
-      </section>
-
-      {/* ---------------- The other six ---------------- */}
-      <section className="container-x mt-20">
-        <SectionHeading
-          eyebrow="Mer enn IQ"
-          title="Seks andre sider ved deg"
-          sub="Korte egenvurderinger av følelser, samspill, motgang, moral, kropp og teknologi. De bygger på dine egne svar og er ikke utprøvde psykologiske tester."
-        />
-        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {QUOTIENT_KEYS.map((key) => (
-            <Link
-              key={key}
-              href={pathFor(key)}
-              className="rounded-[var(--radius-card)] border-2 border-line bg-white p-6 transition-transform hover:-translate-y-1"
-            >
-              <span className="font-display text-3xl font-black text-violet">{QUOTIENTS[key].code}</span>
-              <h3 className="mt-2 font-display text-lg font-bold">{QUOTIENTS[key].name}</h3>
-              <p className="mt-1.5 text-sm leading-relaxed text-ink-soft">{QUOTIENTS[key].short}</p>
-            </Link>
-          ))}
-        </div>
-        <div className="mt-6 text-center">
-          <ButtonLink href="/sju-intelligenser" variant="secondary">
-            Les om alle syv
-          </ButtonLink>
-        </div>
       </section>
 
       {/* ---------------- FAQ teaser ---------------- */}

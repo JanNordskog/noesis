@@ -8,6 +8,9 @@ export const TEXT = {
   overviewName: "Syv intelligenser",
   badge: "Egenvurdering",
   statementCount: "12 utsagn",
+  duration: "2–3 min",
+  tryAlso: "Prøv også:",
+  take: (code: string) => `Ta ${code}-testen`,
   noTimeLimit: "Ingen tidsgrense",
   private: "Svarene blir på enheten din",
   honesty:

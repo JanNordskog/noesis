@@ -8,6 +8,9 @@ export const TEXT = {
   overviewName: "Seven intelligences",
   badge: "Self-assessment",
   statementCount: "12 statements",
+  duration: "2–3 min",
+  tryAlso: "Also try:",
+  take: (code: string) => `Take the ${code} test`,
   noTimeLimit: "No time limit",
   private: "Your answers stay on your device",
   honesty:

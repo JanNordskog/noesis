@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { QuotientArt } from "@/components/quotient/QuotientArt";
 import { QuotientProfile } from "@/components/quotient/QuotientProfile";
 import { JsonLd, breadcrumbLd } from "@/components/seo/JsonLd";
 import { alternates } from "@/lib/languages";
@@ -15,7 +16,7 @@ export const metadata: Metadata = {
   title,
   description,
   alternates: alternates(path),
-  openGraph: { title, description, url: path, type: "article", images: ["/opengraph-image"] },
+  openGraph: { title, description, url: path, type: "article" },
 };
 
 const EXPLAINED = [
@@ -26,36 +27,42 @@ const EXPLAINED = [
     link: "Take the IQ test",
   },
   {
+    key: "eq" as const,
     href: pathFor("eq"),
     title: "EQ: emotional intelligence",
     text: "EQ concerns your own feelings: noticing them, understanding what set them off and choosing what to do. Researchers have studied emotional intelligence for decades.",
     link: "Take the EQ test",
   },
   {
+    key: "sq" as const,
     href: pathFor("sq"),
     title: "SQ: social intelligence",
     text: "SQ concerns other people. Do you see who is uncomfortable? Do you make room for them? Social intelligence is also a research subject, though a hard one to pin down.",
     link: "Take the SQ test",
   },
   {
+    key: "aq" as const,
     href: pathFor("aq"),
     title: "AQ: adversity quotient",
     text: "AQ is a popular name for how you meet failure, uncertainty and surprises. It is about recovering and daring to try a new approach.",
     link: "Take the AQ test",
   },
   {
+    key: "mq" as const,
     href: pathFor("mq"),
     title: "MQ: moral intelligence",
     text: "MQ is about the gap between what you can do and what you should do: fairness, owning mistakes and boundaries. It is mostly a popular expression.",
     link: "Take the MQ test",
   },
   {
+    key: "pq" as const,
     href: pathFor("pq"),
     title: "PQ: physical awareness",
     text: "PQ is used in several ways. Here it means noticing tiredness and stress and getting the recovery you need. It is not a medical assessment.",
     link: "Take the PQ test",
   },
   {
+    key: "tq" as const,
     href: pathFor("tq"),
     title: "TQ: technical intelligence",
     text: "TQ is an informal term for how you learn unfamiliar technology, find faults and get used to new systems.",
@@ -85,7 +92,10 @@ export default function SevenIntelligences() {
 
       <div className="mt-10 space-y-7">
         {EXPLAINED.map((e) => (
-          <div key={e.href}>
+          <div key={e.href} className="flow-root">
+            {"key" in e && e.key && (
+              <QuotientArt quotientKey={e.key} className="mb-3 h-40 rounded-2xl p-3 sm:float-right sm:mb-0 sm:ml-6 sm:h-32 sm:w-44" />
+            )}
             <h2 className="font-display text-2xl font-bold">{e.title}</h2>
             <p className="mt-2 leading-relaxed text-ink-soft">{e.text}</p>
             <Link href={e.href} className="mt-2 inline-block font-semibold text-violet underline">

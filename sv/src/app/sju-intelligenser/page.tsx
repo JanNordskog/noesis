@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { QuotientArt } from "@/components/quotient/QuotientArt";
 import { QuotientProfile } from "@/components/quotient/QuotientProfile";
 import { JsonLd, breadcrumbLd } from "@/components/seo/JsonLd";
 import { alternates } from "@/lib/languages";
@@ -15,7 +16,7 @@ export const metadata: Metadata = {
   title,
   description,
   alternates: alternates(path),
-  openGraph: { title, description, url: path, type: "article", images: ["/opengraph-image"] },
+  openGraph: { title, description, url: path, type: "article" },
 };
 
 const EXPLAINED = [
@@ -26,36 +27,42 @@ const EXPLAINED = [
     link: "Gör IQ-testet",
   },
   {
+    key: "eq" as const,
     href: pathFor("eq"),
     title: "EQ: emotionell intelligens",
     text: "EQ gäller dina egna känslor: att märka dem, förstå vad som utlöste dem och välja vad du gör. Forskare har studerat emotionell intelligens i flera decennier.",
     link: "Gör EQ-testet",
   },
   {
+    key: "sq" as const,
     href: pathFor("sq"),
     title: "SQ: social intelligens",
     text: "SQ gäller mötet med andra. Ser du vem som blir obekväm? Släpper du fram folk? Social intelligens är också ett forskningsämne, men svårt att avgränsa.",
     link: "Gör SQ-testet",
   },
   {
+    key: "aq" as const,
     href: pathFor("aq"),
     title: "AQ: att hantera motgångar",
     text: "AQ är en populär benämning på hur du möter nederlag, ovisshet och överraskningar. Den handlar om att återhämta sig och våga ett nytt tillvägagångssätt.",
     link: "Gör AQ-testet",
   },
   {
+    key: "mq" as const,
     href: pathFor("mq"),
     title: "MQ: moralisk intelligens",
     text: "MQ handlar om skillnaden mellan vad du kan göra och vad du bör göra: rättvisa, ansvar för egna misstag och gränser. Det är mest ett populärt uttryck.",
     link: "Gör MQ-testet",
   },
   {
+    key: "pq" as const,
     href: pathFor("pq"),
     title: "PQ: kroppsmedvetenhet",
     text: "PQ används på olika sätt. Här betyder det att märka trötthet och stress och att hinna återhämta sig. Det är ingen medicinsk bedömning.",
     link: "Gör PQ-testet",
   },
   {
+    key: "tq" as const,
     href: pathFor("tq"),
     title: "TQ: teknisk intelligens",
     text: "TQ är ett informellt uttryck för hur du lär dig okänd teknik, hittar fel och vänjer dig vid nya system.",
@@ -82,7 +89,10 @@ export default function SevenIntelligences() {
 
       <div className="mt-10 space-y-7">
         {EXPLAINED.map((e) => (
-          <div key={e.href}>
+          <div key={e.href} className="flow-root">
+            {"key" in e && e.key && (
+              <QuotientArt quotientKey={e.key} className="mb-3 h-40 rounded-2xl p-3 sm:float-right sm:mb-0 sm:ml-6 sm:h-32 sm:w-44" />
+            )}
             <h2 className="font-display text-2xl font-bold">{e.title}</h2>
             <p className="mt-2 leading-relaxed text-ink-soft">{e.text}</p>
             <Link href={e.href} className="mt-2 inline-block font-semibold text-violet underline">

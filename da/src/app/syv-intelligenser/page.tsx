@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { QuotientArt } from "@/components/quotient/QuotientArt";
 import { QuotientProfile } from "@/components/quotient/QuotientProfile";
 import { JsonLd, breadcrumbLd } from "@/components/seo/JsonLd";
 import { alternates } from "@/lib/languages";
@@ -15,7 +16,7 @@ export const metadata: Metadata = {
   title,
   description,
   alternates: alternates(path),
-  openGraph: { title, description, url: path, type: "article", images: ["/opengraph-image"] },
+  openGraph: { title, description, url: path, type: "article" },
 };
 
 const EXPLAINED = [
@@ -26,36 +27,42 @@ const EXPLAINED = [
     link: "Tag IQ-testen",
   },
   {
+    key: "eq" as const,
     href: pathFor("eq"),
     title: "EQ: følelsesmæssig intelligens",
     text: "EQ gælder dine egne følelser: at mærke dem, forstå, hvad der udløste dem, og vælge, hvad du gør. Forskere har studeret følelsesmæssig intelligens i flere årtier.",
     link: "Tag EQ-testen",
   },
   {
+    key: "sq" as const,
     href: pathFor("sq"),
     title: "SQ: social intelligens",
     text: "SQ gælder mødet med andre. Ser du, hvem der bliver utilpas? Giver du plads til folk? Social intelligens er også et emne i forskningen, men svært at afgrænse.",
     link: "Tag SQ-testen",
   },
   {
+    key: "aq" as const,
     href: pathFor("aq"),
     title: "AQ: at klare modgang",
     text: "AQ er en populær betegnelse for, hvordan du møder nederlag, uvished og overraskelser. Det handler om at komme på benene og turde prøve en ny fremgangsmåde.",
     link: "Tag AQ-testen",
   },
   {
+    key: "mq" as const,
     href: pathFor("mq"),
     title: "MQ: moralsk intelligens",
     text: "MQ handler om forskellen på, hvad du kan gøre, og hvad du bør gøre: retfærdighed, ansvar for egne fejl og grænser. Det er mest et populært udtryk.",
     link: "Tag MQ-testen",
   },
   {
+    key: "pq" as const,
     href: pathFor("pq"),
     title: "PQ: kropsbevidsthed",
     text: "PQ bruges forskelligt. Her betyder det at mærke træthed og stress og at få restitueret. Det er ikke en lægelig vurdering.",
     link: "Tag PQ-testen",
   },
   {
+    key: "tq" as const,
     href: pathFor("tq"),
     title: "TQ: teknisk intelligens",
     text: "TQ er et uformelt udtryk for, hvordan du lærer ukendt teknologi, finder fejl og vænner dig til nye systemer.",
@@ -82,7 +89,10 @@ export default function SevenIntelligences() {
 
       <div className="mt-10 space-y-7">
         {EXPLAINED.map((e) => (
-          <div key={e.href}>
+          <div key={e.href} className="flow-root">
+            {"key" in e && e.key && (
+              <QuotientArt quotientKey={e.key} className="mb-3 h-40 rounded-2xl p-3 sm:float-right sm:mb-0 sm:ml-6 sm:h-32 sm:w-44" />
+            )}
             <h2 className="font-display text-2xl font-bold">{e.title}</h2>
             <p className="mt-2 leading-relaxed text-ink-soft">{e.text}</p>
             <Link href={e.href} className="mt-2 inline-block font-semibold text-violet underline">

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { QuotientArt } from "@/components/quotient/QuotientArt";
 import { QuotientProfile } from "@/components/quotient/QuotientProfile";
 import { JsonLd, breadcrumbLd } from "@/components/seo/JsonLd";
 import { alternates } from "@/lib/languages";
@@ -15,7 +16,7 @@ export const metadata: Metadata = {
   title,
   description,
   alternates: alternates(path),
-  openGraph: { title, description, url: path, type: "article", images: ["/opengraph-image"] },
+  openGraph: { title, description, url: path, type: "article" },
 };
 
 const EXPLAINED = [
@@ -26,36 +27,42 @@ const EXPLAINED = [
     link: "Ta IQ-testen",
   },
   {
+    key: "eq" as const,
     href: pathFor("eq"),
     title: "EQ: emosjonell intelligens",
     text: "EQ gjelder dine egne følelser: å merke dem, forstå hva som utløste dem og velge hva du gjør. Forskere har studert emosjonell intelligens i flere tiår.",
     link: "Ta EQ-testen",
   },
   {
+    key: "sq" as const,
     href: pathFor("sq"),
     title: "SQ: sosial intelligens",
     text: "SQ gjelder møtet med andre. Ser du hvem som blir ukomfortabel? Slipper du folk til? Sosial intelligens er også et tema i forskningen, men vanskelig å avgrense.",
     link: "Ta SQ-testen",
   },
   {
+    key: "aq" as const,
     href: pathFor("aq"),
     title: "AQ: motgangsevne",
     text: "AQ er en populær betegnelse for hvordan du møter nederlag, uvisshet og overraskelser. Den handler om å hente seg inn og våge en ny framgangsmåte.",
     link: "Ta AQ-testen",
   },
   {
+    key: "mq" as const,
     href: pathFor("mq"),
     title: "MQ: moralsk intelligens",
     text: "MQ handler om forskjellen på det du kan gjøre og det du bør gjøre: rettferdighet, ansvar for egne feil og grenser. Det er mest et populært uttrykk.",
     link: "Ta MQ-testen",
   },
   {
+    key: "pq" as const,
     href: pathFor("pq"),
     title: "PQ: kroppslig bevissthet",
     text: "PQ brukes ulikt. Her betyr det å merke slitenhet og stress og å få hentet seg inn. Vurderingen er ikke medisinsk.",
     link: "Ta PQ-testen",
   },
   {
+    key: "tq" as const,
     href: pathFor("tq"),
     title: "TQ: teknisk intelligens",
     text: "TQ er et uformelt uttrykk for hvordan du lærer ukjent teknologi, finner feil og venner deg til nye systemer.",
@@ -86,7 +93,10 @@ export default function SevenIntelligences() {
 
       <div className="mt-10 space-y-7">
         {EXPLAINED.map((e) => (
-          <div key={e.href}>
+          <div key={e.href} className="flow-root">
+            {"key" in e && e.key && (
+              <QuotientArt quotientKey={e.key} className="mb-3 h-40 rounded-2xl p-3 sm:float-right sm:mb-0 sm:ml-6 sm:h-32 sm:w-44" />
+            )}
             <h2 className="font-display text-2xl font-bold">{e.title}</h2>
             <p className="mt-2 leading-relaxed text-ink-soft">{e.text}</p>
             <Link href={e.href} className="mt-2 inline-block font-semibold text-violet underline">
