@@ -3,7 +3,6 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { ButtonLink } from "@/components/ui/Button";
 import { IqLookup } from "@/components/IqLookup";
-import { ArrowRightIcon } from "@/components/brand/icons";
 import { JsonLd, articleLd, breadcrumbLd } from "@/components/seo/JsonLd";
 import { percentBelow } from "@/lib/iq";
 
@@ -54,10 +53,7 @@ export default function IqScale() {
           { name: "IQ scale", path: "/iq-scale" },
         ])}
       />
-      <p className="font-display text-sm font-bold uppercase tracking-[0.18em] text-violet">
-        IQ scale
-      </p>
-      <h1 className="mt-2 font-display text-4xl font-black leading-tight sm:text-5xl">
+      <h1 className="mt-2 font-display text-4xl font-bold leading-tight sm:text-5xl">
         What is a normal or high IQ?
       </h1>
       <p className="mt-4 text-lg leading-relaxed text-ink-soft">
@@ -68,7 +64,7 @@ export default function IqScale() {
 
       <p className="mt-4 text-sm text-ink-soft">
         By{" "}
-        <Link href="/about" className="font-semibold text-violet underline">
+        <Link href="/about" className="font-semibold text-accent underline">
           Noēsis
         </Link>
         . Updated 28 December 2026.
@@ -81,9 +77,9 @@ export default function IqScale() {
       <div className="mt-12 space-y-10 leading-relaxed text-ink-soft [&_h2]:font-display [&_h2]:text-2xl [&_h2]:font-bold [&_h2]:text-ink [&_p]:mt-3">
         <div>
           <h2>IQ percentile chart</h2>
-          <div className="mt-4 overflow-x-auto rounded-[var(--radius-card)] border-2 border-line bg-white">
+          <div className="mt-4 overflow-x-auto rounded-lg border border-line bg-white">
             <table className="w-full text-left text-sm">
-              <thead className="border-b-2 border-line font-display text-ink">
+              <thead className="border-b border-line font-display text-ink">
                 <tr>
                   <th scope="col" className="px-5 py-3">IQ</th>
                   <th scope="col" className="px-5 py-3">Score lower</th>
@@ -162,7 +158,7 @@ export default function IqScale() {
             Every IQ test has a margin of error. If you get 112, think &ldquo;roughly 106 to
             118&rdquo; rather than an exact number. A free online test gives an estimate and
             cannot replace a test with a psychologist.{" "}
-            <Link href="/methodology" className="font-semibold text-violet underline">
+            <Link href="/methodology" className="font-semibold text-accent underline">
               How we calculate the score
             </Link>
             .
@@ -172,7 +168,7 @@ export default function IqScale() {
           <h2>Are there measures other than IQ?</h2>
           <p>
             IQ is about reasoning. You can also read about{" "}
-            <Link href="/seven-intelligences" className="font-semibold text-violet underline">
+            <Link href="/seven-intelligences" className="font-semibold text-accent underline">
               EQ, SQ, AQ, MQ, PQ and TQ
             </Link>
             .
@@ -183,7 +179,7 @@ export default function IqScale() {
           <ul className="mt-3 list-disc space-y-1 pl-5">
             {SOURCES.map((s) => (
               <li key={s.href}>
-                <a href={s.href} className="font-semibold text-violet underline">
+                <a href={s.href} className="font-semibold text-accent underline">
                   {s.label}
                 </a>
               </li>
@@ -192,13 +188,13 @@ export default function IqScale() {
         </div>
       </div>
 
-      <div className="mt-12 rounded-[var(--radius-card)] border-2 border-ink bg-violet p-8 text-center text-white shadow-[var(--shadow-pop)]">
-        <h2 className="font-display text-3xl font-black">Where do you land?</h2>
-        <p className="mt-2 text-white/90">
+      <div className="mt-12 border-t border-line pt-8">
+        <h2 className="font-display text-3xl font-bold">Where do you land?</h2>
+        <p className="mt-2 text-ink-soft">
           30 questions, with your result and answers right away. No sign-up.
         </p>
-        <ButtonLink href="/test" size="lg" variant="secondary" className="mt-5">
-          Take the free IQ test <ArrowRightIcon className="h-5 w-5" />
+        <ButtonLink href="/test" size="lg" className="mt-5">
+          Take the free IQ test
         </ButtonLink>
       </div>
     </section>

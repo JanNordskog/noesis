@@ -1,7 +1,6 @@
 import { pageMeta } from "@/lib/meta";
 import type { Metadata } from "next";
 import { ButtonLink } from "@/components/ui/Button";
-import { ArrowRightIcon } from "@/components/brand/icons";
 import { BellCurve } from "@/components/test/BellCurve";
 import { JsonLd, breadcrumbLd } from "@/components/seo/JsonLd";
 import { site } from "@/lib/site";
@@ -22,14 +21,11 @@ export default function Methodology() {
           { name: "Metode", path: "/methodology" },
         ])}
       />
-      <p className="font-display text-sm font-bold uppercase tracking-[0.18em] text-violet">
-        Metode
-      </p>
-      <h1 className="mt-2 font-display text-4xl font-black sm:text-5xl">
+      <h1 className="mt-2 font-display text-4xl font-bold sm:text-5xl">
         Sådan bliver svar til et tal
       </h1>
       <p className="mt-4 text-lg text-ink-soft">
-        Vi forklarer hellere for meget end lover for meget. Her er hele den lidet glamourøse sandhed om, hvordan beregningen fungerer – og hvor den ikke gør.
+        Her ser du, hvordan resultatet beregnes, og hvad det ikke kan sige noget om.
       </p>
 
       <div className="mt-10 space-y-8 leading-relaxed text-ink-soft [&_h2]:font-display [&_h2]:text-2xl [&_h2]:font-bold [&_h2]:text-ink [&_strong]:text-ink">
@@ -64,7 +60,7 @@ export default function Methodology() {
               , begrænset til et fornuftigt interval (55–145), og din percentil aflæses direkte på normalfordelingen.
             </li>
           </ol>
-          <div className="mt-6 rounded-2xl border-2 border-line bg-white p-5">
+          <div className="mt-6 rounded-lg border border-line bg-white p-5">
             <BellCurve iq={122} />
             <p className="mt-1 text-center text-xs text-ink-soft">
               Eksempel: et resultat på 122 ligger et godt stykke ude i den øvre hale.
@@ -75,7 +71,7 @@ export default function Methodology() {
         <div>
           <h2>Hvorfor »kulturneutral« betyder noget</h2>
           <p className="mt-3">
-            Vores visuelle dele – matricerne og de rumlige opgaver – er lavet i traditionen fra{" "}
+            Vores visuelle dele (matricerne og de rumlige opgaver) er lavet i traditionen fra{" "}
             <strong>Ravens progressive matricer</strong>. De bygger på at genkende mønstre og regler frem for ordforråd eller skolegang, så de fungerer på tværs af sprog og baggrunde og kommer tættere på{" "}
             <em>flydende</em> intelligens: din rene evne til at ræsonnere.
           </p>
@@ -85,30 +81,30 @@ export default function Methodology() {
           <h2>Kilder</h2>
           <ul className="mt-3 list-disc space-y-1 pl-5">
             <li>
-              <a href="https://lex.dk/intelligenskvotient" className="font-semibold text-violet underline">
+              <a href="https://lex.dk/intelligenskvotient" className="font-semibold text-accent underline">
                 Lex: intelligenskvotient
               </a>
             </li>
             <li>
-              <a href="https://dictionary.apa.org/iq" className="font-semibold text-violet underline">
+              <a href="https://dictionary.apa.org/iq" className="font-semibold text-accent underline">
                 APA Dictionary of Psychology: IQ (på engelsk)
               </a>
             </li>
           </ul>
         </div>
 
-        <div id="disclaimer" className="scroll-mt-24 rounded-[var(--radius-card)] border-2 border-coral bg-coral/10 p-6">
-          <h2>De ærlige begrænsninger</h2>
+        <div id="disclaimer" className="scroll-mt-24 rounded-lg border border-line bg-paper-deep p-6">
+          <h2>Begrænsninger</h2>
           <p className="mt-3">
             Dette er en{" "}
-            <strong>gratis test til nysgerrighed og selvindsigt</strong>, ikke et klinisk instrument. En rigtig diagnostisk IQ-vurdering (som WAIS) udføres en til en af en uddannet psykolog og er normeret på tusindvis af mennesker. Det kan vi ikke genskabe i en browser, og vi lader ikke som om. Se dit resultat som et sjovt og nogenlunde informativt skøn med en reel fejlmargen – aldrig som en medicinsk eller psykologisk diagnose, og aldrig som et mål for dit værd.
+            <strong>gratis nettest</strong>, ikke et klinisk instrument. En rigtig diagnostisk IQ-vurdering (som WAIS) udføres en til en af en uddannet psykolog og er normeret på tusindvis af mennesker. Det kan en test i browseren ikke erstatte. Resultatet er et skøn med fejlmargen. Det er ikke en medicinsk eller psykologisk diagnose.
           </p>
         </div>
       </div>
 
       <div className="mt-10">
         <ButtonLink href="/test" size="lg">
-          Tag gratis test <ArrowRightIcon className="h-5 w-5" />
+          Tag gratis test
         </ButtonLink>
       </div>
     </section>

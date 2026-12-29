@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ButtonLink } from "@/components/ui/Button";
-import { ArrowRightIcon } from "@/components/brand/icons";
 import { JsonLd, breadcrumbLd, organizationLd } from "@/components/seo/JsonLd";
 import { pageMeta } from "@/lib/meta";
 
@@ -23,16 +22,13 @@ export default function About() {
           { name: "About Noēsis", path: "/about" },
         ])}
       />
-      <p className="font-display text-sm font-bold uppercase tracking-[0.18em] text-violet">
-        About Noēsis
-      </p>
-      <h1 className="mt-2 font-display text-4xl font-black sm:text-5xl">Who is behind Noēsis?</h1>
+      <h1 className="mt-2 font-display text-4xl font-bold sm:text-5xl">Who is behind Noēsis?</h1>
       <p className="mt-4 text-lg leading-relaxed text-ink-soft">
-            Noēsis is made by <a href="https://norprog.no" className="font-semibold text-violet underline">Norprog</a>, a Norwegian web agency. We built it because many “free” IQ
+            Noēsis is made by <a href="https://norprog.no" className="font-semibold text-accent underline">Norprog</a>, a Norwegian web agency. We built it because many “free” IQ
             tests only ask for payment once you want to see your result.
       </p>
 
-      <div className="mt-10 space-y-8 leading-relaxed text-ink-soft [&_a]:font-semibold [&_a]:text-violet [&_a]:underline [&_h2]:font-display [&_h2]:text-2xl [&_h2]:font-bold [&_h2]:text-ink [&_p]:mt-3">
+      <div className="mt-10 space-y-8 leading-relaxed text-ink-soft [&_a]:font-semibold [&_a]:text-accent [&_a]:underline [&_h2]:font-display [&_h2]:text-2xl [&_h2]:font-bold [&_h2]:text-ink [&_p]:mt-3">
         <div>
           <h2>How the tests are made</h2>
           <p>
@@ -45,7 +41,7 @@ export default function About() {
         <div>
           <h2>What the tests are not</h2>
           <p>
-            The IQ test is an estimate for curious people, not a clinical test. The EQ, SQ, AQ,
+            The IQ test is an estimate and not a clinical test. The EQ, SQ, AQ,
             MQ, PQ and TQ tests are self-assessments, not validated psychological tests. If you
             need an assessment, see a psychologist.
           </p>
@@ -68,7 +64,7 @@ export default function About() {
 
       <div className="mt-10">
         <ButtonLink href="/test" size="lg">
-          Take the free IQ test <ArrowRightIcon className="h-5 w-5" />
+          Take the free IQ test
         </ButtonLink>
       </div>
     </section>

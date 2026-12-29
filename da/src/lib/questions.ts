@@ -89,7 +89,7 @@ export const QUESTIONS: Question[] = [
     options: glyphOpts([arrow(0), arrow(45), arrow(180), arrow(270)]),
     answer: 0,
     explanation:
-      "Læst fra venstre mod højre og oppefra og ned roterer pilen 45° med uret for hvert trin. Efter 315° er den næste 360° – den peger mod højre igen.",
+      "Læst fra venstre mod højre og oppefra og ned roterer pilen 45° med uret for hvert trin. Efter 315° er den næste 360°, så den peger mod højre igen.",
   },
   {
     id: "m4",
@@ -129,7 +129,7 @@ export const QUESTIONS: Question[] = [
     ]),
     answer: 0,
     explanation:
-      "Tre regler gælder på samme tid: Antallet af sider øges pr. række (3→4→5), farven ændres pr. kolonne (violet, koral, mint), og kun den tredje kolonne er udfyldt. Svaret er en udfyldt mintgrøn femkant.",
+      "Tre regler gælder på samme tid: Antallet af sider øges pr. række (3→4→5), farven ændres pr. kolonne (blå, koral, mint), og kun den tredje kolonne er udfyldt. Svaret er en udfyldt mintgrøn femkant.",
   },
   {
     id: "m6",
@@ -178,7 +178,7 @@ export const QUESTIONS: Question[] = [
     prompt: "Hvilket tal kommer som det næste? 1, 1, 2, 3, 5, 8, …",
     options: textOpts(["11", "12", "13", "15"]),
     answer: 2,
-    explanation: "Fibonacci – hvert tal er summen af de to foregående: 5 + 8 = 13.",
+    explanation: "Fibonacci: hvert tal er summen af de to foregående: 5 + 8 = 13.",
   },
   {
     id: "s4",

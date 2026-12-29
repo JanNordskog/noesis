@@ -6,7 +6,7 @@ export interface Faq {
 export const FAQS: Faq[] = [
   {
     q: "Is this IQ test really free?",
-    a: "Yes — completely. You get your full estimated IQ score and a per-category breakdown the instant you finish. There is no sign-up, no email wall, and no payment at any point. Many 'free' IQ sites make you take a long test and then charge $20 to see your result; we never do that.",
+    a: "Yes. You see your estimated IQ and your score per category when you submit. We do not charge, and you do not need to sign up or give an email address.",
   },
   {
     q: "Do I get to see the answers and explanations?",
@@ -22,7 +22,7 @@ export const FAQS: Faq[] = [
   },
   {
     q: "How accurate is an online IQ test?",
-    a: "An online screening test like this gives a reasonable estimate, but it is not a substitute for a clinically administered, individually-normed test (such as the WAIS) given by a psychologist. Treat your score as a fun, useful snapshot with a meaningful margin of error — not a diagnosis.",
+    a: "An online screening test like this gives a reasonable estimate, but it is not a substitute for a clinically administered, individually-normed test (such as the WAIS) given by a psychologist. The result has a margin of error and is not a diagnosis.",
   },
   {
     q: "How is the IQ test different from the EQ, SQ, AQ, MQ, PQ and TQ tests?",
@@ -38,7 +38,7 @@ export const FAQS: Faq[] = [
   },
   {
     q: "What is a good IQ score?",
-    a: "Scores from 90 to 110 are considered average — that's where most people fall. 110–119 is high average, 120–129 is superior, and 130+ is the top ~2% used as the threshold by societies like Mensa. Remember that the majority of people score in the average band, and that's completely normal.",
+    a: "Scores from 90 to 110 are considered average. 110–119 is high average, 120–129 is superior, and 130+ is the top ~2% used as the threshold by societies like Mensa. About half of all people score between 90 and 110.",
   },
   {
     q: "Can I retake the test?",

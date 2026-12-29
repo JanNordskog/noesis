@@ -42,11 +42,11 @@ export const STRATEGIES: Record<Category, Strategy> = {
   matrix: {
     category: "matrix",
     intro:
-      "Skann ett trekk om gangen — form, antall, størrelse, rotasjon, farge, posisjon. Finn ut hva som endrer seg bortover hver rad, så nedover hver kolonne, og forutsi den manglende brikken.",
+      "Se på ett trekk om gangen: form, antall, størrelse, rotasjon, farge, posisjon. Finn ut hva som endrer seg bortover hver rad, så nedover hver kolonne, og forutsi den manglende brikken.",
     tips: [
       "Les radene fra venstre mot høyre først, så kolonnene ovenfra og ned.",
       "Isoler ett trekk (f.eks. bare farge) og se bort fra resten et øyeblikk.",
-      "Vanskelige rutenett har to–tre regler samtidig — hold styr på hver for seg.",
+      "Vanskelige rutenett har to eller tre regler samtidig. Hold styr på hver for seg.",
     ],
   },
   series: {
@@ -54,7 +54,7 @@ export const STRATEGIES: Record<Category, Strategy> = {
     intro:
       "Se på gapene mellom tallene. Er det et fast steg, en multiplikasjon, vokser gapene selv, eller er det en kjent rekke (kvadrattall, dobling, Fibonacci, fakultet)?",
     tips: [
-      "Skriv ned differansen mellom hvert par av tall — den avslører som regel regelen.",
+      "Skriv ned differansen mellom hvert par av tall. Den avslører som regel regelen.",
       "Vokser tallene raskt, test forhold (÷) i stedet for differanser.",
       "Lær klassikerne: kvadrattall 1·4·9·16, dobling, Fibonacci, fakultet.",
     ],
@@ -62,17 +62,17 @@ export const STRATEGIES: Record<Category, Strategy> = {
   verbal: {
     category: "verbal",
     intro:
-      "Sett ord på den nøyaktige sammenhengen i det første paret — del-til-helhet, motsetning, skaper-til-ting, yrke-til-sted — og bruk samme sammenheng på det andre paret.",
+      "Sett ord på den nøyaktige sammenhengen i det første paret (del og helhet, motsetning, skaper og verk, yrke og sted), og bruk samme sammenheng på det andre paret.",
     tips: [
       "Si sammenhengen høyt som en setning: «Et reir er der en fugl bor.»",
       "For «passer ikke inn», finn den ene kategorien de tre andre deler.",
-      "Vær obs på nesten-treff i svarene — velg det nærmeste og mest presise.",
+      "Vær obs på nesten-treff i svarene. Velg det nærmeste og mest presise.",
     ],
   },
   logic: {
     category: "logic",
     intro:
-      "Behandle hvert premiss som strengt sant, og godta bare en konklusjon som MÅ følge. Vær nøye med «alle», «noen» og «ingen» — og legg aldri til kunnskap utenfra.",
+      "Behandle hvert premiss som strengt sant, og godta bare en konklusjon som MÅ følge. Vær nøye med «alle», «noen» og «ingen», og legg aldri til kunnskap utenfra.",
     tips: [
       "«Noen» betyr aldri «alle», og «alle» kan ikke snus.",
       "Kjede regler: hvis A→B og B→C, så A→C.",
@@ -82,7 +82,7 @@ export const STRATEGIES: Record<Category, Strategy> = {
   spatial: {
     category: "spatial",
     intro:
-      "Se for deg at figuren beveger seg — roter den i like steg, eller følg ett punkt mens det går rundt formen. Bestem stegstørrelse og retning før du velger.",
+      "Se for deg at figuren beveger seg. Roter den i like steg, eller følg ett punkt mens det går rundt formen. Bestem stegstørrelse og retning før du velger.",
     tips: [
       "Bestem rotasjonssteget (45°, 90°…) og retningen (med eller mot klokken) først.",
       "For «passer ikke inn», roter hver figur i hodet for å se hvilken som ikke stemmer.",
@@ -132,7 +132,7 @@ export const PRACTICE_QUESTIONS: Question[] = [
     ]),
     answer: 0,
     explanation:
-      "Fargen veksler etter kolonne: fiolett, korall, mynte. Den manglende brikken er en myntegrønn sirkel.",
+      "Fargen veksler etter kolonne: blå, korall, mynte. Den manglende brikken er en myntegrønn sirkel.",
   },
   {
     id: "pm3",
@@ -277,7 +277,7 @@ export const PRACTICE_QUESTIONS: Question[] = [
     prompt: "Hvilket ord ligger nærmest «enorm» i betydning?",
     options: textOpts(["bitteliten", "diger", "smal", "kort"]),
     answer: 1,
-    explanation: "«Enorm» betyr svært stor — det nærmeste er «diger».",
+    explanation: "«Enorm» betyr svært stor. Det nærmeste er «diger».",
   },
 
   /* ---- logikk (5) ---- */
@@ -299,7 +299,7 @@ export const PRACTICE_QUESTIONS: Question[] = [
     options: textOpts(["Anna", "Ben", "Cara", "Umulig å si"]),
     answer: 2,
     explanation:
-      "Rekkefølgen fra venstre er Anna, Ben, Cara — så Cara sitter lengst til høyre.",
+      "Rekkefølgen fra venstre er Anna, Ben, Cara. Cara sitter lengst til høyre.",
   },
   {
     id: "pl3",

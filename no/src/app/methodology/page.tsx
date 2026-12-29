@@ -1,7 +1,6 @@
 import { pageMeta } from "@/lib/meta";
 import type { Metadata } from "next";
 import { ButtonLink } from "@/components/ui/Button";
-import { ArrowRightIcon } from "@/components/brand/icons";
 import { BellCurve } from "@/components/test/BellCurve";
 import { JsonLd, breadcrumbLd } from "@/components/seo/JsonLd";
 import { site } from "@/lib/site";
@@ -22,16 +21,11 @@ export default function Methodology() {
           { name: "Metode", path: "/methodology" },
         ])}
       />
-      <p className="font-display text-sm font-bold uppercase tracking-[0.18em] text-violet">
-        Metode
-      </p>
-      <h1 className="mt-2 font-display text-4xl font-black sm:text-5xl">
+      <h1 className="mt-2 font-display text-4xl font-bold sm:text-5xl">
         Slik gjør vi svar om til et tall
       </h1>
       <p className="mt-4 text-lg text-ink-soft">
-        Vi forklarer heller for mye enn å love for mye. Her er hele den lite
-        glamorøse sannheten om hvordan poengsummen fungerer — og hvor den ikke
-        gjør det.
+        Her ser du hvordan poengsummen regnes ut, og hva den ikke kan si noe om.
       </p>
 
       <div className="mt-10 space-y-8 leading-relaxed text-ink-soft [&_h2]:font-display [&_h2]:text-2xl [&_h2]:font-bold [&_h2]:text-ink [&_strong]:text-ink">
@@ -59,7 +53,7 @@ export default function Methodology() {
               <strong>1. Vektet skår.</strong> Hver av de {site.questionCount}{" "}
               oppgavene har en vanskelighetsvekt (1 = lett, 2 = middels, 3 =
               vanskelig). Vi legger sammen vektene til oppgavene du svarte riktig
-              på, og deler på maksimalt mulig — det gir et prestasjonsforhold fra
+              på, og deler på det høyeste mulige. Det gir et prestasjonsforhold fra
               0 til 1.
             </li>
             <li>
@@ -77,7 +71,7 @@ export default function Methodology() {
               din leses rett av normalfordelingen.
             </li>
           </ol>
-          <div className="mt-6 rounded-2xl border-2 border-line bg-white p-5">
+          <div className="mt-6 rounded-lg border border-line bg-white p-5">
             <BellCurve iq={122} />
             <p className="mt-1 text-center text-xs text-ink-soft">
               Eksempel: en skår på 122 ligger godt inne i den øvre halen.
@@ -88,7 +82,7 @@ export default function Methodology() {
         <div>
           <h2>Hvorfor «kulturnøytral» betyr noe</h2>
           <p className="mt-3">
-            De visuelle delene våre — matrisene og de romlige puslespillene — er
+            De visuelle delene (matrisene og de romlige oppgavene) er
             laget i tradisjonen etter{" "}
             <strong>Ravens progressive matriser</strong>. De bygger på mønster-
             og regelgjenkjenning fremfor ordforråd eller skolegang, så de
@@ -101,41 +95,38 @@ export default function Methodology() {
           <h2>Kilder</h2>
           <ul className="mt-3 list-disc space-y-1 pl-5">
             <li>
-              <a href="https://snl.no/IQ" className="font-semibold text-violet underline">
+              <a href="https://snl.no/IQ" className="font-semibold text-accent underline">
                 Store norske leksikon: IQ
               </a>
             </li>
             <li>
-              <a href="https://snl.no/IQ-test" className="font-semibold text-violet underline">
+              <a href="https://snl.no/IQ-test" className="font-semibold text-accent underline">
                 Store norske leksikon: IQ-test
               </a>
             </li>
             <li>
-              <a href="https://dictionary.apa.org/iq" className="font-semibold text-violet underline">
+              <a href="https://dictionary.apa.org/iq" className="font-semibold text-accent underline">
                 APA Dictionary of Psychology: IQ
               </a>
             </li>
           </ul>
         </div>
 
-        <div id="disclaimer" className="scroll-mt-24 rounded-[var(--radius-card)] border-2 border-coral bg-coral/10 p-6">
-          <h2>De ærlige begrensningene</h2>
+        <div id="disclaimer" className="scroll-mt-24 rounded-lg border border-line bg-paper-deep p-6">
+          <h2>Begrensninger</h2>
           <p className="mt-3">
             Dette er en{" "}
-            <strong>gratis screeningtest for nysgjerrighet og selvinnsikt</strong>,
+            <strong>gratis nettest</strong>,
             ikke et klinisk instrument. En ekte diagnostisk IQ-vurdering (som
             WAIS) gjennomføres én-til-én av en utdannet psykolog og er normert på
-            tusenvis av mennesker. Det kan vi ikke gjenskape i en nettleser, og
-            vi later ikke som. Se på resultatet ditt som et morsomt og rimelig
-            informativt estimat med en reell feilmargin — aldri som en medisinsk
-            eller psykologisk diagnose, og aldri som et mål på verdien din.
+            tusenvis av mennesker. Det kan ikke en test i nettleseren erstatte. Resultatet er et estimat med feilmargin. Det er ikke en medisinsk eller psykologisk diagnose.
           </p>
         </div>
       </div>
 
       <div className="mt-10">
         <ButtonLink href="/test" size="lg">
-          Ta gratis test <ArrowRightIcon className="h-5 w-5" />
+          Ta gratis test
         </ButtonLink>
       </div>
     </section>

@@ -4,7 +4,6 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { ButtonLink } from "@/components/ui/Button";
 import { BellCurve } from "@/components/test/BellCurve";
-import { ArrowRightIcon } from "@/components/brand/icons";
 import { percentBelow, scoreParams } from "@/lib/iq";
 import { site } from "@/lib/site";
 
@@ -30,25 +29,22 @@ export default async function SharedResult({ params }: Props) {
   const iq = Number((await params).iq);
   return (
     <section className="container-x max-w-2xl py-12 text-center md:py-16">
-      <p className="font-display text-sm font-bold uppercase tracking-[0.18em] text-violet">
-        You have been challenged
-      </p>
-      <h1 className="mt-3 font-display text-4xl font-black leading-tight sm:text-5xl">
-        Someone scored <span className="text-violet">{iq}</span>. Can you beat it?
+      <h1 className="mt-3 font-display text-4xl font-bold leading-tight sm:text-5xl">
+        Someone scored <span className="text-accent">{iq}</span>. Can you beat it?
       </h1>
-      <div className="mt-8 rounded-[var(--radius-card)] border-2 border-ink bg-white p-6 shadow-[var(--shadow-pop)]">
+      <div className="mt-8 rounded-lg border border-line bg-white p-6">
         <BellCurve iq={iq} />
         <p className="mt-3 text-ink-soft">
           An IQ of {iq} is higher than about {Math.round(percentBelow(iq))}% of the
           population.{" "}
-          <Link href="/iq-scale" className="font-semibold text-violet underline">
+          <Link href="/iq-scale" className="font-semibold text-accent underline">
             See the full IQ scale
           </Link>
         </p>
       </div>
       <div className="mt-8 flex flex-wrap justify-center gap-3">
         <ButtonLink href="/quick-test" size="lg">
-          Take the 5-minute test <ArrowRightIcon className="h-5 w-5" />
+          Take the 5-minute test
         </ButtonLink>
         <ButtonLink href="/test" size="lg" variant="secondary">
           Take the full test

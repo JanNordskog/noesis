@@ -89,7 +89,7 @@ export const QUESTIONS: Question[] = [
     options: glyphOpts([arrow(0), arrow(45), arrow(180), arrow(270)]),
     answer: 0,
     explanation:
-      "Reading left-to-right, top-to-bottom, the arrow rotates 45° clockwise each step. After 315° the next is 360° — pointing right again.",
+      "Reading left-to-right, top-to-bottom, the arrow rotates 45° clockwise each step. After 315° the next is 360°, pointing right again.",
   },
   {
     id: "m4",
@@ -129,7 +129,7 @@ export const QUESTIONS: Question[] = [
     ]),
     answer: 0,
     explanation:
-      "Three rules run at once: sides increase by row (3→4→5), colour changes by column (violet, coral, mint), and only the third column is filled. The answer is a filled mint pentagon.",
+      "Three rules run at once: sides increase by row (3→4→5), colour changes by column (blue, coral, mint), and only the third column is filled. The answer is a filled mint pentagon.",
   },
   {
     id: "m6",
@@ -178,7 +178,7 @@ export const QUESTIONS: Question[] = [
     prompt: "What number comes next?  1, 1, 2, 3, 5, 8, …",
     options: textOpts(["11", "12", "13", "15"]),
     answer: 2,
-    explanation: "Fibonacci — each term is the sum of the previous two: 5 + 8 = 13.",
+    explanation: "Fibonacci: each term is the sum of the previous two: 5 + 8 = 13.",
   },
   {
     id: "s4",

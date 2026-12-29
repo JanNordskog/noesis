@@ -30,5 +30,4 @@ export interface CategoryMeta {
   label: string;
   blurb: string;
   measures: string;
-  color: string; // theme color var
 }

@@ -28,23 +28,22 @@ export default function Comparison() {
     <article className="container-x max-w-4xl py-12 md:py-16">
       <JsonLd data={breadcrumbLd([{ name: "Home", path: "/" }, { name: "Noēsis vs Mensa", path }])} />
       <JsonLd data={articleLd({ title, description, path, published: "2026-12-16", modified: "2026-12-28", citation: [challenge] })} />
-      <p className="font-display text-sm font-bold uppercase tracking-[0.18em] text-violet">Compare IQ tests</p>
-      <h1 className="mt-3 font-display text-4xl font-black sm:text-6xl">Noēsis vs Mensa{" "}<br />
-        <span className="text-violet">Which test should you take?</span>
+      <h1 className="mt-3 font-display text-4xl font-bold sm:text-6xl">Noēsis vs Mensa{" "}<br />
+        <span className="text-ink-soft">Which test should you take?</span>
       </h1>
       <p className="mt-6 max-w-2xl text-lg leading-relaxed text-ink-soft">If you enjoy finding patterns in shapes against the clock, try Mensa IQ Challenge. If you want to compare your reasoning across words, numbers and shapes and review your mistakes, try Noēsis.</p>
-      <div className="my-10 divide-y-2 divide-ink border-y-2 border-ink">
+      <div className="my-10 divide-y divide-line border-y border-line">
         {rows.map(([label, noesis, mensa]) => (
           <section key={label} className="grid gap-4 py-6 sm:grid-cols-[1fr_2fr_2fr] sm:gap-8">
             <h2 className="font-display text-xl font-bold">{label}</h2>
-            <p><strong className="mb-1 block text-violet">Noēsis</strong>{noesis}</p>
+            <p><strong className="mb-1 block text-accent">Noēsis</strong>{noesis}</p>
             <p><strong className="mb-1 block">Mensa IQ Challenge</strong>{mensa}</p>
           </section>
         ))}
       </div>
-      <section className="rounded-3xl border-2 border-ink bg-grape p-6 text-paper sm:p-9">
-        <h2 className="font-display text-xl font-bold text-gold">Try a question that sets them apart</h2>
-        <p className="my-5 font-display text-3xl font-semibold">Which number follows 3, 6, 11, 18, 27?</p>
+      <section className="rounded-lg border border-line p-6 sm:p-8">
+        <h2 className="font-display text-xl font-bold">Try a question that sets them apart</h2>
+        <p className="my-5 font-display text-2xl font-semibold">Which number follows 3, 6, 11, 18, 27?</p>
         <details>
           <summary className="cursor-pointer font-semibold underline underline-offset-4">Reveal the answer and the pattern</summary>
           <p className="mt-4 leading-relaxed">38. The gaps are 3, 5, 7 and 9. Add the next odd number, 11, to 27. That’s the kind of number sequence you might see on Noēsis. On the Mensa challenge you look for rules in shapes.</p>

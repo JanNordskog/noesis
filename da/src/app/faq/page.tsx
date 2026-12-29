@@ -1,14 +1,13 @@
 import { pageMeta } from "@/lib/meta";
 import type { Metadata } from "next";
 import { ButtonLink } from "@/components/ui/Button";
-import { ArrowRightIcon } from "@/components/brand/icons";
 import { JsonLd, breadcrumbLd, faqLd } from "@/components/seo/JsonLd";
 import { FAQS } from "@/lib/faq";
 
 export const metadata: Metadata = pageMeta({
   title: "Spørgsmål om IQ-testen: pris, point og resultat",
   description:
-    "Svar på ofte stillede spørgsmål om Noēsis' IQ-test: Er den virkelig gratis, hvordan beregnes resultatet, og hvad er et godt resultat?",
+    "Svar på ofte stillede spørgsmål om Noēsis' IQ-test: Er den gratis, hvordan beregnes resultatet, og hvad er et godt resultat?",
   path: "/faq",
 });
 
@@ -22,22 +21,19 @@ export default function FaqPage() {
           { name: "Spørgsmål og svar", path: "/faq" },
         ])}
       />
-      <p className="font-display text-sm font-bold uppercase tracking-[0.18em] text-violet">
-        Spørgsmål og svar
-      </p>
-      <h1 className="mt-2 font-display text-4xl font-black sm:text-5xl">
+      <h1 className="mt-2 font-display text-4xl font-bold sm:text-5xl">
         Ofte stillede spørgsmål
       </h1>
       <p className="mt-4 text-lg text-ink-soft">
         Alt det, du kan være i tvivl om før (eller efter) testen.
       </p>
 
-      <div className="mt-10 divide-y divide-line rounded-[var(--radius-card)] border-2 border-line bg-white">
+      <div className="mt-10 divide-y divide-line rounded-lg border border-line bg-white">
         {FAQS.map((f) => (
           <details key={f.q} className="group p-6">
             <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-display text-lg font-bold">
               {f.q}
-              <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full border-2 border-line text-ink-soft transition-transform group-open:rotate-45">
+              <span aria-hidden="true" className="shrink-0 text-2xl font-normal leading-none text-ink-soft group-open:rotate-45">
                 +
               </span>
             </summary>
@@ -46,15 +42,11 @@ export default function FaqPage() {
         ))}
       </div>
 
-      <div className="mt-10 rounded-[var(--radius-card)] border-2 border-ink bg-violet p-8 text-center text-white shadow-[var(--shadow-pop)]">
-        <h2 className="font-display text-2xl font-black">Stadig nysgerrig?</h2>
-        <p className="mt-2 text-white/85">Der er kun én måde at finde dit tal på.</p>
-        <div className="mt-5 flex justify-center">
-          <ButtonLink href="/test" size="lg" variant="secondary" className="border-white">
-            Tag gratis test <ArrowRightIcon className="h-5 w-5" />
+      <div className="mt-10">
+          <ButtonLink href="/test" size="lg">
+            Tag gratis test
           </ButtonLink>
         </div>
-      </div>
     </section>
   );
 }

@@ -24,10 +24,7 @@ export default function PracticePage() {
       />
       <div className="mx-auto max-w-3xl">
         <header className="mb-8">
-          <span className="font-display text-sm font-bold uppercase tracking-[0.18em] text-violet">
-            Övningsläge
-          </span>
-          <h1 className="mt-2 font-display text-4xl font-black sm:text-5xl">
+          <h1 className="mt-2 font-display text-4xl font-bold sm:text-5xl">
             Träna, lär, bli bättre
           </h1>
           <p className="mt-4 text-lg leading-relaxed text-ink-soft">

@@ -3,13 +3,13 @@ import { site } from "@/lib/site";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: `${site.name} — Free IQ Test`,
+    name: `${site.name}: Free IQ Test`,
     short_name: site.shortName,
     description: site.description,
     start_url: "/",
     display: "standalone",
-    background_color: "#fbf8f1",
-    theme_color: "#6c4df0",
+    background_color: "#ffffff",
+    theme_color: "#1746a2",
     icons: [
       { src: "/icon.svg", sizes: "any", type: "image/svg+xml" },
       { src: "/icon-192.png", sizes: "192x192", type: "image/png" },

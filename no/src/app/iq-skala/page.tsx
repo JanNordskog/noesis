@@ -3,7 +3,6 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { ButtonLink } from "@/components/ui/Button";
 import { IqLookup } from "@/components/IqLookup";
-import { ArrowRightIcon } from "@/components/brand/icons";
 import { JsonLd, articleLd, breadcrumbLd } from "@/components/seo/JsonLd";
 import { percentBelow } from "@/lib/iq";
 
@@ -55,10 +54,7 @@ export default function IqScale() {
           { name: "IQ-skala", path: "/iq-skala" },
         ])}
       />
-      <p className="font-display text-sm font-bold uppercase tracking-[0.18em] text-violet">
-        IQ-skala
-      </p>
-      <h1 className="mt-2 font-display text-4xl font-black leading-tight sm:text-5xl">
+      <h1 className="mt-2 font-display text-4xl font-bold leading-tight sm:text-5xl">
         Hva er normal og høy IQ?
       </h1>
       <p className="mt-4 text-lg leading-relaxed text-ink-soft">
@@ -69,7 +65,7 @@ export default function IqScale() {
 
       <p className="mt-4 text-sm text-ink-soft">
         Av{" "}
-        <Link href="/om" className="font-semibold text-violet underline">
+        <Link href="/om" className="font-semibold text-accent underline">
           Noēsis
         </Link>
         . Oppdatert 28. desember 2026.
@@ -82,9 +78,9 @@ export default function IqScale() {
       <div className="mt-12 space-y-10 leading-relaxed text-ink-soft [&_h2]:font-display [&_h2]:text-2xl [&_h2]:font-bold [&_h2]:text-ink [&_p]:mt-3">
         <div>
           <h2>IQ-tabell med persentiler</h2>
-          <div className="mt-4 overflow-x-auto rounded-[var(--radius-card)] border-2 border-line bg-white">
+          <div className="mt-4 overflow-x-auto rounded-lg border border-line bg-white">
             <table className="w-full text-left text-sm">
-              <thead className="border-b-2 border-line font-display text-ink">
+              <thead className="border-b border-line font-display text-ink">
                 <tr>
                   <th scope="col" className="px-5 py-3">IQ</th>
                   <th scope="col" className="px-5 py-3">Skårer lavere</th>
@@ -165,7 +161,7 @@ export default function IqScale() {
             Alle IQ-tester har en feilmargin. Får du 112, er det bedre å tenke
             «omtrent 106 til 118» enn et nøyaktig tall. En gratis nettest gir et
             estimat og kan ikke erstatte en test hos psykolog.{" "}
-            <Link href="/methodology" className="font-semibold text-violet underline">
+            <Link href="/methodology" className="font-semibold text-accent underline">
               Slik regner vi ut poengsummen
             </Link>
             .
@@ -175,7 +171,7 @@ export default function IqScale() {
           <h2>Finnes det andre mål enn IQ?</h2>
           <p>
             IQ handler om resonnering. Du kan også lese om{" "}
-            <Link href="/sju-intelligenser" className="font-semibold text-violet underline">
+            <Link href="/sju-intelligenser" className="font-semibold text-accent underline">
               EQ, SQ, AQ, MQ, PQ og TQ
             </Link>
             .
@@ -186,7 +182,7 @@ export default function IqScale() {
           <ul className="mt-3 list-disc space-y-1 pl-5">
             {SOURCES.map((s) => (
               <li key={s.href}>
-                <a href={s.href} className="font-semibold text-violet underline">
+                <a href={s.href} className="font-semibold text-accent underline">
                   {s.label}
                 </a>
               </li>
@@ -195,13 +191,13 @@ export default function IqScale() {
         </div>
       </div>
 
-      <div className="mt-12 rounded-[var(--radius-card)] border-2 border-ink bg-violet p-8 text-center text-white shadow-[var(--shadow-pop)]">
-        <h2 className="font-display text-3xl font-black">Hvor ligger du?</h2>
-        <p className="mt-2 text-white/90">
+      <div className="mt-12 border-t border-line pt-8">
+        <h2 className="font-display text-3xl font-bold">Hvor ligger du?</h2>
+        <p className="mt-2 text-ink-soft">
           30 oppgaver, resultat og svar med en gang. Ingen registrering.
         </p>
-        <ButtonLink href="/test" size="lg" variant="secondary" className="mt-5">
-          Ta den gratis IQ-testen <ArrowRightIcon className="h-5 w-5" />
+        <ButtonLink href="/test" size="lg" className="mt-5">
+          Ta den gratis IQ-testen
         </ButtonLink>
       </div>
     </section>

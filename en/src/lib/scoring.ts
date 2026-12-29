@@ -8,7 +8,6 @@ export type Answers = Record<string, number | null>;
 export interface CategoryScore {
   key: Category;
   label: string;
-  color: string;
   correct: number;
   total: number;
   percent: number; // 0..100
@@ -32,7 +31,7 @@ function band(iq: number): { label: string; blurb: string } {
     return {
       label: "Very high",
       blurb:
-        "This is the top ~2% range — the threshold many high-IQ societies use. Exceptional pattern-finding under time pressure.",
+        "This is the top 2%. Many high-IQ societies use this threshold.",
     };
   if (iq >= 120)
     return {
@@ -43,24 +42,24 @@ function band(iq: number): { label: string; blurb: string } {
   if (iq >= 110)
     return {
       label: "High average",
-      blurb: "Above the typical score — strong, consistent reasoning across categories.",
+      blurb: "Above what most people get.",
     };
   if (iq >= 90)
     return {
       label: "Average",
       blurb:
-        "Right around the population centre (most people score 85–115). A solid, balanced result.",
+        "Right around the population centre (most people score 85–115).",
     };
   if (iq >= 80)
     return {
       label: "Low average",
       blurb:
-        "A little below the midpoint. Timing and a few tricky multi-rule items can pull this range down — try again unhurried.",
+        "A little below the midpoint. Timing and a few tricky multi-rule items can pull the result down.",
     };
   return {
     label: "Below average",
     blurb:
-      "Below the typical band on this particular test. Remember a single timed test is a noisy snapshot, not a verdict.",
+      "Below what most people get. A single timed test can be off, so feel free to try again another day.",
   };
 }
 
@@ -170,7 +169,6 @@ export function scoreTest(answers: Answers, scale: Scale = FULL_SCALE): ScoreRes
     return {
       key: c.key,
       label: c.label,
-      color: c.color,
       correct: cc,
       total,
       percent: Math.round((cc / total) * 100),

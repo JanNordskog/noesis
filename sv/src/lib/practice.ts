@@ -42,11 +42,11 @@ export const STRATEGIES: Record<Category, Strategy> = {
   matrix: {
     category: "matrix",
     intro:
-      "Granska en egenskap i taget – form, antal, storlek, rotation, färg, position. Ta reda på vad som ändras längs varje rad, sedan nedåt i varje kolumn, och förutse brickan som saknas.",
+      "Granska en egenskap i taget: form, antal, storlek, rotation, färg, position. Ta reda på vad som ändras längs varje rad, sedan nedåt i varje kolumn, och förutse brickan som saknas.",
     tips: [
       "Läs raderna från vänster till höger först, sedan kolumnerna uppifrån och ner.",
       "Isolera en egenskap (t.ex. bara färg) och bortse från resten ett ögonblick.",
-      "Svåra rutnät har två–tre regler samtidigt – håll reda på var och en för sig.",
+      "Svåra rutnät har två eller tre regler samtidigt. Håll reda på var och en för sig.",
     ],
   },
   series: {
@@ -54,7 +54,7 @@ export const STRATEGIES: Record<Category, Strategy> = {
     intro:
       "Titta på skillnaderna mellan talen. Är det ett fast steg, en multiplikation, växer skillnaderna själva, eller är det en känd serie (kvadrattal, dubbling, Fibonacci, fakultet)?",
     tips: [
-      "Skriv ner skillnaden mellan varje par av tal – den avslöjar oftast regeln.",
+      "Skriv ner skillnaden mellan varje par av tal. Den avslöjar oftast regeln.",
       "Växer talen snabbt, prova kvoter (÷) i stället för skillnader.",
       "Lär dig klassikerna: kvadrattal 1·4·9·16, dubbling, Fibonacci, fakultet.",
     ],
@@ -62,17 +62,17 @@ export const STRATEGIES: Record<Category, Strategy> = {
   verbal: {
     category: "verbal",
     intro:
-      "Sätt ord på det exakta sambandet i det första paret – del till helhet, motsats, skapare till verk, yrke till plats – och använd samma samband på det andra paret.",
+      "Sätt ord på det exakta sambandet i det första paret (del och helhet, motsats, skapare och verk, yrke och plats), och använd samma samband på det andra paret.",
     tips: [
       "Säg sambandet högt som en mening: ”Ett bo är där en fågel bor.”",
       "För ”passar inte in”, hitta den enda kategori som de tre andra delar.",
-      "Se upp för nästan rätta svar – välj det närmaste och mest exakta.",
+      "Se upp för nästan rätta svar. Välj det närmaste och mest exakta.",
     ],
   },
   logic: {
     category: "logic",
     intro:
-      "Behandla varje premiss som strikt sann och godta bara en slutsats som MÅSTE följa. Var noga med ”alla”, ”några” och ”inga” – och lägg aldrig till kunskap utifrån.",
+      "Behandla varje premiss som strikt sann och godta bara en slutsats som MÅSTE följa. Var noga med ”alla”, ”några” och ”inga”, och lägg aldrig till kunskap utifrån.",
     tips: [
       "”Några” betyder aldrig ”alla”, och ”alla” går inte att vända på.",
       "Kedja regler: om A→B och B→C, så A→C.",
@@ -82,7 +82,7 @@ export const STRATEGIES: Record<Category, Strategy> = {
   spatial: {
     category: "spatial",
     intro:
-      "Föreställ dig att figuren rör sig – rotera den i lika stora steg, eller följ en punkt medan den går runt formen. Bestäm stegets storlek och riktning innan du väljer.",
+      "Föreställ dig att figuren rör sig. Rotera den i lika stora steg, eller följ en punkt medan den går runt formen. Bestäm stegets storlek och riktning innan du väljer.",
     tips: [
       "Bestäm rotationssteget (45°, 90°…) och riktningen (medurs eller moturs) först.",
       "För ”passar inte in”, rotera varje figur i huvudet för att se vilken som inte stämmer.",
@@ -132,7 +132,7 @@ export const PRACTICE_QUESTIONS: Question[] = [
     ]),
     answer: 0,
     explanation:
-      "Färgen växlar per kolumn: violett, korall, mint. Brickan som saknas är en mintgrön cirkel.",
+      "Färgen växlar per kolumn: blå, korall, mint. Brickan som saknas är en mintgrön cirkel.",
   },
   {
     id: "pm3",
@@ -277,7 +277,7 @@ export const PRACTICE_QUESTIONS: Question[] = [
     prompt: "Vilket ord ligger närmast ”enorm” i betydelse?",
     options: textOpts(["pytteliten", "jättestor", "smal", "kort"]),
     answer: 1,
-    explanation: "”Enorm” betyder mycket stor – närmast är ”jättestor”.",
+    explanation: "”Enorm” betyder mycket stor. Närmast är ”jättestor”.",
   },
 
   /* ---- logikk (5) ---- */
@@ -299,7 +299,7 @@ export const PRACTICE_QUESTIONS: Question[] = [
     options: textOpts(["Anna", "Ben", "Cara", "Omöjligt att säga"]),
     answer: 2,
     explanation:
-      "Ordningen från vänster är Anna, Ben, Cara – så Cara sitter längst till höger.",
+      "Ordningen från vänster är Anna, Ben, Cara. Cara sitter längst till höger.",
   },
   {
     id: "pl3",

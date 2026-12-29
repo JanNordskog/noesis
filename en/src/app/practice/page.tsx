@@ -24,16 +24,12 @@ export default function PracticePage() {
       />
       <div className="mx-auto max-w-3xl">
         <header className="mb-8">
-          <span className="font-display text-sm font-bold uppercase tracking-[0.18em] text-violet">
-            Practice mode
-          </span>
-          <h1 className="mt-2 font-display text-4xl font-black sm:text-5xl">
+          <h1 className="mt-2 font-display text-4xl font-bold sm:text-5xl">
             IQ test practice
           </h1>
           <p className="mt-4 text-lg leading-relaxed text-ink-soft">
-            Untimed drills with instant feedback, worked answers and a strategy
-            for every question type. These questions are{" "}
-            <strong className="text-ink">separate from the real test</strong>, so
+            Practice questions with no time limit. You see the answer and an explanation after each one, and there are tips for every question type. These questions are{" "}
+            <strong className="text-ink">different from the ones in the test</strong>, so
             practising here won&apos;t spoil your score.
           </p>
         </header>

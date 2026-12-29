@@ -13,9 +13,9 @@ export function IqLookup() {
     n.toLocaleString("en-GB", { maximumFractionDigits: n < 1 || n > 99 ? 1 : 0 });
 
   return (
-    <div className="rounded-[var(--radius-card)] border-2 border-ink bg-white p-6 shadow-[var(--shadow-pop)] sm:p-8">
+    <div className="rounded-lg border border-line bg-white p-6 sm:p-8">
       <label htmlFor="iq" className="font-display text-lg font-bold">
-        Pick an IQ score: <output className="text-violet">{iq}</output>
+        Pick an IQ score: <output className="text-accent">{iq}</output>
       </label>
       <input
         id="iq"
@@ -24,12 +24,12 @@ export function IqLookup() {
         max={IQ_MAX}
         value={iq}
         onChange={(e) => setIq(Number(e.target.value))}
-        className="mt-4 h-8 w-full cursor-pointer accent-violet"
+        className="mt-4 h-8 w-full cursor-pointer accent-accent"
       />
       <BellCurve iq={iq} />
       <p className="mt-3 text-center text-lg">
         An IQ of <strong>{iq}</strong> is higher than{" "}
-        <strong className="text-violet">{pct(below)}%</strong> of the population.
+        <strong className="text-accent">{pct(below)}%</strong> of the population.
       </p>
       <p className="mt-1 text-center text-sm text-ink-soft">
         About 1 in {Math.max(2, Math.round(100 / share)).toLocaleString("en-GB")}{" "}

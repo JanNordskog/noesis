@@ -8,7 +8,6 @@ export type Answers = Record<string, number | null>;
 export interface CategoryScore {
   key: Category;
   label: string;
-  color: string;
   correct: number;
   total: number;
   percent: number; // 0..100
@@ -32,7 +31,7 @@ function band(iq: number): { label: string; blurb: string } {
     return {
       label: "Mycket högt",
       blurb:
-        "Det här är de översta ~2 % – gränsen som många hög-IQ-föreningar använder. Exceptionell mönsterigenkänning under tidspress.",
+        "Det här är de översta 2 %. Många hög-IQ-föreningar använder den gränsen.",
     };
   if (iq >= 120)
     return {
@@ -44,24 +43,24 @@ function band(iq: number): { label: string; blurb: string } {
     return {
       label: "Över medel",
       blurb:
-        "Över den typiska nivån – starkt och jämnt resonemang i alla kategorier.",
+        "Över det som de flesta får.",
     };
   if (iq >= 90)
     return {
       label: "Genomsnittligt",
       blurb:
-        "Precis kring mitten av befolkningen (de flesta får 85–115). Ett stabilt och balanserat resultat.",
+        "Precis kring mitten av befolkningen (de flesta får 85–115).",
     };
   if (iq >= 80)
     return {
       label: "Under medel",
       blurb:
-        "Lite under mitten. Tidspress och några svåra uppgifter med flera regler kan dra ner det här – försök igen i lugn och ro.",
+        "Lite under mitten. Tidspress och några svåra uppgifter med flera regler kan dra ner resultatet.",
     };
   return {
     label: "Lågt",
     blurb:
-      "Under den typiska nivån på just det här testet. Kom ihåg att ett enda test på tid är en tillfällig ögonblicksbild, inte en dom.",
+      "Under det som de flesta får. Ett enda test på tid kan slå fel, så gör gärna testet igen en annan dag.",
   };
 }
 
@@ -165,7 +164,6 @@ export function scoreTest(answers: Answers, scale: Scale = FULL_SCALE): ScoreRes
     return {
       key: c.key,
       label: c.label,
-      color: c.color,
       correct: cc,
       total,
       percent: Math.round((cc / total) * 100),

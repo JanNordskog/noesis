@@ -3,16 +3,9 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { ButtonLink } from "@/components/ui/Button";
 import {
-  ArrowRightIcon,
-  MatrixIcon,
-  SeriesIcon,
-  VerbalIcon,
-  LogicIcon,
-  SpatialIcon,
 } from "@/components/brand/icons";
 import { CATEGORIES } from "@/lib/categories";
 import { site } from "@/lib/site";
-import type { Category } from "@/lib/types";
 import { JsonLd, breadcrumbLd } from "@/components/seo/JsonLd";
 
 export const metadata: Metadata = pageMeta({
@@ -21,14 +14,6 @@ export const metadata: Metadata = pageMeta({
     "Se hvordan IQ-testen er bygget opp: 30 oppgaver, fem typer resonnering, 30 minutters tidsgrense og poengberegning på skalaen med snitt 100.",
   path: "/how-it-works",
 });
-
-const CAT_ICONS: Record<Category, typeof MatrixIcon> = {
-  matrix: MatrixIcon,
-  series: SeriesIcon,
-  verbal: VerbalIcon,
-  logic: LogicIcon,
-  spatial: SpatialIcon,
-};
 
 export default function HowItWorks() {
   return (
@@ -39,15 +24,11 @@ export default function HowItWorks() {
           { name: "Slik fungerer det", path: "/how-it-works" },
         ])}
       />
-      <p className="font-display text-sm font-bold uppercase tracking-[0.18em] text-violet">
-        Slik fungerer det
-      </p>
-      <h1 className="mt-2 font-display text-4xl font-black sm:text-5xl">
-        En ekte test, forklart enkelt
+      <h1 className="mt-2 font-display text-4xl font-bold sm:text-5xl">
+        Slik fungerer IQ-testen
       </h1>
       <p className="mt-4 max-w-2xl text-lg text-ink-soft">
-        Ingen mystikk, ingen røyk og speil. Her er nøyaktig hva som skjer fra
-        det øyeblikket du trykker start til du ser tallet ditt.
+        Dette skjer fra du starter testen til du får resultatet.
       </p>
 
       <div className="mt-10 space-y-5">
@@ -64,22 +45,20 @@ export default function HowItWorks() {
           },
           {
             n: "3",
-            t: `En myk tidsgrense på ${site.timeLimitMinutes} minutter`,
-            d: "Hastighet er en del av kognitiv evne, så det finnes en tidtaker — men den er forsonende. Du kan gå frem og tilbake og endre svar helt til du leverer. Går tiden ut, regner vi ut det du har svart på.",
+            t: `Tidsgrense på ${site.timeLimitMinutes} minutter`,
+            d: "Klokken teller ned mens du svarer. Du kan gå frem og tilbake og endre svar helt til du leverer. Går tiden ut, regner vi ut det du har svart på.",
           },
           {
             n: "4",
-            t: "Umiddelbar, åpen poengberegning",
-            d: "Din vektede prestasjon gjøres om til en avviks-IQ på den vanlige skalaen (gjennomsnitt 100, standardavvik 15) og vises mot normalfordelingen, med et kategoridiagram og en forklaring til hver eneste oppgave.",
+            t: "Slik regnes resultatet ut",
+            d: "Din vektede prestasjon gjøres om til en avviks-IQ på den vanlige skalaen (gjennomsnitt 100, standardavvik 15) og vises mot normalfordelingen, sammen med antall riktige i hver kategori og en forklaring til hver oppgave.",
           },
         ].map((s) => (
           <div
             key={s.n}
-            className="flex gap-5 rounded-[var(--radius-card)] border-2 border-line bg-white p-6"
+            className="flex gap-4"
           >
-            <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-violet font-display text-lg font-black text-white">
-              {s.n}
-            </span>
+            <span className="w-6 shrink-0 text-xl font-bold text-ink-soft">{s.n}.</span>
             <div>
               <h2 className="font-display text-xl font-bold">{s.t}</h2>
               <p className="mt-1.5 leading-relaxed text-ink-soft">{s.d}</p>
@@ -88,46 +67,31 @@ export default function HowItWorks() {
         ))}
       </div>
 
-      <h2 className="mt-14 font-display text-2xl font-black">
+      <h2 className="mt-14 font-display text-2xl font-bold">
         De fem oppgavetypene
       </h2>
-      <div className="mt-6 grid gap-4 sm:grid-cols-2">
-        {CATEGORIES.map((c) => {
-          const Icon = CAT_ICONS[c.key];
-          return (
-            <div
-              key={c.key}
-              className="rounded-2xl border-2 border-line bg-white p-5"
-            >
-              <div className="flex items-center gap-3">
-                <span
-                  className="grid h-10 w-10 place-items-center rounded-xl text-white"
-                  style={{ background: c.color }}
-                >
-                  <Icon className="h-5 w-5" />
-                </span>
-                <h3 className="font-display text-lg font-bold">{c.label}</h3>
-              </div>
-              <p className="mt-3 text-sm leading-relaxed text-ink-soft">
-                {c.blurb} <span className="text-ink-soft/70">({c.measures}.)</span>
-              </p>
-            </div>
-          );
-        })}
-      </div>
+      <dl className="mt-4 divide-y divide-line border-y border-line">
+        {CATEGORIES.map((c) => (
+          <div key={c.key} className="gap-6 py-4 sm:grid sm:grid-cols-[14rem_1fr]">
+            <dt className="font-semibold">{c.label}</dt>
+            <dd className="mt-1 text-ink-soft sm:mt-0">
+              {c.blurb} ({c.measures}.)
+            </dd>
+          </div>
+        ))}
+      </dl>
 
-      <div className="mt-12 rounded-[var(--radius-card)] border-2 border-line bg-paper-deep/50 p-6 text-sm leading-relaxed text-ink-soft">
+      <div className="mt-8 leading-relaxed text-ink-soft">
         Vil du ha statistikken bak poengsummen?{" "}
-        <Link href="/methodology" className="font-semibold text-violet underline">
+        <Link href="/methodology" className="font-semibold text-accent underline">
           Metodesiden vår
         </Link>{" "}
-        viser den nøyaktige veien fra svarene dine til et IQ-tall — inkludert
-        begrensningene.
+        viser den nøyaktige veien fra svarene dine til et IQ-tall, og hvilke begrensninger tallet har.
       </div>
 
       <div className="mt-8">
         <ButtonLink href="/test" size="lg">
-          Ta gratis test <ArrowRightIcon className="h-5 w-5" />
+          Ta gratis test
         </ButtonLink>
       </div>
     </section>

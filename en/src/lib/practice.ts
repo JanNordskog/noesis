@@ -42,11 +42,11 @@ export const STRATEGIES: Record<Category, Strategy> = {
   matrix: {
     category: "matrix",
     intro:
-      "Scan one attribute at a time — shape, count, size, rotation, colour, position. Work out what changes across each row, then down each column, then predict the missing cell.",
+      "Look at one attribute at a time: shape, count, size, rotation, colour, position. Work out what changes across each row, then down each column, then predict the missing cell.",
     tips: [
       "Read rows left-to-right first, then columns top-to-bottom.",
       "Isolate a single feature (e.g. only colour) and ignore everything else for a moment.",
-      "Hard grids run two or three rules at once — track each rule separately.",
+      "Hard grids run two or three rules at once. Track each rule separately.",
     ],
   },
   series: {
@@ -54,7 +54,7 @@ export const STRATEGIES: Record<Category, Strategy> = {
     intro:
       "Look at the gaps between the numbers. Is it a constant step, a multiplication, are the gaps themselves growing, or is it a famous sequence (squares, doubling, Fibonacci, factorials)?",
     tips: [
-      "Write the difference between each pair of terms — it usually reveals the rule.",
+      "Write the difference between each pair of terms. It usually reveals the rule.",
       "If the numbers grow fast, test ratios (÷) instead of differences.",
       "Memorise the classics: squares 1·4·9·16, doubling, Fibonacci, factorials.",
     ],
@@ -62,17 +62,17 @@ export const STRATEGIES: Record<Category, Strategy> = {
   verbal: {
     category: "verbal",
     intro:
-      "Name the exact relationship in the first pair — part-to-whole, opposite, maker-to-thing, worker-to-place — then apply that same relationship to the second pair.",
+      "Name the exact relationship in the first pair (part and whole, opposite, maker and work, worker and place), then apply that same relationship to the second pair.",
     tips: [
       "Say the link out loud as a sentence: 'A nest is where a bird lives.'",
       "For odd-one-out, find the single category the other three share.",
-      "Watch for near-misses in the options — pick the closest, most precise fit.",
+      "Watch for near-misses in the options. Pick the closest, most precise fit.",
     ],
   },
   logic: {
     category: "logic",
     intro:
-      "Treat every premise as strictly true and accept only a conclusion that MUST follow. Pay close attention to 'all', 'some' and 'no' — and never add outside knowledge.",
+      "Treat every premise as strictly true and accept only a conclusion that MUST follow. Pay close attention to 'all', 'some' and 'no', and never add outside knowledge.",
     tips: [
       "'Some' never means 'all', and 'all' is not reversible.",
       "Chain rules: if A→B and B→C, then A→C.",
@@ -82,7 +82,7 @@ export const STRATEGIES: Record<Category, Strategy> = {
   spatial: {
     category: "spatial",
     intro:
-      "Picture the figure moving — rotate it in equal steps, or follow a single point as it travels around the shape. Fix the step size and the direction before you choose.",
+      "Picture the figure moving. Rotate it in equal steps, or follow a single point as it travels around the shape. Fix the step size and the direction before you choose.",
     tips: [
       "Decide the rotation step (45°, 90°…) and direction (clockwise or not) first.",
       "For odd-one-out, mentally rotate each option to see which one can't match.",
@@ -132,7 +132,7 @@ export const PRACTICE_QUESTIONS: Question[] = [
     ]),
     answer: 0,
     explanation:
-      "The colour cycles by column: violet, coral, mint. The missing tile is a mint circle.",
+      "The colour cycles by column: blue, coral, mint. The missing tile is a mint circle.",
   },
   {
     id: "pm3",
@@ -277,7 +277,7 @@ export const PRACTICE_QUESTIONS: Question[] = [
     prompt: "Which word is closest in meaning to 'enormous'?",
     options: textOpts(["tiny", "huge", "narrow", "brief"]),
     answer: 1,
-    explanation: "'Enormous' means extremely large — the closest match is 'huge'.",
+    explanation: "'Enormous' means extremely large. The closest match is 'huge'.",
   },
 
   /* ---- logic (5) ---- */
@@ -297,7 +297,7 @@ export const PRACTICE_QUESTIONS: Question[] = [
     prompt: "Anna sits left of Ben. Ben sits left of Cara. Who is on the far right?",
     options: textOpts(["Anna", "Ben", "Cara", "Cannot tell"]),
     answer: 2,
-    explanation: "The order left-to-right is Anna, Ben, Cara — so Cara is on the far right.",
+    explanation: "The order left-to-right is Anna, Ben, Cara. Cara is on the far right.",
   },
   {
     id: "pl3",

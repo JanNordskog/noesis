@@ -28,23 +28,22 @@ export default function Comparison() {
     <article className="container-x max-w-4xl py-12 md:py-16">
       <JsonLd data={breadcrumbLd([{ name: "Forside", path: "/" }, { name: "Noēsis eller Mensa", path }])} />
       <JsonLd data={articleLd({ title, description, path, published: "2026-12-22", modified: "2026-12-28", citation: [challenge] })} />
-      <p className="font-display text-sm font-bold uppercase tracking-[0.18em] text-violet">Sammenlign IQ-test</p>
-      <h1 className="mt-3 font-display text-4xl font-black sm:text-6xl">Noēsis eller Mensa{" "}<br />
-        <span className="text-violet">Hvilken test passer til dig?</span>
+      <h1 className="mt-3 font-display text-4xl font-bold sm:text-6xl">Noēsis eller Mensa{" "}<br />
+        <span className="text-ink-soft">Hvilken test passer til dig?</span>
       </h1>
       <p className="mt-6 max-w-2xl text-lg leading-relaxed text-ink-soft">Vil du helst løse figuropgaver på tid? Prøv Mensa IQ Challenge. Vil du se, hvordan det går med både tal, ord og figurer, og forstå dine fejl bagefter, så prøv Noēsis.</p>
-      <div className="my-10 divide-y-2 divide-ink border-y-2 border-ink">
+      <div className="my-10 divide-y divide-line border-y border-line">
         {rows.map(([label, noesis, mensa]) => (
           <section key={label} className="grid gap-4 py-6 sm:grid-cols-[1fr_2fr_2fr] sm:gap-8">
             <h2 className="font-display text-xl font-bold">{label}</h2>
-            <p><strong className="mb-1 block text-violet">Noēsis</strong>{noesis}</p>
+            <p><strong className="mb-1 block text-accent">Noēsis</strong>{noesis}</p>
             <p><strong className="mb-1 block">Mensa IQ Challenge</strong>{mensa}</p>
           </section>
         ))}
       </div>
-      <section className="rounded-3xl border-2 border-ink bg-grape p-6 text-paper sm:p-9">
-        <h2 className="font-display text-xl font-bold text-gold">Prøv en af forskellene selv</h2>
-        <p className="my-5 font-display text-3xl font-semibold">Hvilket tal kommer efter 3, 6, 11, 18, 27?</p>
+      <section className="rounded-lg border border-line p-6 sm:p-8">
+        <h2 className="font-display text-xl font-bold">Prøv en af forskellene selv</h2>
+        <p className="my-5 font-display text-2xl font-semibold">Hvilket tal kommer efter 3, 6, 11, 18, 27?</p>
         <details>
           <summary className="cursor-pointer font-semibold underline underline-offset-4">Se svaret og mønsteret</summary>
           <p className="mt-4 leading-relaxed">38. Forskellene mellem tallene er 3, 5, 7 og 9. Læg det næste ulige tal, 11, til, så får du 38. Sådan en talrække er et eksempel på, hvad du møder i Noēsis. I Mensas test på nettet leder du efter regler i figurer.</p>

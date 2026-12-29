@@ -42,11 +42,11 @@ export const STRATEGIES: Record<Category, Strategy> = {
   matrix: {
     category: "matrix",
     intro:
-      "Undersøg ét træk ad gangen – form, antal, størrelse, rotation, farve, position. Find ud af, hvad der ændrer sig hen ad hver række, så ned ad hver kolonne, og forudsig den manglende brik.",
+      "Undersøg ét træk ad gangen: form, antal, størrelse, rotation, farve, position. Find ud af, hvad der ændrer sig hen ad hver række, så ned ad hver kolonne, og forudsig den manglende brik.",
     tips: [
       "Læs rækkerne fra venstre mod højre først, så kolonnerne oppefra og ned.",
       "Isolér ét træk (f.eks. kun farve), og se bort fra resten et øjeblik.",
-      "Svære gitre har to-tre regler på samme tid – hold styr på dem hver for sig.",
+      "Svære gitre har to eller tre regler på samme tid. Hold styr på dem hver for sig.",
     ],
   },
   series: {
@@ -54,7 +54,7 @@ export const STRATEGIES: Record<Category, Strategy> = {
     intro:
       "Se på forskellene mellem tallene. Er det et fast trin, en multiplikation, vokser forskellene selv, eller er det en kendt række (kvadrattal, fordobling, Fibonacci, fakultet)?",
     tips: [
-      "Skriv forskellen ned mellem hvert par af tal – den afslører som regel reglen.",
+      "Skriv forskellen ned mellem hvert par af tal. Den afslører som regel reglen.",
       "Vokser tallene hurtigt, så prøv forhold (÷) i stedet for forskelle.",
       "Lær klassikerne: kvadrattal 1·4·9·16, fordobling, Fibonacci, fakultet.",
     ],
@@ -62,17 +62,17 @@ export const STRATEGIES: Record<Category, Strategy> = {
   verbal: {
     category: "verbal",
     intro:
-      "Sæt ord på den præcise sammenhæng i det første par – del til helhed, modsætning, skaber til værk, erhverv til sted – og brug samme sammenhæng på det andet par.",
+      "Sæt ord på den præcise sammenhæng i det første par (del og helhed, modsætning, skaber og værk, erhverv og sted), og brug samme sammenhæng på det andet par.",
     tips: [
       "Sig sammenhængen højt som en sætning: »En rede er der, hvor en fugl bor.«",
       "Ved »passer ikke ind« skal du finde den ene kategori, som de tre andre deler.",
-      "Pas på næsten rigtige svar – vælg det nærmeste og mest præcise.",
+      "Pas på næsten rigtige svar. Vælg det nærmeste og mest præcise.",
     ],
   },
   logic: {
     category: "logic",
     intro:
-      "Behandl hver præmis som strengt sand, og godtag kun en konklusion, der SKAL følge. Vær omhyggelig med »alle«, »nogle« og »ingen« – og tilføj aldrig viden udefra.",
+      "Behandl hver præmis som strengt sand, og godtag kun en konklusion, der SKAL følge. Vær omhyggelig med »alle«, »nogle« og »ingen«, og tilføj aldrig viden udefra.",
     tips: [
       "»Nogle« betyder aldrig »alle«, og »alle« kan ikke vendes om.",
       "Kæd regler sammen: hvis A→B og B→C, så A→C.",
@@ -82,7 +82,7 @@ export const STRATEGIES: Record<Category, Strategy> = {
   spatial: {
     category: "spatial",
     intro:
-      "Forestil dig, at figuren bevæger sig – rotér den i lige store trin, eller følg ét punkt, mens det går rundt om formen. Bestem trinstørrelse og retning, før du vælger.",
+      "Forestil dig, at figuren bevæger sig. Rotér den i lige store trin, eller følg ét punkt, mens det går rundt om formen. Bestem trinstørrelse og retning, før du vælger.",
     tips: [
       "Bestem rotationstrinnet (45°, 90°…) og retningen (med eller mod uret) først.",
       "Ved »passer ikke ind« kan du rotere hver figur i hovedet for at se, hvilken der ikke stemmer.",
@@ -132,7 +132,7 @@ export const PRACTICE_QUESTIONS: Question[] = [
     ]),
     answer: 0,
     explanation:
-      "Farven skifter efter kolonne: violet, koral, mint. Den manglende brik er en mintgrøn cirkel.",
+      "Farven skifter efter kolonne: blå, koral, mint. Den manglende brik er en mintgrøn cirkel.",
   },
   {
     id: "pm3",
@@ -277,7 +277,7 @@ export const PRACTICE_QUESTIONS: Question[] = [
     prompt: "Hvilket ord ligger tættest på »enorm« i betydning?",
     options: textOpts(["lillebitte", "kæmpestor", "smal", "kort"]),
     answer: 1,
-    explanation: "»Enorm« betyder meget stor – det nærmeste er »kæmpestor«.",
+    explanation: "»Enorm« betyder meget stor. Det nærmeste er »kæmpestor«.",
   },
 
   /* ---- logikk (5) ---- */
@@ -299,7 +299,7 @@ export const PRACTICE_QUESTIONS: Question[] = [
     options: textOpts(["Anna", "Ben", "Cara", "Umuligt at sige"]),
     answer: 2,
     explanation:
-      "Rækkefølgen fra venstre er Anna, Ben, Cara – så Cara sidder længst til højre.",
+      "Rækkefølgen fra venstre er Anna, Ben, Cara. Cara sidder længst til højre.",
   },
   {
     id: "pl3",

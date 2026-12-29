@@ -44,24 +44,22 @@ const cols = [
 
 export function Footer() {
   return (
-    <footer className="relative z-10 mt-24 border-t-2 border-ink bg-grape text-paper">
+    <footer className="mt-24 border-t border-line bg-paper-deep">
       <div className="container-x grid gap-10 py-14 md:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1fr_1fr]">
         <div className="max-w-xs">
           <div className="flex items-center gap-2.5">
             <Mark className="h-9 w-9" />
             <span className="font-display text-2xl font-semibold">
-              No<span className="text-gold">ē</span>sis
+              Noēsis
             </span>
           </div>
-          <p className="mt-4 text-sm leading-relaxed text-paper/70">
-            {site.tagline} En kulturnøytral kognitiv test du tar på{" "}
-            {site.timeLimitMinutes} minutter — uten registrering, uten
-            betalingsmur.
+          <p className="mt-4 text-sm leading-relaxed text-ink-soft">
+            {site.tagline} {site.questionCount} oppgaver på {site.timeLimitMinutes} minutter.
           </p>
         </div>
         {cols.map((col) => (
           <div key={col.title}>
-            <h3 className="font-display text-sm font-semibold uppercase tracking-wider text-gold">
+            <h3 className="font-display text-sm font-semibold">
               {col.title}
             </h3>
             <ul className="mt-4 space-y-2.5">
@@ -69,7 +67,7 @@ export function Footer() {
                 <li key={l.href}>
                   <a
                     href={l.href}
-                    className="text-sm text-paper/75 transition-colors hover:text-paper"
+                    className="text-sm text-ink-soft hover:text-ink hover:underline"
                   >
                     {l.label}
                   </a>
@@ -86,19 +84,17 @@ export function Footer() {
             href={l.url}
             hrefLang={l.code}
             lang={l.code}
-            className="text-paper/75 transition-colors hover:text-paper"
+            className="text-ink-soft hover:text-ink hover:underline"
           >
             {l.label}
           </a>
         ))}
       </nav>
-      <div className="border-t border-paper/15">
-        <div className="container-x flex flex-col items-center justify-between gap-2 py-5 text-xs text-paper/55 sm:flex-row">
+      <div className="border-t border-line">
+        <div className="container-x flex flex-col items-center justify-between gap-2 py-5 text-xs text-ink-soft sm:flex-row">
           <p>
-            © {new Date().getFullYear()} {site.name}. For underholdning og
-            selvinnsikt — ikke en klinisk diagnose.
+            © {new Date().getFullYear()} {site.name}. Resultatet er et estimat og ikke en klinisk diagnose.
           </p>
-          <p>Laget for nysgjerrige hoder.</p>
         </div>
       </div>
     </footer>

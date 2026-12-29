@@ -1,7 +1,6 @@
 import { pageMeta } from "@/lib/meta";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { QuotientArt } from "@/components/quotient/QuotientArt";
 import { QuotientProfile } from "@/components/quotient/QuotientProfile";
 import { JsonLd, breadcrumbLd } from "@/components/seo/JsonLd";
 import { QUOTIENT_KEYS, pathFor } from "@/lib/quotient-score";
@@ -75,10 +74,7 @@ export default function SevenIntelligences() {
   return (
     <section className="container-x max-w-3xl py-12 md:py-16">
       <JsonLd data={breadcrumbLd([{ name: TEXT.home, path: "/" }, { name: TEXT.overviewName, path }])} />
-      <p className="font-display text-sm font-bold uppercase tracking-[0.18em] text-violet">
-        {TEXT.overviewName}
-      </p>
-      <h1 className="mt-2 font-display text-4xl font-black leading-tight sm:text-5xl">
+      <h1 className="mt-2 font-display text-4xl font-bold leading-tight sm:text-5xl">
         IQ, EQ, SQ, AQ, MQ, PQ and TQ
       </h1>
       <p className="mt-4 text-lg leading-relaxed text-ink-soft">
@@ -94,12 +90,9 @@ export default function SevenIntelligences() {
       <div className="mt-10 space-y-7">
         {EXPLAINED.map((e) => (
           <div key={e.href} className="flow-root">
-            {"key" in e && e.key && (
-              <QuotientArt quotientKey={e.key} className="mb-3 h-40 rounded-2xl p-3 sm:float-right sm:mb-0 sm:ml-6 sm:h-32 sm:w-44" />
-            )}
             <h2 className="font-display text-2xl font-bold">{e.title}</h2>
             <p className="mt-2 leading-relaxed text-ink-soft">{e.text}</p>
-            <Link href={e.href} className="mt-2 inline-block font-semibold text-violet underline">
+            <Link href={e.href} className="mt-2 inline-block font-semibold text-accent underline">
               {e.link}
             </Link>
           </div>
@@ -107,9 +100,9 @@ export default function SevenIntelligences() {
       </div>
 
       <h2 className="mt-12 font-display text-2xl font-bold">How they are measured here</h2>
-      <div className="mt-4 overflow-x-auto rounded-[var(--radius-card)] border-2 border-line bg-white">
+      <div className="mt-4 overflow-x-auto rounded-lg border border-line bg-white">
         <table className="w-full text-left text-sm">
-          <thead className="border-b-2 border-line font-display">
+          <thead className="border-b border-line font-display">
             <tr>
               <th scope="col" className="px-4 py-3">Quotient</th>
               <th scope="col" className="px-4 py-3">What it looks at</th>

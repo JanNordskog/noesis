@@ -35,8 +35,8 @@ export default function QuickTestPage() {
             <div>
               <h2>Kort eller fullständigt test?</h2>
               <p>
-                Välj snabbtestet om du är nyfiken och har fem minuter. Gör{" "}
-                <Link href="/test" className="font-semibold text-violet underline">
+                Välj snabbtestet om du bara har fem minuter. Gör{" "}
+                <Link href="/test" className="font-semibold text-accent underline">
                   det fullständiga testet med 30 uppgifter
                 </Link>{" "}
                 om du vill ha en säkrare siffra och se resultatet i varje kategori. Uppgifterna är olika, så du kan göra båda.
@@ -46,7 +46,7 @@ export default function QuickTestPage() {
               <h2>Vad betyder resultatet?</h2>
               <p>
                 Medelvärdet är 100, och ungefär två av tre får mellan 85 och 115.{" "}
-                <Link href="/iq-skala" className="font-semibold text-violet underline">
+                <Link href="/iq-skala" className="font-semibold text-accent underline">
                   Se hela IQ-skalan
                 </Link>
                 .

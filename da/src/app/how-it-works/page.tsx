@@ -3,16 +3,9 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { ButtonLink } from "@/components/ui/Button";
 import {
-  ArrowRightIcon,
-  MatrixIcon,
-  SeriesIcon,
-  VerbalIcon,
-  LogicIcon,
-  SpatialIcon,
 } from "@/components/brand/icons";
 import { CATEGORIES } from "@/lib/categories";
 import { site } from "@/lib/site";
-import type { Category } from "@/lib/types";
 import { JsonLd, breadcrumbLd } from "@/components/seo/JsonLd";
 
 export const metadata: Metadata = pageMeta({
@@ -21,14 +14,6 @@ export const metadata: Metadata = pageMeta({
     "Sådan fungerer Noēsis' IQ-test: 30 opgaver af fem typer, en blød tidsgrænse på 30 minutter og straks resultat på IQ-skalaen med gennemsnit 100.",
   path: "/how-it-works",
 });
-
-const CAT_ICONS: Record<Category, typeof MatrixIcon> = {
-  matrix: MatrixIcon,
-  series: SeriesIcon,
-  verbal: VerbalIcon,
-  logic: LogicIcon,
-  spatial: SpatialIcon,
-};
 
 export default function HowItWorks() {
   return (
@@ -39,14 +24,11 @@ export default function HowItWorks() {
           { name: "Sådan fungerer det", path: "/how-it-works" },
         ])}
       />
-      <p className="font-display text-sm font-bold uppercase tracking-[0.18em] text-violet">
-        Sådan fungerer det
-      </p>
-      <h1 className="mt-2 font-display text-4xl font-black sm:text-5xl">
-        En rigtig test, enkelt forklaret
+      <h1 className="mt-2 font-display text-4xl font-bold sm:text-5xl">
+        Sådan fungerer IQ-testen
       </h1>
       <p className="mt-4 max-w-2xl text-lg text-ink-soft">
-        Ingen hokuspokus. Her er præcis, hvad der sker, fra du trykker start, til du ser dit tal.
+        Det sker der, fra du starter testen, til du får resultatet.
       </p>
 
       <div className="mt-10 space-y-5">
@@ -64,21 +46,19 @@ export default function HowItWorks() {
           {
             n: "3",
             t: `En blød tidsgrænse på ${site.timeLimitMinutes} minutter`,
-            d: "Hastighed er en del af den kognitive evne, så der er et ur – men det er tilgivende. Du kan gå frem og tilbage og ændre svar, indtil du afleverer. Løber tiden ud, regner vi på det, du har svaret på.",
+            d: "Uret tæller ned, mens du svarer. Du kan gå frem og tilbage og ændre svar, indtil du afleverer. Løber tiden ud, regner vi på det, du har svaret på.",
           },
           {
             n: "4",
             t: "Åben beregning med det samme",
-            d: "Dit vægtede resultat omregnes til et IQ-tal på den almindelige skala (gennemsnit 100, standardafvigelse 15) og vises på normalfordelingen med et kategoridiagram og en forklaring til hver eneste opgave.",
+            d: "Dit vægtede resultat omregnes til et IQ-tal på den almindelige skala (gennemsnit 100, standardafvigelse 15) og vises på normalfordelingen med antal rigtige i hver kategori og en forklaring til hver eneste opgave.",
           },
         ].map((s) => (
           <div
             key={s.n}
-            className="flex gap-5 rounded-[var(--radius-card)] border-2 border-line bg-white p-6"
+            className="flex gap-4"
           >
-            <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-violet font-display text-lg font-black text-white">
-              {s.n}
-            </span>
+            <span className="w-6 shrink-0 text-xl font-bold text-ink-soft">{s.n}.</span>
             <div>
               <h2 className="font-display text-xl font-bold">{s.t}</h2>
               <p className="mt-1.5 leading-relaxed text-ink-soft">{s.d}</p>
@@ -87,45 +67,31 @@ export default function HowItWorks() {
         ))}
       </div>
 
-      <h2 className="mt-14 font-display text-2xl font-black">
+      <h2 className="mt-14 font-display text-2xl font-bold">
         De fem opgavetyper
       </h2>
-      <div className="mt-6 grid gap-4 sm:grid-cols-2">
-        {CATEGORIES.map((c) => {
-          const Icon = CAT_ICONS[c.key];
-          return (
-            <div
-              key={c.key}
-              className="rounded-2xl border-2 border-line bg-white p-5"
-            >
-              <div className="flex items-center gap-3">
-                <span
-                  className="grid h-10 w-10 place-items-center rounded-xl text-white"
-                  style={{ background: c.color }}
-                >
-                  <Icon className="h-5 w-5" />
-                </span>
-                <h3 className="font-display text-lg font-bold">{c.label}</h3>
-              </div>
-              <p className="mt-3 text-sm leading-relaxed text-ink-soft">
-                {c.blurb} <span className="text-ink-soft/70">({c.measures}.)</span>
-              </p>
-            </div>
-          );
-        })}
-      </div>
+      <dl className="mt-4 divide-y divide-line border-y border-line">
+        {CATEGORIES.map((c) => (
+          <div key={c.key} className="gap-6 py-4 sm:grid sm:grid-cols-[14rem_1fr]">
+            <dt className="font-semibold">{c.label}</dt>
+            <dd className="mt-1 text-ink-soft sm:mt-0">
+              {c.blurb} ({c.measures}.)
+            </dd>
+          </div>
+        ))}
+      </dl>
 
-      <div className="mt-12 rounded-[var(--radius-card)] border-2 border-line bg-paper-deep/50 p-6 text-sm leading-relaxed text-ink-soft">
+      <div className="mt-8 leading-relaxed text-ink-soft">
         Vil du have statistikken bag resultatet?{" "}
-        <Link href="/methodology" className="font-semibold text-violet underline">
+        <Link href="/methodology" className="font-semibold text-accent underline">
           Vores metodeside
         </Link>{" "}
-        viser præcis, hvordan dine svar bliver til et IQ-tal – inklusive begrænsningerne.
+        viser præcis, hvordan dine svar bliver til et IQ-tal, og hvilke begrænsninger tallet har.
       </div>
 
       <div className="mt-8">
         <ButtonLink href="/test" size="lg">
-          Tag gratis test <ArrowRightIcon className="h-5 w-5" />
+          Tag gratis test
         </ButtonLink>
       </div>
     </section>

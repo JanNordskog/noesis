@@ -35,14 +35,14 @@ export function Radar({ data }: { data: CategoryScore[] }) {
         return <line key={i} x1={c} y1={c} x2={x} y2={y} stroke="var(--color-line)" strokeWidth={1} />;
       })}
       {/* value area */}
-      <polygon points={valuePoly} fill="var(--color-violet)" fillOpacity={0.22} stroke="var(--color-violet)" strokeWidth={2.5} strokeLinejoin="round" />
+      <polygon points={valuePoly} fill="var(--color-accent)" fillOpacity={0.22} stroke="var(--color-accent)" strokeWidth={2.5} strokeLinejoin="round" />
       {/* value dots + labels */}
       {data.map((d, i) => {
         const [x, y] = pt(i, (Math.max(6, d.percent) / 100) * R);
         const [lx, ly] = pt(i, R + 22);
         return (
           <g key={d.key}>
-            <circle cx={x} cy={y} r={4.5} fill={d.color} stroke="#fff" strokeWidth={1.5} />
+            <circle cx={x} cy={y} r={4.5} fill="var(--color-accent)" stroke="#fff" strokeWidth={1.5} />
             <text
               x={lx}
               y={ly}

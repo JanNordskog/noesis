@@ -14,7 +14,7 @@ export function Header() {
               <a
                 key={n.href}
                 href={`/da${n.href}`}
-                className="rounded-full px-3.5 py-2 text-sm font-medium text-ink-soft transition-colors hover:bg-paper-deep hover:text-ink"
+                className="px-3 py-2 text-sm font-medium text-ink-soft hover:text-ink hover:underline"
               >
                 {n.label}
               </a>

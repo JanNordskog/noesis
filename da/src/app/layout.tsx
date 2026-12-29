@@ -1,21 +1,14 @@
 import type { Metadata } from "next";
-import { Fraunces, Plus_Jakarta_Sans } from "next/font/google";
+import { Schibsted_Grotesk } from "next/font/google";
 import "./globals.css";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { VisitCounter } from "@/components/VisitCounter";
 import { site, SITE_URL } from "@/lib/site";
 
-const fraunces = Fraunces({
-  variable: "--font-fraunces",
-  subsets: ["latin"],
-  display: "swap",
-  axes: ["opsz"],
-});
-
-const jakarta = Plus_Jakarta_Sans({
-  variable: "--font-jakarta",
-  subsets: ["latin"],
+const schibsted = Schibsted_Grotesk({
+  variable: "--font-schibsted",
+  subsets: ["latin", "latin-ext"],
   display: "swap",
 });
 
@@ -38,10 +31,10 @@ export default function RootLayout({
   return (
     <html
       lang="da"
-      className={`${fraunces.variable} ${jakarta.variable} h-full antialiased`}
+      className={`${schibsted.variable} h-full antialiased`}
     >
-      <body className="grain relative min-h-full">
-        <div className="relative z-10 flex min-h-screen flex-col">
+      <body className="min-h-full">
+        <div className="flex min-h-screen flex-col">
           <Header />
           <main className="flex-1">{children}</main>
           <Footer />

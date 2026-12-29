@@ -33,15 +33,15 @@ function Tile({
   if (missing) {
     return (
       <div
-        className={`${size} grid place-items-center rounded-xl border-2 border-dashed border-violet bg-violet/5`}
+        className={`${size} grid place-items-center rounded-lg border border-line bg-accent/5`}
       >
-        <span className="font-display text-2xl font-bold text-violet">?</span>
+        <span className="font-display text-2xl font-bold text-accent">?</span>
       </div>
     );
   }
   return (
     <div
-      className={`${size} grid place-items-center rounded-xl border-2 border-line bg-white p-1.5`}
+      className={`${size} grid place-items-center rounded-lg border border-line bg-white p-1.5`}
     >
       <Glyph spec={spec} />
     </div>

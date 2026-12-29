@@ -8,7 +8,7 @@ export const site = {
   domain: new URL(SITE_URL).hostname,
   url: SITE_URL,
   locale: "nb_NO",
-  tagline: "Den gratis IQ-testen som faktisk er gratis.",
+  tagline: "Gratis IQ-test på nett.",
   description:
     "Gratis IQ-test på norsk med resultat med en gang. 30 oppgaver, estimert IQ og svar med forklaring. Ingen e-post, ingen betaling, ingen registrering.",
   questionCount: 30,

@@ -9,13 +9,8 @@ import { site } from "@/lib/site";
 import { track } from "@/lib/track";
 import type { Option, Question } from "@/lib/types";
 import { Button } from "@/components/ui/Button";
-import { ConstellationMind } from "@/components/brand/illustrations";
 import {
-  ArrowRightIcon,
   ClockIcon,
-  FreeIcon,
-  ShieldIcon,
-  SparkIcon,
 } from "@/components/brand/icons";
 import { Glyph } from "./Glyph";
 import { Stem } from "./Stem";
@@ -168,51 +163,36 @@ export function TestRunner({ kind = "full", children }: { kind?: keyof typeof TE
 
 function Intro({ onStart, quick }: { onStart: () => void; quick: boolean }) {
   const facts = [
-    { icon: ClockIcon, label: quick ? "Ca. 5 minutter" : `${site.timeLimitMinutes} minutter`, sub: quick ? `Du har ${QUICK_MINUTES} minutter` : "Blød tidsgrænse" },
-    { icon: SparkIcon, label: `${quick ? QUICK_QUESTIONS.length : site.questionCount} opgaver`, sub: "5 typer ræsonnement" },
-    { icon: FreeIcon, label: "100 % gratis", sub: "Fuldt resultat, ingen e-mail" },
-    { icon: ShieldIcon, label: "Privat", sub: "Svarene bliver på din enhed" },
+    { label: quick ? "Ca. 5 minutter" : `${site.timeLimitMinutes} minutter`, sub: quick ? `Du har ${QUICK_MINUTES} minutter` : "Uret vises undervejs" },
+    { label: `${quick ? QUICK_QUESTIONS.length : site.questionCount} opgaver`, sub: "5 typer ræsonnement" },
+    { label: "100 % gratis", sub: "Fuldt resultat, ingen e-mail" },
+    { label: "Privat", sub: "Svarene bliver på din enhed" },
   ];
   return (
-    <div className="grid items-center gap-10 md:grid-cols-[1.1fr_0.9fr]">
-      <div className="animate-rise">
-        <span className="inline-flex items-center gap-2 rounded-full border-2 border-ink bg-gold px-3 py-1 text-xs font-bold uppercase tracking-wide">
-          {quick ? "Kort IQ-test" : "Gratis IQ-test"}
-        </span>
-        <h1 className="mt-4 font-display text-4xl font-black leading-[1.05] sm:text-5xl">
-          {quick ? "Test din IQ på 5 minutter" : "Klar til at finde dit tal?"}
+    <div>
+      <div>
+        <h1 className="mt-4 font-display text-4xl font-bold leading-[1.05] sm:text-5xl">
+          {quick ? "Test din IQ på 5 minutter" : "Tag IQ-testen med 30 opgaver"}
         </h1>
         <p className="mt-4 max-w-md text-lg leading-relaxed text-ink-soft">
-          {quick ? QUICK_QUESTIONS.length : site.questionCount} kulturneutrale opgaver af fem typer. Arbejd hurtigt, men præcist – opgaverne bliver sværere undervejs. Du får et fuldt overblik i samme øjeblik, du er færdig.
+          {quick ? QUICK_QUESTIONS.length : site.questionCount} kulturneutrale opgaver af fem typer. Opgaverne bliver sværere undervejs, og du ser resultatet, når du afleverer.
         </p>
-        <div className="mt-6 grid grid-cols-2 gap-3">
+        <ul className="mt-6 max-w-md divide-y divide-line border-y border-line">
           {facts.map((f) => (
-            <div
-              key={f.label}
-              className="flex items-center gap-3 rounded-2xl border-2 border-line bg-white p-3"
-            >
-              <span className="grid h-10 w-10 place-items-center rounded-xl bg-violet/10 text-violet">
-                <f.icon className="h-5 w-5" />
-              </span>
-              <div>
-                <div className="text-sm font-bold leading-tight">{f.label}</div>
-                <div className="text-xs text-ink-soft">{f.sub}</div>
-              </div>
-            </div>
+            <li key={f.label} className="flex justify-between gap-6 py-2.5">
+              <span className="font-semibold">{f.label}</span>
+              <span className="text-right text-ink-soft">{f.sub}</span>
+            </li>
           ))}
-        </div>
+        </ul>
         <div className="mt-7">
           <Button size="lg" onClick={onStart}>
             Start testen
-            <ArrowRightIcon className="h-5 w-5" />
           </Button>
           <p className="mt-3 text-xs text-ink-soft">
-            Ingen konto, intet kort, ingen hage. Dine svar beregnes her i din browser.
+            Resultatet beregnes i din browser.
           </p>
         </div>
-      </div>
-      <div className="hidden md:block">
-        <ConstellationMind className="h-auto w-full max-w-md" />
       </div>
     </div>
   );
@@ -318,7 +298,7 @@ function Runner({
           </span>
         </div>
         <div
-          className={`inline-flex items-center gap-1.5 rounded-full border-2 px-3 py-1 text-sm font-bold tabular-nums ${lowTime ? "border-coral bg-coral/10 text-coral" : "border-line bg-white text-ink"}`}
+          className={`inline-flex items-center gap-1.5 rounded-md border px-3 py-1 text-sm font-bold tabular-nums ${lowTime ? "border-bad bg-bad/10 text-bad" : "border-line bg-white text-ink"}`}
           aria-label={`Tid tilbage ${mm} minutter ${Number(ss)} sekunder`}
         >
           <ClockIcon className="h-4 w-4" />
@@ -327,24 +307,18 @@ function Runner({
       </div>
       <div className="mt-3 h-2 w-full overflow-hidden rounded-full bg-paper-deep">
         <div
-          className="h-full rounded-full bg-violet transition-all duration-300"
+          className="h-full rounded-full bg-accent transition-all duration-300"
           style={{ width: `${progress}%` }}
         />
       </div>
 
       {/* Card */}
-      <div className="mt-6 animate-rise rounded-[var(--radius-card)] border-2 border-ink bg-white p-6 shadow-[var(--shadow-pop)] sm:p-8">
-        <div className="flex items-center gap-2">
-          <span
-            className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold text-white"
-            style={{ background: cat.color }}
-          >
-            {cat.label}
-          </span>
-          <span className="text-xs font-semibold text-ink-soft">
+      <div className="mt-6 rounded-lg border border-line bg-white p-6 sm:p-8">
+        <p className="text-sm text-ink-soft">
+          {cat.label}. 
             Sværhedsgrad {q.difficulty}/3
-          </span>
-        </div>
+          
+        </p>
 
         <h2
           ref={headingRef}
@@ -379,7 +353,6 @@ function Runner({
         <div className="text-xs text-ink-soft">{answeredCount} besvaret</div>
         <Button onClick={next}>
           {isLast ? "Se mit resultat" : "Næste"}
-          <ArrowRightIcon className="h-4 w-4" />
         </Button>
       </div>
 
@@ -394,14 +367,12 @@ function Runner({
               onClick={() => setCurrent(i)}
               aria-label={`Gå til opgave ${i + 1}`}
               aria-current={here ? "step" : undefined}
-              className={`h-3 w-3 rounded-full border transition-all ${
-                here
-                  ? "scale-125 border-ink bg-violet"
-                  : done
-                    ? "border-mint bg-mint"
-                    : "border-line bg-white"
-              }`}
-            />
+              className={`h-9 w-9 rounded border text-sm tabular-nums ${
+                here ? "border-2 border-ink font-bold" : "border-line"
+              } ${done ? "bg-accent/15 text-ink" : "bg-white text-ink-soft"}`}
+            >
+              {i + 1}
+            </button>
           );
         })}
       </div>
@@ -478,15 +449,15 @@ function OptionButton({
       onClick={() => onSelect(index)}
       aria-pressed={selected}
       aria-label={label}
-      className={`group relative flex items-center gap-3 rounded-2xl border-2 p-3 text-left transition-all ${
+      className={`group relative flex items-center gap-3 rounded-lg border-2 p-3 text-left transition-all ${
         selected
-          ? "border-violet bg-violet/5 ring-2 ring-violet/30"
+          ? "border-accent bg-accent/5 ring-2 ring-accent/30"
           : "border-line bg-white hover:border-ink"
       } ${option.kind === "glyph" ? "flex-col justify-center" : ""}`}
     >
       <span
         className={`grid h-7 w-7 shrink-0 place-items-center rounded-full border-2 text-xs font-bold ${
-          selected ? "border-violet bg-violet text-white" : "border-line text-ink-soft"
+          selected ? "border-accent bg-accent text-white" : "border-line text-ink-soft"
         }`}
       >
         {letter}

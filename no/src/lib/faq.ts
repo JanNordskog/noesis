@@ -5,8 +5,8 @@ export interface Faq {
 
 export const FAQS: Faq[] = [
   {
-    q: "Er denne IQ-testen virkelig gratis?",
-    a: "Ja — helt gratis. Du får den fullstendige estimerte IQ-en din og en oversikt per kategori i det øyeblikket du er ferdig. Det finnes ingen registrering, ingen e-postsperre og ingen betaling på noe tidspunkt. Mange «gratis» IQ-sider lar deg ta en lang test og krever så 200 kroner for å se resultatet ditt — det gjør vi aldri.",
+    q: "Er IQ-testen gratis?",
+    a: "Ja. Du ser den estimerte IQ-en og resultatet per kategori når du leverer. Vi tar ikke betalt, og du trenger ikke registrere deg eller oppgi e-post.",
   },
   {
     q: "Får jeg svar og forklaring på oppgavene?",
@@ -22,7 +22,7 @@ export const FAQS: Faq[] = [
   },
   {
     q: "Hvor nøyaktig er en IQ-test på nett?",
-    a: "En screeningtest på nett som denne gir et rimelig estimat, men den erstatter ikke en klinisk gjennomført, individuelt normert test (som WAIS) utført av en psykolog. Se på poengsummen din som et morsomt og nyttig øyeblikksbilde med en reell feilmargin — ikke en diagnose.",
+    a: "En screeningtest på nett som denne gir et rimelig estimat, men den erstatter ikke en klinisk gjennomført, individuelt normert test (som WAIS) utført av en psykolog. Resultatet har en feilmargin og er ikke en diagnose.",
   },
   {
     q: "Hva er forskjellen på IQ-testen og EQ-, SQ-, AQ-, MQ-, PQ- og TQ-testene?",
@@ -38,7 +38,7 @@ export const FAQS: Faq[] = [
   },
   {
     q: "Hva er en god IQ-skår?",
-    a: "Skårer fra 90 til 110 regnes som gjennomsnittlige — det er der de fleste havner. 110–119 er over gjennomsnittet, 120–129 er betydelig over, og 130+ er de øverste ~2 % som brukes som grense av foreninger som Mensa. Husk at de aller fleste skårer i gjennomsnittsområdet, og det er helt normalt.",
+    a: "Skårer fra 90 til 110 regnes som gjennomsnittlige. 110–119 er over gjennomsnittet, 120–129 er betydelig over, og 130+ er de øverste ~2 % som brukes som grense av foreninger som Mensa. Omtrent halvparten av alle skårer mellom 90 og 110.",
   },
   {
     q: "Kan jeg ta testen på nytt?",

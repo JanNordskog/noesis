@@ -8,7 +8,6 @@ export type Answers = Record<string, number | null>;
 export interface CategoryScore {
   key: Category;
   label: string;
-  color: string;
   correct: number;
   total: number;
   percent: number; // 0..100
@@ -32,7 +31,7 @@ function band(iq: number): { label: string; blurb: string } {
     return {
       label: "Svært høy",
       blurb:
-        "Dette er de øverste ~2 % — grensen mange høy-IQ-foreninger bruker. Eksepsjonell mønstergjenkjenning under tidspress.",
+        "Dette er de øverste 2 %. Mange høy-IQ-foreninger bruker denne grensen.",
     };
   if (iq >= 120)
     return {
@@ -44,24 +43,24 @@ function band(iq: number): { label: string; blurb: string } {
     return {
       label: "Over gjennomsnittet",
       blurb:
-        "Over det typiske nivået — sterk og jevn resonnering på tvers av kategoriene.",
+        "Over det de fleste får.",
     };
   if (iq >= 90)
     return {
       label: "Gjennomsnittlig",
       blurb:
-        "Akkurat rundt sentrum av befolkningen (de fleste skårer 85–115). Et solid og balansert resultat.",
+        "Akkurat rundt sentrum av befolkningen (de fleste skårer 85–115).",
     };
   if (iq >= 80)
     return {
       label: "Under gjennomsnittet",
       blurb:
-        "Litt under midtpunktet. Tidspress og noen vanskelige oppgaver med flere regler kan trekke dette ned — prøv igjen i ro og mak.",
+        "Litt under midtpunktet. Tidspress og noen vanskelige oppgaver med flere regler kan trekke resultatet ned.",
     };
   return {
     label: "Lavt",
     blurb:
-      "Under det typiske nivået på akkurat denne testen. Husk at én test på tid er et tilfeldig øyeblikksbilde, ikke en dom.",
+      "Under det de fleste får. Én enkelt test på tid kan slå feil, så ta gjerne testen på nytt en annen dag.",
   };
 }
 
@@ -165,7 +164,6 @@ export function scoreTest(answers: Answers, scale: Scale = FULL_SCALE): ScoreRes
     return {
       key: c.key,
       label: c.label,
-      color: c.color,
       correct: cc,
       total,
       percent: Math.round((cc / total) * 100),

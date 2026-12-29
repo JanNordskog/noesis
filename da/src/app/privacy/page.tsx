@@ -4,7 +4,7 @@ import { site } from "@/lib/site";
 import { JsonLd, breadcrumbLd } from "@/components/seo/JsonLd";
 
 export const metadata: Metadata = pageMeta({
-  title: "Privatliv – dine svar forlader aldrig din enhed",
+  title: "Privatliv: dine svar forlader aldrig din enhed",
   description:
     "Noēsis' IQ-test er privat fra bunden: ingen konto, ingen e-mail, og dine svar beregnes helt i din browser. Læs vores privatlivspolitik i klart sprog.",
   path: "/privacy",
@@ -19,10 +19,7 @@ export default function Privacy() {
           { name: "Privatliv", path: "/privacy" },
         ])}
       />
-      <p className="font-display text-sm font-bold uppercase tracking-[0.18em] text-violet">
-        Privatliv
-      </p>
-      <h1 className="mt-2 font-display text-4xl font-black sm:text-5xl">
+      <h1 className="mt-2 font-display text-4xl font-bold sm:text-5xl">
         Privat fra bunden
       </h1>
       <p className="mt-4 text-lg text-ink-soft">
@@ -65,7 +62,7 @@ export default function Privacy() {
           <h2>Kontakt</h2>
           <p className="mt-2">
             Spørgsmål om privatliv? Send en e-mail til{" "}
-            <a href="mailto:hei@norprog.no" className="font-semibold text-violet underline">
+            <a href="mailto:hei@norprog.no" className="font-semibold text-accent underline">
               hei@norprog.no
             </a>
             .

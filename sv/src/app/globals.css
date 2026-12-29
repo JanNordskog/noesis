@@ -4,26 +4,23 @@
    Noēsis design tokens
 ---------------------------------------------------------------------------- */
 @theme {
-  --color-paper: #fbf8f1;
-  --color-paper-deep: #f3ecdf;
-  --color-ink: #171327;
-  --color-ink-soft: #494264;
-  --color-violet: #6c4df0;
-  --color-violet-deep: #4a2fce;
-  --color-grape: #241a52;
+  --color-paper: #ffffff;
+  --color-paper-deep: #f3f4f6;
+  --color-ink: #16181d;
+  --color-ink-soft: #4b505b;
+  --color-line: #d5d8de;
+  --color-accent: #1746a2;
+  --color-good: #1b7345;
+  --color-bad: #b3261e;
+
+  /* Only for figures inside questions, where the colour is part of the rule. */
+  --color-violet: #2f6fde;
   --color-coral: #ff7a59;
   --color-mint: #16b8a6;
   --color-gold: #ffc24b;
-  --color-line: #e4dccb;
 
-  --font-display: var(--font-fraunces), Georgia, serif;
-  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
-
-  --shadow-pop: 6px 6px 0 0 var(--color-ink);
-  --shadow-pop-sm: 4px 4px 0 0 var(--color-ink);
-  --shadow-soft: 0 18px 50px -18px rgba(36, 26, 82, 0.35);
-
-  --radius-card: 22px;
+  --font-sans: var(--font-schibsted), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-sans);
 }
 
 /* ----------------------------------------------------------------------------
@@ -46,20 +43,8 @@ body {
 }
 
 ::selection {
-  background: var(--color-violet);
+  background: var(--color-accent);
   color: #fff;
-}
-
-/* Subtle paper grain layered behind everything */
-.grain::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  opacity: 0.5;
-  mix-blend-mode: multiply;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.06'/%3E%3C/svg%3E");
 }
 
 /* ----------------------------------------------------------------------------
@@ -72,35 +57,6 @@ body {
   padding-inline: 1.25rem;
 }
 
-.font-display {
-  font-family: var(--font-display);
-  font-optical-sizing: auto;
-}
-
-/* Animated underline mark used under headlines */
-.ink-underline {
-  background-image: linear-gradient(transparent 60%, var(--color-gold) 60%);
-  background-size: 100% 100%;
-}
-
-@keyframes float-y {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-10px); }
-}
-.animate-float { animation: float-y 6s ease-in-out infinite; }
-
-@keyframes spin-slow {
-  to { transform: rotate(360deg); }
-}
-.animate-spin-slow { animation: spin-slow 26s linear infinite; }
-
-@keyframes rise {
-  from { opacity: 0; transform: translateY(14px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-.animate-rise { animation: rise 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
-
 @media (prefers-reduced-motion: reduce) {
-  .animate-float, .animate-spin-slow, .animate-rise { animation: none; }
   html { scroll-behavior: auto; }
 }

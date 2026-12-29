@@ -7,7 +7,7 @@
 export type ThemeColor = "ink" | "violet" | "coral" | "mint" | "gold";
 
 const COLORS: Record<ThemeColor, string> = {
-  ink: "var(--color-grape)",
+  ink: "var(--color-ink)",
   violet: "var(--color-violet)",
   coral: "var(--color-coral)",
   mint: "var(--color-mint)",

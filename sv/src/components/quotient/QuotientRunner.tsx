@@ -15,8 +15,7 @@ import {
 import { site } from "@/lib/site";
 import { track } from "@/lib/track";
 import { Button, ButtonLink } from "@/components/ui/Button";
-import { QuotientArt } from "./QuotientArt";
-import { ArrowRightIcon, RestartIcon, ShareIcon } from "@/components/brand/icons";
+import { RestartIcon, ShareIcon } from "@/components/brand/icons";
 
 type Phase = "intro" | "running" | "done";
 
@@ -108,19 +107,12 @@ export function QuotientRunner({ quotientKey, children }: { quotientKey: Quotien
 
   return (
     <>
-      <div className="animate-rise">
-        <span className="inline-flex items-center gap-2 rounded-full border-2 border-ink bg-gold px-3 py-1 text-xs font-bold uppercase tracking-wide">
-          {quotient.code} · {TEXT.badge}
-        </span>
-        <h1 className="mt-4 font-display text-4xl font-black leading-[1.05] sm:text-5xl">{quotient.h1}</h1>
+      <div className="">
+        <h1 className="mt-4 font-display text-4xl font-bold leading-[1.05] sm:text-5xl">{quotient.h1}</h1>
         <p className="mt-4 text-lg leading-relaxed text-ink-soft">{quotient.intro}</p>
-        <QuotientArt
-          quotientKey={quotientKey}
-          className="mt-6 h-52 rounded-[var(--radius-card)] border-2 border-ink p-4 shadow-[var(--shadow-pop-sm)] sm:h-64"
-        />
-        <ul className="mt-5 flex flex-wrap gap-2 text-sm font-semibold">
+        <ul className="mt-5 list-disc space-y-1 pl-5">
           {[TEXT.statementCount, TEXT.duration, TEXT.noTimeLimit, TEXT.private].map((fact) => (
-            <li key={fact} className="rounded-full border-2 border-line bg-white px-3 py-1">
+            <li key={fact}>
               {fact}
             </li>
           ))}
@@ -128,7 +120,6 @@ export function QuotientRunner({ quotientKey, children }: { quotientKey: Quotien
         <Notes caution={quotient.caution} />
         <Button size="lg" onClick={start} className="mt-6">
           {TEXT.start}
-          <ArrowRightIcon className="h-5 w-5" />
         </Button>
       </div>
       {children}
@@ -138,7 +129,7 @@ export function QuotientRunner({ quotientKey, children }: { quotientKey: Quotien
 
 function Notes({ caution }: { caution?: string }) {
   return (
-    <div className="mt-6 space-y-2 rounded-[var(--radius-card)] border-2 border-line bg-paper-deep/60 p-5 text-sm leading-relaxed text-ink-soft">
+    <div className="mt-6 space-y-2 border-l-2 border-line pl-4 text-sm leading-relaxed text-ink-soft">
       <p>{TEXT.honesty}</p>
       {caution && <p className="font-semibold text-ink">{caution}</p>}
     </div>
@@ -203,12 +194,12 @@ function Running({
       </p>
       <div className="mt-3 h-2 w-full overflow-hidden rounded-full bg-paper-deep" aria-hidden="true">
         <div
-          className="h-full rounded-full bg-violet transition-all duration-300"
+          className="h-full rounded-full bg-accent transition-all duration-300"
           style={{ width: `${((current + 1) / total) * 100}%` }}
         />
       </div>
 
-      <div className="mt-6 rounded-[var(--radius-card)] border-2 border-ink bg-white p-6 shadow-[var(--shadow-pop)] sm:p-8">
+      <div className="mt-6 rounded-lg border border-line bg-white p-6 sm:p-8">
         <p id="quotient-question" className="text-sm text-ink-soft">{TEXT.question}</p>
         <h2
           id="quotient-statement"
@@ -225,8 +216,8 @@ function Running({
             return (
               <label
                 key={label}
-                className={`flex cursor-pointer items-center gap-3 rounded-2xl border-2 p-3 transition-all has-[:focus-visible]:ring-4 has-[:focus-visible]:ring-violet/30 ${
-                  selected ? "border-violet bg-violet/5" : "border-line bg-white hover:border-ink"
+                className={`flex cursor-pointer items-center gap-3 rounded-lg border-2 p-3 transition-all has-[:focus-visible]:ring-4 has-[:focus-visible]:ring-accent/30 ${
+                  selected ? "border-accent bg-accent/5" : "border-line bg-white hover:border-ink"
                 }`}
               >
                 <input
@@ -235,7 +226,7 @@ function Running({
                   value={i + 1}
                   checked={selected}
                   onChange={() => onSelect(i + 1)}
-                  className="h-5 w-5 shrink-0 accent-violet"
+                  className="h-5 w-5 shrink-0 accent-accent"
                 />
                 <span className="font-medium">{label}</span>
                 <span className="ml-auto text-xs font-bold text-ink-soft" aria-hidden="true">
@@ -253,7 +244,6 @@ function Running({
         </Button>
         <Button type="submit" disabled={value === undefined}>
           {current === total - 1 ? TEXT.finish : TEXT.next}
-          <ArrowRightIcon className="h-4 w-4" />
         </Button>
       </div>
       <p className="mt-4 hidden text-center text-xs text-ink-soft/80 sm:block">{TEXT.keyboardHint}</p>
@@ -304,21 +294,20 @@ function Result({
   };
 
   return (
-    <div className="animate-rise">
-      <div className="rounded-[var(--radius-card)] border-2 border-ink bg-white p-7 shadow-[var(--shadow-pop)] md:p-10">
-        <QuotientArt quotientKey={quotientKey} className="mb-6 h-36 rounded-2xl p-3 sm:float-right sm:mb-2 sm:ml-6 sm:h-40 sm:w-56" />
+    <div className="">
+      <div className="rounded-lg border border-line bg-white p-7 md:p-10">
         <h1
           ref={headingRef}
           tabIndex={-1}
-          className="font-display text-sm font-semibold uppercase tracking-[0.2em] text-ink-soft outline-none"
+          className="font-display text-sm font-semibold text-ink-soft outline-none"
         >
           {TEXT.resultTitle(quotient.code)}
         </h1>
         <p className="mt-2 flex flex-wrap items-baseline gap-x-3">
-          <span className="font-display text-7xl font-black leading-none text-violet">{TEXT.percent(score.percent)}</span>
+          <span className="font-display text-7xl font-bold leading-none text-accent">{TEXT.percent(score.percent)}</span>
           <span className="text-sm text-ink-soft">{TEXT.resultMeaning}</span>
         </p>
-        <p className="mt-4 inline-block rounded-full bg-grape px-4 py-1.5 text-sm font-semibold text-paper">
+        <p className="mt-4 text-lg font-semibold">
           {band.label}
         </p>
         <p className="mt-3 leading-relaxed text-ink-soft">{band.text}</p>
@@ -332,13 +321,13 @@ function Result({
                 <span className="text-ink-soft">{TEXT.percent(score.facets[i])}</span>
               </div>
               <div className="mt-1.5 h-2.5 w-full overflow-hidden rounded-full bg-paper-deep" aria-hidden="true">
-                <div className="h-full rounded-full bg-violet" style={{ width: `${score.facets[i]}%` }} />
+                <div className="h-full rounded-full bg-accent" style={{ width: `${score.facets[i]}%` }} />
               </div>
             </li>
           ))}
         </ul>
 
-        <div className="mt-8 rounded-2xl border-2 border-violet bg-violet/5 p-5">
+        <div className="mt-8 border-t border-line pt-6">
           <h2 className="font-display text-lg font-bold">{even ? TEXT.tipTitleEven : TEXT.tipTitle(lowest.name)}</h2>
           <p className="mt-1.5 text-sm leading-relaxed text-ink-soft">{lowest.tip}</p>
         </div>
@@ -360,7 +349,7 @@ function Result({
 
       <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
         <ButtonLink href={pathFor(nextKey)}>
-          {TEXT.nextAssessment(QUOTIENTS[nextKey].code)} <ArrowRightIcon className="h-4 w-4" />
+          {TEXT.nextAssessment(QUOTIENTS[nextKey].code)}
         </ButtonLink>
         <ButtonLink href="/test" variant="secondary">
           {TEXT.iqTest}

@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ButtonLink } from "@/components/ui/Button";
-import { ArrowRightIcon } from "@/components/brand/icons";
 import { JsonLd, breadcrumbLd, organizationLd } from "@/components/seo/JsonLd";
 import { pageMeta } from "@/lib/meta";
 
@@ -23,16 +22,13 @@ export default function About() {
           { name: "Om Noēsis", path: "/om" },
         ])}
       />
-      <p className="font-display text-sm font-bold uppercase tracking-[0.18em] text-violet">
-        Om Noēsis
-      </p>
-      <h1 className="mt-2 font-display text-4xl font-black sm:text-5xl">Hvem står bak Noēsis?</h1>
+      <h1 className="mt-2 font-display text-4xl font-bold sm:text-5xl">Hvem står bak Noēsis?</h1>
       <p className="mt-4 text-lg leading-relaxed text-ink-soft">
-            Noēsis er laget av <a href="https://norprog.no" className="font-semibold text-violet underline">Norprog</a>, et norsk webbyrå. Vi lagde testen fordi mange «gratis»
+            Noēsis er laget av <a href="https://norprog.no" className="font-semibold text-accent underline">Norprog</a>, et norsk webbyrå. Vi lagde testen fordi mange «gratis»
             IQ-tester først ber om betaling når du vil se resultatet.
       </p>
 
-      <div className="mt-10 space-y-8 leading-relaxed text-ink-soft [&_a]:font-semibold [&_a]:text-violet [&_a]:underline [&_h2]:font-display [&_h2]:text-2xl [&_h2]:font-bold [&_h2]:text-ink [&_p]:mt-3">
+      <div className="mt-10 space-y-8 leading-relaxed text-ink-soft [&_a]:font-semibold [&_a]:text-accent [&_a]:underline [&_h2]:font-display [&_h2]:text-2xl [&_h2]:font-bold [&_h2]:text-ink [&_p]:mt-3">
         <div>
           <h2>Slik er testene laget</h2>
           <p>
@@ -44,7 +40,7 @@ export default function About() {
         <div>
           <h2>Hva testene ikke er</h2>
           <p>
-            IQ-testen er et anslag for nysgjerrige, ikke en klinisk test. Testene for EQ, SQ, AQ,
+            IQ-testen er et anslag og ikke en klinisk test. Testene for EQ, SQ, AQ,
             MQ, PQ og TQ er egenvurderinger, ikke utprøvde psykologiske tester. Trenger du en
             utredning, må du til en psykolog.
           </p>
@@ -68,7 +64,7 @@ export default function About() {
 
       <div className="mt-10">
         <ButtonLink href="/test" size="lg">
-          Ta den gratis IQ-testen <ArrowRightIcon className="h-5 w-5" />
+          Ta den gratis IQ-testen
         </ButtonLink>
       </div>
     </section>

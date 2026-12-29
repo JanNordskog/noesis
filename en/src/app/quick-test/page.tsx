@@ -39,8 +39,8 @@ export default function QuickTestPage() {
             <div>
               <h2>Quick or full test?</h2>
               <p>
-                Pick the quick test if you are curious and have five minutes. Take{" "}
-                <Link href="/test" className="font-semibold text-violet underline">
+                Pick the quick test if you only have five minutes. Take{" "}
+                <Link href="/test" className="font-semibold text-accent underline">
                   the full test with 30 questions
                 </Link>{" "}
                 for a more reliable number and a result in each category. The
@@ -51,7 +51,7 @@ export default function QuickTestPage() {
               <h2>What does the score mean?</h2>
               <p>
                 The average is 100, and about two in three people score between 85 and 115.{" "}
-                <Link href="/iq-scale" className="font-semibold text-violet underline">
+                <Link href="/iq-scale" className="font-semibold text-accent underline">
                   See the full IQ scale
                 </Link>
                 .

@@ -33,7 +33,7 @@ export function QuotientProfile() {
           const done = percents[i] !== undefined && percents[i] !== "";
           return (
             <li key={key}>
-              <Link href={pathFor(key)} className="block rounded-2xl border-2 border-line bg-white p-4 hover:border-ink">
+              <Link href={pathFor(key)} className="block rounded-lg border border-line bg-white p-4 hover:border-ink">
                 <span className="flex items-center justify-between gap-3 text-sm font-semibold">
                   <span>
                     {QUOTIENTS[key].code}: {QUOTIENTS[key].name}
@@ -43,9 +43,9 @@ export function QuotientProfile() {
                   </span>
                 </span>
                 <span className="mt-2 block h-2.5 w-full overflow-hidden rounded-full bg-paper-deep" aria-hidden="true">
-                  <span className="block h-full rounded-full bg-violet" style={{ width: `${done ? percents[i] : 0}%` }} />
+                  <span className="block h-full rounded-full bg-accent" style={{ width: `${done ? percents[i] : 0}%` }} />
                 </span>
-                <span className="mt-2 block text-sm font-semibold text-violet underline">
+                <span className="mt-2 block text-sm font-semibold text-accent underline">
                   {done ? TEXT.profileAgain : TEXT.profileStart}
                 </span>
               </Link>
@@ -53,7 +53,7 @@ export function QuotientProfile() {
           );
         })}
       </ul>
-      <Link href="/test" className="mt-6 block rounded-[var(--radius-card)] border-2 border-ink bg-gold/30 p-5">
+      <Link href="/test" className="mt-6 block rounded-lg border border-line bg-paper-deep p-5">
         <span className="block font-display text-lg font-bold">{TEXT.profileIqTitle}</span>
         <span className="mt-1 block text-sm text-ink-soft">{TEXT.profileIqText}</span>
         <span className="mt-2 block text-sm font-semibold underline">{TEXT.iqTest}</span>

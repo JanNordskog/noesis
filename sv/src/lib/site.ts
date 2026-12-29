@@ -8,7 +8,7 @@ export const site = {
   domain: SITE_URL.replace("https://", ""),
   url: SITE_URL,
   locale: "sv_SE",
-  tagline: "IQ-testet som faktiskt är gratis.",
+  tagline: "Gratis IQ-test på nätet.",
   description:
     "Gratis IQ-test på svenska: 30 uppgifter på cirka 30 minuter. Uppskattat IQ och svar med förklaring direkt. Ingen registrering eller betalning.",
   questionCount: 30,

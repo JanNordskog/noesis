@@ -89,7 +89,7 @@ export const QUESTIONS: Question[] = [
     options: glyphOpts([arrow(0), arrow(45), arrow(180), arrow(270)]),
     answer: 0,
     explanation:
-      "Läst från vänster till höger och uppifrån och ner roterar pilen 45° medurs för varje steg. Efter 315° är nästa 360° – den pekar åt höger igen.",
+      "Läst från vänster till höger och uppifrån och ner roterar pilen 45° medurs för varje steg. Efter 315° är nästa 360°, så den pekar åt höger igen.",
   },
   {
     id: "m4",
@@ -129,7 +129,7 @@ export const QUESTIONS: Question[] = [
     ]),
     answer: 0,
     explanation:
-      "Tre regler gäller samtidigt: antalet sidor ökar per rad (3→4→5), färgen ändras per kolumn (violett, korall, mint) och bara den tredje kolumnen är fylld. Svaret är en fylld mintgrön femhörning.",
+      "Tre regler gäller samtidigt: antalet sidor ökar per rad (3→4→5), färgen ändras per kolumn (blå, korall, mint) och bara den tredje kolumnen är fylld. Svaret är en fylld mintgrön femhörning.",
   },
   {
     id: "m6",
@@ -178,7 +178,7 @@ export const QUESTIONS: Question[] = [
     prompt: "Vilket tal kommer härnäst? 1, 1, 2, 3, 5, 8, …",
     options: textOpts(["11", "12", "13", "15"]),
     answer: 2,
-    explanation: "Fibonacci – varje tal är summan av de två föregående: 5 + 8 = 13.",
+    explanation: "Fibonacci: varje tal är summan av de två föregående: 5 + 8 = 13.",
   },
   {
     id: "s4",

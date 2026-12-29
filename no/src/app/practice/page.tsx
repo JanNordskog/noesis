@@ -24,16 +24,12 @@ export default function PracticePage() {
       />
       <div className="mx-auto max-w-3xl">
         <header className="mb-8">
-          <span className="font-display text-sm font-bold uppercase tracking-[0.18em] text-violet">
-            Øvingsmodus
-          </span>
-          <h1 className="mt-2 font-display text-4xl font-black sm:text-5xl">
+          <h1 className="mt-2 font-display text-4xl font-bold sm:text-5xl">
             Øv på IQ-oppgaver
           </h1>
           <p className="mt-4 text-lg leading-relaxed text-ink-soft">
-            Øvingsoppgaver uten tidsgrense, med umiddelbar tilbakemelding,
-            forklaringer og en strategi for hver oppgavetype. Disse oppgavene er{" "}
-            <strong className="text-ink">atskilt fra den ekte testen</strong>, så
+            Øvingsoppgaver uten tidsgrense. Du ser svaret og forklaringen etter hver oppgave, og det er tips til hver oppgavetype. Disse oppgavene er{" "}
+            <strong className="text-ink">andre enn i testen</strong>, så
             å øve her ødelegger ikke poengsummen din.
           </p>
         </header>

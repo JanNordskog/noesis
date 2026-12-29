@@ -5,8 +5,8 @@ export interface Faq {
 
 export const FAQS: Faq[] = [
   {
-    q: "Er denne IQ-test virkelig gratis?",
-    a: "Ja, helt gratis. Du får din fulde anslåede IQ og et overblik pr. kategori i samme øjeblik, du er færdig. Der er ingen tilmelding, intet krav om e-mail og ingen betaling på noget tidspunkt. Mange »gratis« IQ-sider lader dig tage en lang test og kræver så 200 kroner for at vise resultatet – det gør vi aldrig.",
+    q: "Er IQ-testen gratis?",
+    a: "Ja, helt gratis. Du ser din anslåede IQ og resultatet pr. kategori, når du afleverer. Vi tager ikke betaling, og du behøver ikke tilmelde dig eller oplyse e-mail.",
   },
   {
     q: "Får jeg svar og forklaring på opgaverne?",
@@ -22,7 +22,7 @@ export const FAQS: Faq[] = [
   },
   {
     q: "Hvor præcis er en IQ-test på nettet?",
-    a: "En test på nettet som denne giver et rimeligt skøn, men den erstatter ikke en klinisk udført, individuelt normeret test (som WAIS) hos en psykolog. Se dit resultat som et sjovt og nyttigt øjebliksbillede med en reel fejlmargen – ikke en diagnose.",
+    a: "En test på nettet som denne giver et rimeligt skøn, men den erstatter ikke en klinisk udført, individuelt normeret test (som WAIS) hos en psykolog. Resultatet har en fejlmargen og er ikke en diagnose.",
   },
   {
     q: "Hvilke opgaver er med i testen?",
@@ -34,7 +34,7 @@ export const FAQS: Faq[] = [
   },
   {
     q: "Hvad er et godt IQ-resultat?",
-    a: "Resultater fra 90 til 110 regnes for gennemsnitlige – det er der, de fleste ligger. 110–119 er over gennemsnittet, 120–129 er klart over, og 130+ er de øverste ~2 %, som bruges som grænse af foreninger som Mensa. Husk, at langt de fleste ligger omkring gennemsnittet, og det er helt normalt.",
+    a: "Resultater fra 90 til 110 regnes for gennemsnitlige. 110–119 er over gennemsnittet, 120–129 er klart over, og 130+ er de øverste ~2 %, som bruges som grænse af foreninger som Mensa. Cirka halvdelen af alle får mellem 90 og 110.",
   },
   {
     q: "Kan jeg tage testen igen?",

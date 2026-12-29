@@ -1,7 +1,6 @@
 import { pageMeta } from "@/lib/meta";
 import type { Metadata } from "next";
 import { ButtonLink } from "@/components/ui/Button";
-import { ArrowRightIcon } from "@/components/brand/icons";
 import { BellCurve } from "@/components/test/BellCurve";
 import { JsonLd, breadcrumbLd } from "@/components/seo/JsonLd";
 import { site } from "@/lib/site";
@@ -22,20 +21,16 @@ export default function Methodology() {
           { name: "Methodology", path: "/methodology" },
         ])}
       />
-      <p className="font-display text-sm font-bold uppercase tracking-[0.18em] text-violet">
-        Methodology
-      </p>
-      <h1 className="mt-2 font-display text-4xl font-black sm:text-5xl">
+      <h1 className="mt-2 font-display text-4xl font-bold sm:text-5xl">
         How we turn answers into a number
       </h1>
       <p className="mt-4 text-lg text-ink-soft">
-        We&apos;d rather over-explain than over-promise. Here is the full,
-        unglamorous truth about how the score works — and where it doesn&apos;t.
+        This page shows how the score is worked out, and what it cannot tell you.
       </p>
 
       <div className="mt-10 space-y-8 leading-relaxed text-ink-soft [&_h2]:font-display [&_h2]:text-2xl [&_h2]:font-bold [&_h2]:text-ink [&_strong]:text-ink">
         <div>
-          <h2>What an IQ score actually is</h2>
+          <h2>What an IQ score is</h2>
           <p className="mt-3">
             Modern IQ is a <strong>relative</strong> measure. Your raw answers
             mean nothing on their own; what matters is how you compare to
@@ -57,7 +52,7 @@ export default function Methodology() {
               <strong>1. Weighted score.</strong> Each of the {site.questionCount}{" "}
               questions has a difficulty weight (1 = easy, 2 = medium, 3 = hard).
               We add up the weights of the questions you answered correctly and
-              divide by the maximum possible — giving a performance ratio from 0
+              divide by the maximum possible, which gives a performance ratio from 0
               to 1.
             </li>
             <li>
@@ -75,7 +70,7 @@ export default function Methodology() {
               is read straight off the normal distribution.
             </li>
           </ol>
-          <div className="mt-6 rounded-2xl border-2 border-line bg-white p-5">
+          <div className="mt-6 rounded-lg border border-line bg-white p-5">
             <BellCurve iq={122} />
             <p className="mt-1 text-center text-xs text-ink-soft">
               Example: a score of 122 sits well into the upper tail.
@@ -86,7 +81,7 @@ export default function Methodology() {
         <div>
           <h2>Why &ldquo;culture-fair&rdquo; matters</h2>
           <p className="mt-3">
-            Our visual sections — the matrices and spatial puzzles — are designed
+            Our visual sections (the matrices and spatial puzzles) are designed
             in the tradition of <strong>Raven&apos;s Progressive Matrices</strong>.
             They rely on pattern and rule-finding rather than vocabulary or
             schooling, so they travel across languages and backgrounds and get
@@ -98,36 +93,32 @@ export default function Methodology() {
           <h2>Sources</h2>
           <ul className="mt-3 list-disc space-y-1 pl-5">
             <li>
-              <a href="https://dictionary.apa.org/iq" className="font-semibold text-violet underline">
+              <a href="https://dictionary.apa.org/iq" className="font-semibold text-accent underline">
                 APA Dictionary of Psychology: IQ
               </a>
             </li>
             <li>
-              <a href="https://dictionary.apa.org/deviation-iq" className="font-semibold text-violet underline">
+              <a href="https://dictionary.apa.org/deviation-iq" className="font-semibold text-accent underline">
                 APA Dictionary of Psychology: deviation IQ
               </a>
             </li>
           </ul>
         </div>
 
-        <div id="disclaimer" className="scroll-mt-24 rounded-[var(--radius-card)] border-2 border-coral bg-coral/10 p-6">
-          <h2>The honest limits</h2>
+        <div id="disclaimer" className="scroll-mt-24 rounded-lg border border-line bg-paper-deep p-6">
+          <h2>Limits</h2>
           <p className="mt-3">
-            This is a <strong>free screening test for curiosity and self-insight</strong>,
+            This is a <strong>free online test</strong>,
             not a clinical instrument. A real diagnostic IQ assessment (like the
             WAIS) is administered one-to-one by a trained psychologist and normed
-            on thousands of people. We can&apos;t replicate that in a browser, and
-            we won&apos;t pretend to. Treat your result as a fun, reasonably
-            informative estimate with a genuine margin of error — never as a
-            medical or psychological diagnosis, and never as a measure of your
-            worth.
+            on thousands of people. A test in a browser cannot replace that. Your result is an estimate with a margin of error. It is not a medical or psychological diagnosis.
           </p>
         </div>
       </div>
 
       <div className="mt-10">
         <ButtonLink href="/test" size="lg">
-          Take the free test <ArrowRightIcon className="h-5 w-5" />
+          Take the free test
         </ButtonLink>
       </div>
     </section>

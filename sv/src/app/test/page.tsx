@@ -26,7 +26,7 @@ export default function TestPage() {
       />
       <div className="mx-auto max-w-3xl">
         <TestRunner>
-          <div className="mt-14 space-y-8 leading-relaxed text-ink-soft [&_a]:font-semibold [&_a]:text-violet [&_a]:underline [&_h2]:font-display [&_h2]:text-2xl [&_h2]:font-bold [&_h2]:text-ink [&_p]:mt-2">
+          <div className="mt-14 space-y-8 leading-relaxed text-ink-soft [&_a]:font-semibold [&_a]:text-accent [&_a]:underline [&_h2]:font-display [&_h2]:text-2xl [&_h2]:font-bold [&_h2]:text-ink [&_p]:mt-2">
             <div>
               <h2>Det här möter du när du gör IQ-testet</h2>
               <p>

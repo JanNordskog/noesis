@@ -8,7 +8,6 @@ export type Answers = Record<string, number | null>;
 export interface CategoryScore {
   key: Category;
   label: string;
-  color: string;
   correct: number;
   total: number;
   percent: number; // 0..100
@@ -32,7 +31,7 @@ function band(iq: number): { label: string; blurb: string } {
     return {
       label: "Meget høj",
       blurb:
-        "Dette er de øverste ~2 % – grænsen, som mange høj-IQ-foreninger bruger. Exceptionel mønstergenkendelse under tidspres.",
+        "Dette er de øverste 2 %. Mange høj-IQ-foreninger bruger den grænse.",
     };
   if (iq >= 120)
     return {
@@ -44,24 +43,24 @@ function band(iq: number): { label: string; blurb: string } {
     return {
       label: "Over gennemsnittet",
       blurb:
-        "Over det typiske niveau – stærkt og jævnt ræsonnement på tværs af kategorierne.",
+        "Over det, de fleste får.",
     };
   if (iq >= 90)
     return {
       label: "Gennemsnitlig",
       blurb:
-        "Lige omkring midten af befolkningen (de fleste ligger på 85–115). Et solidt og afbalanceret resultat.",
+        "Lige omkring midten af befolkningen (de fleste ligger på 85–115).",
     };
   if (iq >= 80)
     return {
       label: "Under gennemsnittet",
       blurb:
-        "Lidt under midten. Tidspres og nogle svære opgaver med flere regler kan trække ned – prøv igen i ro og mag.",
+        "Lidt under midten. Tidspres og nogle svære opgaver med flere regler kan trække resultatet ned.",
     };
   return {
     label: "Lav",
     blurb:
-      "Under det typiske niveau på netop denne test. Husk, at en enkelt test på tid er et tilfældigt øjebliksbillede, ikke en dom.",
+      "Under det, de fleste får. En enkelt test på tid kan ramme forkert, så tag gerne testen igen en anden dag.",
   };
 }
 
@@ -165,7 +164,6 @@ export function scoreTest(answers: Answers, scale: Scale = FULL_SCALE): ScoreRes
     return {
       key: c.key,
       label: c.label,
-      color: c.color,
       correct: cc,
       total,
       percent: Math.round((cc / total) * 100),

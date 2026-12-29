@@ -12,25 +12,10 @@ import { Button, ButtonLink } from "@/components/ui/Button";
 import { Glyph } from "@/components/test/Glyph";
 import { Stem } from "@/components/test/Stem";
 import {
-  ArrowRightIcon,
   CheckIcon,
   XIcon,
   RestartIcon,
-  SparkIcon,
-  MatrixIcon,
-  SeriesIcon,
-  VerbalIcon,
-  LogicIcon,
-  SpatialIcon,
 } from "@/components/brand/icons";
-
-const CAT_ICONS: Record<Category, typeof MatrixIcon> = {
-  matrix: MatrixIcon,
-  series: SeriesIcon,
-  verbal: VerbalIcon,
-  logic: LogicIcon,
-  spatial: SpatialIcon,
-};
 
 type Topic = Category | "mixed";
 type View = "pick" | "drill" | "summary";
@@ -107,24 +92,23 @@ export function PracticeRunner() {
         </button>
         <div className="text-sm font-semibold text-ink-soft">
           <span className="text-ink">{index + 1}</span>/{queue.length} ·{" "}
-          <span className="text-mint">{correct} rigtige</span>
+          <span className="text-good">{correct} rigtige</span>
         </div>
       </div>
       <div className="mt-3 h-2 w-full overflow-hidden rounded-full bg-paper-deep">
         <div
-          className="h-full rounded-full bg-violet transition-all duration-300"
+          className="h-full rounded-full bg-accent transition-all duration-300"
           style={{ width: `${((index + 1) / queue.length) * 100}%` }}
         />
       </div>
 
       {/* Strategipanel */}
-      <div className="mt-6 overflow-hidden rounded-[var(--radius-card)] border-2 border-line bg-paper-deep/50">
+      <div className="mt-6 overflow-hidden rounded-lg border border-line bg-paper-deep/50">
         <button
           onClick={() => setShowTips((s) => !s)}
           className="flex w-full items-center justify-between gap-3 px-5 py-3.5 text-left"
         >
           <span className="flex items-center gap-2 font-display text-sm font-bold">
-            <SparkIcon className="h-4 w-4 text-violet" />
             Sådan knækker du {categoryMap[q.category].label.toLowerCase()}
           </span>
           <span className="text-xs font-semibold text-ink-soft">
@@ -134,11 +118,9 @@ export function PracticeRunner() {
         {showTips && (
           <div className="border-t border-line px-5 py-4 text-sm leading-relaxed text-ink-soft">
             <p>{strat.intro}</p>
-            <ul className="mt-3 space-y-1.5">
+            <ul className="mt-3 list-disc space-y-1.5 pl-5">
               {strat.tips.map((t) => (
-                <li key={t} className="flex gap-2">
-                  <span className="text-violet">•</span> {t}
-                </li>
+                <li key={t}>{t}</li>
               ))}
             </ul>
           </div>
@@ -146,18 +128,12 @@ export function PracticeRunner() {
       </div>
 
       {/* Oppgave */}
-      <div className="mt-6 rounded-[var(--radius-card)] border-2 border-ink bg-white p-6 shadow-[var(--shadow-pop)] sm:p-8">
-        <div className="flex items-center gap-2">
-          <span
-            className="inline-flex items-center rounded-full px-3 py-1 text-xs font-bold text-white"
-            style={{ background: categoryMap[q.category].color }}
-          >
-            {categoryMap[q.category].label}
-          </span>
-          <span className="text-xs font-semibold text-ink-soft">
+      <div className="mt-6 rounded-lg border border-line bg-white p-6 sm:p-8">
+        <p className="text-sm text-ink-soft">
+          {categoryMap[q.category].label}. 
             Sværhedsgrad {q.difficulty}/3
-          </span>
-        </div>
+          
+        </p>
 
         <h2 className="mt-4 font-display text-xl font-bold leading-snug sm:text-2xl">
           {q.prompt}
@@ -188,10 +164,10 @@ export function PracticeRunner() {
         {/* Tilbakemelding */}
         {revealed && (
           <div
-            className={`mt-6 rounded-2xl border-2 p-4 ${picked === q.answer ? "border-mint bg-mint/10" : "border-coral bg-coral/10"}`}
+            className={`mt-6 rounded-lg border-2 p-4 ${picked === q.answer ? "border-good bg-good/10" : "border-bad bg-bad/10"}`}
           >
             <p className="font-display text-base font-bold">
-              {picked === q.answer ? "Rigtigt! 🎉" : "Ikke helt."}
+              {picked === q.answer ? "Rigtigt." : "Ikke helt."}
             </p>
             <p className="mt-1 text-sm leading-relaxed text-ink-soft">
               {q.explanation}
@@ -204,7 +180,6 @@ export function PracticeRunner() {
       <div className="mt-5 flex items-center justify-end">
         <Button onClick={next} disabled={!revealed}>
           {isLast ? "Se, hvordan det gik" : "Næste opgave"}
-          <ArrowRightIcon className="h-4 w-4" />
         </Button>
       </div>
     </div>
@@ -215,17 +190,17 @@ export function PracticeRunner() {
 
 function Picker({ onPick }: { onPick: (t: Topic) => void }) {
   return (
-    <div className="animate-rise">
-      <div className="rounded-[var(--radius-card)] border-2 border-dashed border-violet bg-violet/5 p-6">
+    <div className="">
+      <div className="rounded-lg border border-line p-6">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
             <h2 className="font-display text-xl font-bold">Blandede øvelser</h2>
             <p className="mt-1 text-sm text-ink-soft">
-              Lidt af det hele – {PRACTICE_QUESTIONS.length} opgaver fra alle fem typer.
+              {PRACTICE_QUESTIONS.length} opgaver fra alle fem typer.
             </p>
           </div>
           <Button onClick={() => onPick("mixed")}>
-            Start blandede øvelser <ArrowRightIcon className="h-4 w-4" />
+            Start blandede øvelser
           </Button>
         </div>
       </div>
@@ -233,27 +208,20 @@ function Picker({ onPick }: { onPick: (t: Topic) => void }) {
       <h2 className="mt-8 font-display text-lg font-bold">Eller øv dig på én type</h2>
       <div className="mt-4 grid gap-4 sm:grid-cols-2">
         {CATEGORIES.map((c) => {
-          const Icon = CAT_ICONS[c.key];
           const n = practiceByCategory(c.key).length;
           return (
             <button
               key={c.key}
               onClick={() => onPick(c.key)}
-              className="group flex items-start gap-4 rounded-[var(--radius-card)] border-2 border-line bg-white p-5 text-left transition-all hover:-translate-y-0.5 hover:border-ink hover:shadow-[var(--shadow-pop-sm)]"
+              className="group flex items-start gap-4 rounded-lg border border-line bg-white p-5 text-left transition-all hover:border-ink"
             >
-              <span
-                className="grid h-11 w-11 shrink-0 place-items-center rounded-xl text-white transition-transform group-hover:scale-110"
-                style={{ background: c.color }}
-              >
-                <Icon className="h-5 w-5" />
-              </span>
               <div>
                 <h3 className="font-display text-base font-bold">{c.label}</h3>
                 <p className="mt-1 text-sm leading-relaxed text-ink-soft">
                   {STRATEGIES[c.key].intro}
                 </p>
-                <p className="mt-2 text-xs font-semibold text-violet">
-                  {n} øveopgaver →
+                <p className="mt-2 text-xs font-semibold text-accent">
+                  {n} øveopgaver
                 </p>
               </div>
             </button>
@@ -280,22 +248,22 @@ function Summary({
   const pct = Math.round((correct / total) * 100);
   const msg =
     pct >= 80
-      ? "Fremragende – du har virkelig styr på dem her."
+      ? "Du havde mindst fire ud af fem rigtige."
       : pct >= 50
         ? "God fremgang. Læs tipsene igen, og tag en runde til, så det sidder fast."
-        : "Alle begynder her. Kig på strategierne, og prøv igen – det løsner sig hurtigt.";
+        : "Læs tippene til opgavetypen, før du prøver igen.";
   return (
-    <div className="animate-rise rounded-[var(--radius-card)] border-2 border-ink bg-white p-8 text-center shadow-[var(--shadow-pop)]">
-      <p className="font-display text-sm font-semibold uppercase tracking-[0.2em] text-ink-soft">
+    <div className="rounded-lg border border-line bg-white p-8">
+      <p className="font-display text-sm font-semibold text-ink-soft">
         Øvelsen er færdig
       </p>
-      <div className="mt-2 font-display text-5xl font-black text-violet">
+      <div className="mt-2 font-display text-5xl font-bold text-accent">
         {correct}/{total}
       </div>
-      <p className="mx-auto mt-3 max-w-sm text-sm leading-relaxed text-ink-soft">
+      <p className="mt-3 max-w-sm text-sm leading-relaxed text-ink-soft">
         {msg}
       </p>
-      <div className="mt-7 flex flex-wrap justify-center gap-3">
+      <div className="mt-7 flex flex-wrap gap-3">
         <Button onClick={onAgain}>
           <RestartIcon className="h-5 w-5" /> Øv dig igen
         </Button>
@@ -306,7 +274,7 @@ function Summary({
       <p className="mt-6 text-sm text-ink-soft">
         Føler du dig klar?{" "}
         <ButtonLink href="/test" variant="ghost" className="px-1">
-          Tag den rigtige test →
+          Tag IQ-testen
         </ButtonLink>
       </p>
     </div>
@@ -338,17 +306,17 @@ function PracticeOption({
   let badge = "border-line text-ink-soft";
   if (revealed) {
     if (isAnswer) {
-      cls = "border-mint bg-mint/10";
-      badge = "border-mint bg-mint text-white";
+      cls = "border-good bg-good/10";
+      badge = "border-good bg-good text-white";
     } else if (isPicked) {
-      cls = "border-coral bg-coral/10";
-      badge = "border-coral bg-coral text-white";
+      cls = "border-bad bg-bad/10";
+      badge = "border-bad bg-bad text-white";
     } else {
       cls = "border-line bg-white opacity-55";
     }
   } else if (isPicked) {
-    cls = "border-violet bg-violet/5 ring-2 ring-violet/30";
-    badge = "border-violet bg-violet text-white";
+    cls = "border-accent bg-accent/5 ring-2 ring-accent/30";
+    badge = "border-accent bg-accent text-white";
   }
 
   const label =
@@ -361,7 +329,7 @@ function PracticeOption({
       onClick={() => onChoose(index)}
       disabled={revealed}
       aria-label={label}
-      className={`group relative flex items-center gap-3 rounded-2xl border-2 p-3 text-left transition-all ${cls} ${option.kind === "glyph" ? "flex-col justify-center" : ""}`}
+      className={`group relative flex items-center gap-3 rounded-lg border-2 p-3 text-left transition-all ${cls} ${option.kind === "glyph" ? "flex-col justify-center" : ""}`}
     >
       <span
         className={`grid h-7 w-7 shrink-0 place-items-center rounded-full border-2 text-xs font-bold ${badge}`}

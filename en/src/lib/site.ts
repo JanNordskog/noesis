@@ -8,7 +8,7 @@ export const site = {
   domain: new URL(SITE_URL).hostname,
   url: SITE_URL,
   locale: "en_GB",
-  tagline: "The free IQ test that's actually free.",
+  tagline: "Free IQ test online.",
   description:
     "Free IQ test with your result right away: 30 questions, an estimated IQ and explained answers. No email, no payment and no sign-up needed.",
   questionCount: 30,

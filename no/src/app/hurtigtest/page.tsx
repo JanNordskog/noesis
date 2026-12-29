@@ -39,8 +39,8 @@ export default function QuickTestPage() {
             <div>
               <h2>Kort eller full test?</h2>
               <p>
-                Velg hurtigtesten hvis du er nysgjerrig og har fem minutter. Ta{" "}
-                <Link href="/test" className="font-semibold text-violet underline">
+                Velg hurtigtesten hvis du bare har fem minutter. Ta{" "}
+                <Link href="/test" className="font-semibold text-accent underline">
                   den fulle testen med 30 oppgaver
                 </Link>{" "}
                 hvis du vil ha et sikrere tall og se resultatet i hver kategori.
@@ -51,7 +51,7 @@ export default function QuickTestPage() {
               <h2>Hva betyr resultatet?</h2>
               <p>
                 Gjennomsnittet er 100, og rundt to av tre skårer mellom 85 og 115.{" "}
-                <Link href="/iq-skala" className="font-semibold text-violet underline">
+                <Link href="/iq-skala" className="font-semibold text-accent underline">
                   Se hele IQ-skalaen
                 </Link>
                 .

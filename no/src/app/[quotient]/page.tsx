@@ -58,11 +58,11 @@ export default async function QuotientPage({ params }: Props) {
               ))}
             </div>
             <p>
-              <Link href={TEXT.overviewPath} className="font-semibold text-violet underline">
+              <Link href={TEXT.overviewPath} className="font-semibold text-accent underline">
                 {TEXT.seeOverview}
               </Link>
               {" · "}
-              <Link href="/test" className="font-semibold text-violet underline">
+              <Link href="/test" className="font-semibold text-accent underline">
                 {TEXT.iqTest}
               </Link>
             </p>

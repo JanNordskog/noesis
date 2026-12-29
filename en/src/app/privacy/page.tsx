@@ -19,10 +19,7 @@ export default function Privacy() {
           { name: "Privacy", path: "/privacy" },
         ])}
       />
-      <p className="font-display text-sm font-bold uppercase tracking-[0.18em] text-violet">
-        Privacy
-      </p>
-      <h1 className="mt-2 font-display text-4xl font-black sm:text-5xl">
+      <h1 className="mt-2 font-display text-4xl font-bold sm:text-5xl">
         Private by design
       </h1>
       <p className="mt-4 text-lg text-ink-soft">
@@ -72,7 +69,7 @@ export default function Privacy() {
           <h2>Contact</h2>
           <p className="mt-2">
             Questions about privacy? Email{" "}
-            <a href="mailto:hei@norprog.no" className="font-semibold text-violet underline">
+            <a href="mailto:hei@norprog.no" className="font-semibold text-accent underline">
               hei@norprog.no
             </a>
             .

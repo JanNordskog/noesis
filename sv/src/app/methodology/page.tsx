@@ -1,7 +1,6 @@
 import { pageMeta } from "@/lib/meta";
 import type { Metadata } from "next";
 import { ButtonLink } from "@/components/ui/Button";
-import { ArrowRightIcon } from "@/components/brand/icons";
 import { BellCurve } from "@/components/test/BellCurve";
 import { JsonLd, breadcrumbLd } from "@/components/seo/JsonLd";
 import { site } from "@/lib/site";
@@ -22,19 +21,16 @@ export default function Methodology() {
           { name: "Metod", path: "/methodology" },
         ])}
       />
-      <p className="font-display text-sm font-bold uppercase tracking-[0.18em] text-violet">
-        Metod
-      </p>
-      <h1 className="mt-2 font-display text-4xl font-black sm:text-5xl">
+      <h1 className="mt-2 font-display text-4xl font-bold sm:text-5xl">
         Så blir svar en siffra
       </h1>
       <p className="mt-4 text-lg text-ink-soft">
-        Vi förklarar hellre för mycket än lovar för mycket. Här är hela den föga glamorösa sanningen om hur poängen fungerar – och var den inte gör det.
+        Här ser du hur poängen räknas ut och vad den inte kan säga något om.
       </p>
 
       <div className="mt-10 space-y-8 leading-relaxed text-ink-soft [&_h2]:font-display [&_h2]:text-2xl [&_h2]:font-bold [&_h2]:text-ink [&_strong]:text-ink">
         <div>
-          <h2>Vad ett IQ-tal egentligen är</h2>
+          <h2>Vad ett IQ-tal är</h2>
           <p className="mt-3">
             Modernt IQ är ett <strong>relativt</strong> mått. Dina råpoäng betyder ingenting i sig; det som räknas är hur du ligger till jämfört med alla andra. Standardiserade test är skalade så att medelvärdet är <strong>100</strong> och{" "}
             <strong>standardavvikelsen är 15</strong>. Det förklarar hela skalan:
@@ -64,7 +60,7 @@ export default function Methodology() {
               , begränsat till ett rimligt intervall (55–145), och din percentil läses av direkt från normalfördelningen.
             </li>
           </ol>
-          <div className="mt-6 rounded-2xl border-2 border-line bg-white p-5">
+          <div className="mt-6 rounded-lg border border-line bg-white p-5">
             <BellCurve iq={122} />
             <p className="mt-1 text-center text-xs text-ink-soft">
               Exempel: ett resultat på 122 ligger en bra bit ut i den övre svansen.
@@ -75,7 +71,7 @@ export default function Methodology() {
         <div>
           <h2>Varför ”kulturneutralt” spelar roll</h2>
           <p className="mt-3">
-            Våra visuella delar – matriserna och de rumsliga pusslen – är gjorda i traditionen efter{" "}
+            Våra visuella delar (matriserna och de rumsliga uppgifterna) är gjorda i traditionen efter{" "}
             <strong>Ravens progressiva matriser</strong>. De bygger på att känna igen mönster och regler snarare än på ordförråd eller skolgång, så de fungerar över språk och bakgrunder och kommer närmare{" "}
             <em>flytande</em> intelligens: din rena förmåga att resonera.
           </p>
@@ -85,35 +81,35 @@ export default function Methodology() {
           <h2>Källor</h2>
           <ul className="mt-3 list-disc space-y-1 pl-5">
             <li>
-              <a href="https://dictionary.apa.org/iq" className="font-semibold text-violet underline">
+              <a href="https://dictionary.apa.org/iq" className="font-semibold text-accent underline">
                 APA Dictionary of Psychology: IQ (på engelska)
               </a>
             </li>
             <li>
-              <a href="https://dictionary.apa.org/deviation-iq" className="font-semibold text-violet underline">
+              <a href="https://dictionary.apa.org/deviation-iq" className="font-semibold text-accent underline">
                 APA Dictionary of Psychology: deviation IQ (på engelska)
               </a>
             </li>
             <li>
-              <a href="https://snl.no/IQ" className="font-semibold text-violet underline">
+              <a href="https://snl.no/IQ" className="font-semibold text-accent underline">
                 Store norske leksikon: IQ (på norska)
               </a>
             </li>
           </ul>
         </div>
 
-        <div id="disclaimer" className="scroll-mt-24 rounded-[var(--radius-card)] border-2 border-coral bg-coral/10 p-6">
-          <h2>De ärliga begränsningarna</h2>
+        <div id="disclaimer" className="scroll-mt-24 rounded-lg border border-line bg-paper-deep p-6">
+          <h2>Begränsningar</h2>
           <p className="mt-3">
             Det här är ett{" "}
-            <strong>gratis test för nyfikenhet och självinsikt</strong>, inte ett kliniskt instrument. En riktig diagnostisk IQ-bedömning (som WAIS) görs enskilt av en utbildad psykolog och är normerad på tusentals människor. Det kan vi inte återskapa i en webbläsare, och vi låtsas inte om något annat. Se ditt resultat som en rolig och någorlunda informativ uppskattning med en verklig felmarginal – aldrig som en medicinsk eller psykologisk diagnos, och aldrig som ett mått på ditt värde.
+            <strong>gratis nättest</strong>, inte ett kliniskt instrument. En riktig diagnostisk IQ-bedömning (som WAIS) görs enskilt av en utbildad psykolog och är normerad på tusentals människor. Det kan inte ett test i webbläsaren ersätta. Resultatet är en uppskattning med felmarginal. Det är inte en medicinsk eller psykologisk diagnos.
           </p>
         </div>
       </div>
 
       <div className="mt-10">
         <ButtonLink href="/test" size="lg">
-          Gör gratis test <ArrowRightIcon className="h-5 w-5" />
+          Gör gratis test
         </ButtonLink>
       </div>
     </section>
