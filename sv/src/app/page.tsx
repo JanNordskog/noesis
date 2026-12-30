@@ -31,7 +31,7 @@ export default function Home() {
         <div className="grid items-start gap-10 md:grid-cols-2 lg:gap-16">
           <div>
             <h1 className="text-4xl font-bold leading-tight tracking-tight sm:text-5xl">Gratis IQ-test på svenska: resultat direkt</h1>
-            <p className="mt-5 max-w-lg text-lg leading-relaxed text-ink-soft">Testet har 30 uppgifter och tar ungefär 30 minuter. Du behöver inte uppge e-post. När du lämnar in får du ett uppskattat IQ-tal, antal rätt i varje kategori och en förklaring till varje uppgift.</p>
+            <p className="mt-5 max-w-lg text-lg leading-relaxed text-ink-soft">Testet har 30 uppgifter och tar ungefär 30 minuter. När du lämnar in får du ett uppskattat IQ-tal, antal rätt i varje kategori och en förklaring till varje uppgift.</p>
             <div className="mt-7 flex flex-wrap items-center gap-3">
               <ButtonLink href="/test" size="lg">Starta IQ-testet</ButtonLink>
               <ButtonLink href="/snabbtest" size="lg" variant="secondary">Snabbtest på 5 minuter</ButtonLink>
