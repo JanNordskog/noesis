@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 import { TestRunner } from "@/components/test/TestRunner";
 import { JsonLd, breadcrumbLd, quizLd } from "@/components/seo/JsonLd";
 
-const title = "Tag IQ-testen gratis: 30 opgaver på 30 minutter";
+const title = "Tag gratis IQ-test: resultat med det samme, uden e-mail";
 const description =
   "Tag IQ-testen her: 30 opgaver i fem kategorier på cirka 30 minutter. Bagefter ser du anslået IQ, styrker pr. kategori og alle svarene.";
 

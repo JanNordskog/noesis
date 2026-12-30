@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 import { TestRunner } from "@/components/test/TestRunner";
 import { JsonLd, breadcrumbLd } from "@/components/seo/JsonLd";
 
-const title = "Kort IQ-test: 10 oppgaver på 5 minutter, gratis";
+const title = "Kort IQ-test: se IQ-en din på 5 minutter, gratis";
 const description =
   "Ta en kort IQ-test på norsk. 10 oppgaver på omtrent 5 minutter, estimert IQ og svar med forklaring med en gang. Ingen registrering eller betaling.";
 

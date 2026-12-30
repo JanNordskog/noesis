@@ -11,7 +11,7 @@ import { site } from "@/lib/site";
 import { JsonLd, faqLd, organizationLd, websiteLd } from "@/components/seo/JsonLd";
 
 export const metadata: Metadata = pageMeta({
-  title: "Gratis IQ-test med resultat og svar | Noēsis",
+  title: "Gratis IQ-test på norsk: resultat med en gang, uten e-post",
   description: site.description,
   path: "/",
   absolute: true,
@@ -30,8 +30,8 @@ export default function Home() {
       <section className="container-x pt-10 md:pt-14">
         <div className="grid items-start gap-10 md:grid-cols-2 lg:gap-16">
           <div>
-            <h1 className="text-4xl font-bold leading-tight tracking-tight sm:text-5xl">Gratis IQ-test med 30 oppgaver</h1>
-            <p className="mt-5 max-w-lg text-lg leading-relaxed text-ink-soft">Testen tar rundt 30 minutter. Når du leverer, får du et estimert IQ-tall, antall riktige i hver kategori og forklaringen på hver oppgave.</p>
+            <h1 className="text-4xl font-bold leading-tight tracking-tight sm:text-5xl">Gratis IQ-test på norsk: resultat med en gang</h1>
+            <p className="mt-5 max-w-lg text-lg leading-relaxed text-ink-soft">Testen har 30 oppgaver og tar rundt 30 minutter. Du trenger ikke oppgi e-post. Når du leverer, får du et estimert IQ-tall, antall riktige i hver kategori og forklaringen på hver oppgave.</p>
             <div className="mt-7 flex flex-wrap items-center gap-3">
               <ButtonLink href="/test" size="lg">Start IQ-testen</ButtonLink>
               <ButtonLink href="/hurtigtest" size="lg" variant="secondary">Hurtigtest på 5 minutter</ButtonLink>

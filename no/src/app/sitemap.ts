@@ -3,7 +3,7 @@ import { alternates } from "@/lib/languages";
 import { QUOTIENT_KEYS, pathFor } from "@/lib/quotient-score";
 
 /** Update when page content changes. */
-const LAST_MODIFIED = "2026-12-28";
+const LAST_MODIFIED = "2026-12-30";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const routes = [

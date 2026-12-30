@@ -172,7 +172,7 @@ function Intro({ onStart, quick }: { onStart: () => void; quick: boolean }) {
     <div>
       <div>
         <h1 className="mt-4 font-display text-4xl font-bold leading-[1.05] sm:text-5xl">
-          {quick ? "Test din IQ på 5 minutter" : "Tag IQ-testen med 30 opgaver"}
+          {quick ? "Kort IQ-test: se din IQ på 5 minutter" : "Tag IQ-testen gratis: resultat med det samme"}
         </h1>
         <p className="mt-4 max-w-md text-lg leading-relaxed text-ink-soft">
           {quick ? QUICK_QUESTIONS.length : site.questionCount} kulturneutrale opgaver af fem typer. Opgaverne bliver sværere undervejs, og du ser resultatet, når du afleverer.

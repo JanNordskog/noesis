@@ -6,10 +6,10 @@ import { IqLookup } from "@/components/IqLookup";
 import { JsonLd, articleLd, breadcrumbLd } from "@/components/seo/JsonLd";
 import { percentBelow } from "@/lib/iq";
 
-const title = "Hva er normal og høy IQ? IQ-skala med tabell";
+const title = "Er 120 høy IQ? Se hvor du ligger på IQ-skalaen";
 const description =
-  "Normal IQ er mellom 85 og 115, og gjennomsnittet er 100. Fra 130 regnes IQ som høy. Se IQ-tabellen, og finn ut hvor mange som skårer lavere enn deg.";
-const MODIFIED = "2026-12-28";
+  "Omtrent ni av ti har lavere IQ enn 120. Normal IQ er 85–115, og snittet er 100. Skriv inn tallet ditt, og se hvor mange som skårer lavere enn deg.";
+const MODIFIED = "2026-12-30";
 const SOURCES = [
   { href: "https://snl.no/IQ", label: "Store norske leksikon: IQ" },
   { href: "https://snl.no/IQ-test", label: "Store norske leksikon: IQ-test" },
@@ -55,10 +55,11 @@ export default function IqScale() {
         ])}
       />
       <h1 className="mt-2 font-display text-4xl font-bold leading-tight sm:text-5xl">
-        Hva er normal og høy IQ?
+        Er 120 høy IQ? Se hvor du ligger på IQ-skalaen
       </h1>
       <p className="mt-4 text-lg leading-relaxed text-ink-soft">
-        <strong className="text-ink">Gjennomsnittlig IQ er 100.</strong> Rundt to av
+        <strong className="text-ink">Ja, en IQ på 120 er over det normale. Omtrent ni av ti skårer lavere.</strong>{" "}
+        Gjennomsnittet er 100. Rundt to av
         tre skårer mellom 85 og 115, og det regnes som normalt. En IQ på 130 eller
         mer er høyere enn det omtrent 98 av 100 får.
       </p>
@@ -68,7 +69,7 @@ export default function IqScale() {
         <Link href="/om" className="font-semibold text-accent underline">
           Noēsis
         </Link>
-        . Oppdatert 28. desember 2026.
+        . Oppdatert 30. desember 2026.
       </p>
 
       <div className="mt-8">

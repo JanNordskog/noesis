@@ -15,7 +15,7 @@ const schibsted = Schibsted_Grotesk({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: `Gratis IQ-test med resultat og svar | ${site.name}`,
+    default: "Gratis IQ-test på norsk: resultat med en gang, uten e-post",
     template: `%s · ${site.name}`,
   },
   description: site.description,

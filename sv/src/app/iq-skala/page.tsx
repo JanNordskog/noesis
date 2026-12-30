@@ -6,10 +6,10 @@ import { IqLookup } from "@/components/IqLookup";
 import { JsonLd, articleLd, breadcrumbLd } from "@/components/seo/JsonLd";
 import { percentBelow } from "@/lib/iq";
 
-const title = "Vad är normalt och högt IQ? IQ-skala med tabell";
+const title = "Är 120 högt IQ? Se var du ligger på IQ-skalan";
 const description =
-  "Normalt IQ är mellan 85 och 115, och genomsnittet är 100. Från 130 räknas IQ som högt. Se IQ-tabellen och ta reda på hur många som får lägre än du.";
-const MODIFIED = "2026-12-28";
+  "Ungefär nio av tio har lägre IQ än 120. Normalt IQ är 85–115, och snittet är 100. Skriv in ditt tal och se hur många som får lägre än du.";
+const MODIFIED = "2026-12-30";
 const SOURCES = [
   { href: "https://dictionary.apa.org/iq", label: "APA Dictionary of Psychology: IQ (på engelska)" },
   { href: "https://dictionary.apa.org/deviation-iq", label: "APA Dictionary of Psychology: deviation IQ (på engelska)" },
@@ -55,10 +55,10 @@ export default function IqScale() {
         ])}
       />
       <h1 className="mt-2 font-display text-4xl font-bold leading-tight sm:text-5xl">
-        Vad är normalt och högt IQ?
+        Är 120 högt IQ? Se var du ligger på IQ-skalan
       </h1>
       <p className="mt-4 text-lg leading-relaxed text-ink-soft">
-        <strong className="text-ink">Genomsnittligt IQ är 100.</strong> Ungefär två av tre får mellan 85 och 115, och det räknas som normalt. Ett IQ på 130 eller mer är högre än vad ungefär 98 av 100 får.
+        <strong className="text-ink">Ja, ett IQ på 120 är över det normala. Ungefär nio av tio får lägre.</strong> Genomsnittet är 100. Ungefär två av tre får mellan 85 och 115, och det räknas som normalt. Ett IQ på 130 eller mer är högre än vad ungefär 98 av 100 får.
       </p>
 
       <p className="mt-4 text-sm text-ink-soft">
@@ -66,7 +66,7 @@ export default function IqScale() {
         <Link href="/om" className="font-semibold text-accent underline">
           Noēsis
         </Link>
-        . Uppdaterad 28 december 2026.
+        . Uppdaterad 30 december 2026.
       </p>
 
       <div className="mt-8">

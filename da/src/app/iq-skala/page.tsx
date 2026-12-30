@@ -6,10 +6,10 @@ import { IqLookup } from "@/components/IqLookup";
 import { JsonLd, articleLd, breadcrumbLd } from "@/components/seo/JsonLd";
 import { percentBelow } from "@/lib/iq";
 
-const title = "Hvad er normal og høj IQ? IQ-skala med tabel";
+const title = "Er 120 høj IQ? Se, hvor du ligger på IQ-skalaen";
 const description =
-  "Normal IQ er mellem 85 og 115, og gennemsnittet er 100. Fra 130 regnes IQ for høj. Se IQ-tabellen, og find ud af, hvor mange der ligger lavere end dig.";
-const MODIFIED = "2026-12-28";
+  "Cirka ni ud af ti har lavere IQ end 120. Normal IQ er 85–115, og gennemsnittet er 100. Skriv dit tal, og se, hvor mange der ligger lavere end dig.";
+const MODIFIED = "2026-12-30";
 const SOURCES = [
   { href: "https://lex.dk/intelligenskvotient", label: "Lex: intelligenskvotient" },
   { href: "https://dictionary.apa.org/iq", label: "APA Dictionary of Psychology: IQ (på engelsk)" },
@@ -54,10 +54,10 @@ export default function IqScale() {
         ])}
       />
       <h1 className="mt-2 font-display text-4xl font-bold leading-tight sm:text-5xl">
-        Hvad er normal og høj IQ?
+        Er 120 høj IQ? Se, hvor du ligger på IQ-skalaen
       </h1>
       <p className="mt-4 text-lg leading-relaxed text-ink-soft">
-        <strong className="text-ink">Gennemsnitlig IQ er 100.</strong> Cirka to ud af tre ligger mellem 85 og 115, og det regnes for normalt. En IQ på 130 eller mere er højere end det, cirka 98 ud af 100 får.
+        <strong className="text-ink">Ja, en IQ på 120 er over det normale. Cirka ni ud af ti ligger lavere.</strong> Gennemsnittet er 100. Cirka to ud af tre ligger mellem 85 og 115, og det regnes for normalt. En IQ på 130 eller mere er højere end det, cirka 98 ud af 100 får.
       </p>
 
       <p className="mt-4 text-sm text-ink-soft">
@@ -65,7 +65,7 @@ export default function IqScale() {
         <Link href="/om" className="font-semibold text-accent underline">
           Noēsis
         </Link>
-        . Opdateret 28. december 2026.
+        . Opdateret 30. december 2026.
       </p>
 
       <div className="mt-8">

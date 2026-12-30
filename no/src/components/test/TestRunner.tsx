@@ -172,7 +172,7 @@ function Intro({ onStart, quick }: { onStart: () => void; quick: boolean }) {
     <div>
       <div>
         <h1 className="mt-4 font-display text-4xl font-bold leading-[1.05] sm:text-5xl">
-          {quick ? "Test IQ-en din på 5 minutter" : "Ta IQ-testen med 30 oppgaver"}
+          {quick ? "Kort IQ-test: se IQ-en din på 5 minutter" : "Ta IQ-testen med 30 oppgaver"}
         </h1>
         <p className="mt-4 max-w-md text-lg leading-relaxed text-ink-soft">
           {quick ? QUICK_QUESTIONS.length : site.questionCount} kulturnøytrale oppgaver fordelt på fem typer
